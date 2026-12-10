@@ -2,12 +2,12 @@ from routers import chat, submissions
 
 
 def test_chat_is_unavailable_without_a_key(client, monkeypatch):
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     assert client.post("/api/chat", json={"message": "hi"}).status_code == 503
 
 
 def test_chat_is_rate_limited(client, monkeypatch):
-    monkeypatch.setenv("OPENROUTER_API_KEY", "test")
+    monkeypatch.setenv("GROQ_API_KEY", "test")
     monkeypatch.setattr(chat, "get_embedding", lambda text: None)
 
     def offline(*args, **kwargs):

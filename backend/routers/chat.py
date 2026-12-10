@@ -234,13 +234,13 @@ def handle_chat_query(payload: ChatMessage, request: Request):
     if not user_query:
         raise HTTPException(status_code=400, detail="Empty query message")
 
-    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
     if not api_key:
         raise HTTPException(status_code=503, detail="AI chat is not configured.")
     if _rate_limited(f"chat:{_client_ip(request)}", time.time(), CHAT_RATE_LIMIT):
         raise HTTPException(status_code=429, detail="Too many messages. Please try again later.")
 
-    openrouter_model = os.environ.get("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+    groq_model = os.environ.get("GROQ_MODEL", "").strip() or "openai/gpt-oss-120b"
     
     # 1. Retrieve RAG context: Try Supabase vector matching first
     context = None
@@ -257,12 +257,12 @@ def handle_chat_query(payload: ChatMessage, request: Request):
 
     # 3. Generative RAG call. On failure the widget answers from its own canned replies.
     try:
-        url = "https://openrouter.ai/api/v1/chat/completions"
+        url = "https://api.groq.com/openai/v1/chat/completions"
         headers = {
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "HTTP-Referer": "https://baionline.in",
-            "X-Title": "BAI AI Portal"
+            # Groq's firewall rejects urllib's default agent.
+            "User-Agent": "BAI-Portal/1.0"
         }
 
         system_prompt = (
@@ -275,7 +275,7 @@ def handle_chat_query(payload: ChatMessage, request: Request):
         )
 
         data = {
-            "model": openrouter_model,
+            "model": groq_model,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_query}
@@ -292,7 +292,7 @@ def handle_chat_query(payload: ChatMessage, request: Request):
         with urllib.request.urlopen(req, timeout=8) as response:
             res_data = json.loads(response.read().decode("utf-8"))
             reply = clean_chat_reply(res_data['choices'][0]['message']['content'])
-            return {"reply": reply, "source": f"OpenRouter LLM + {source_label}"}
+            return {"reply": reply, "source": f"Groq LLM + {source_label}"}
 
     except Exception:
         raise HTTPException(status_code=502, detail="AI service unavailable.") from None
