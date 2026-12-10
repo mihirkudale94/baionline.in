@@ -1,3 +1,6 @@
+import io
+import json
+
 from routers import chat, submissions
 
 
@@ -8,7 +11,6 @@ def test_chat_is_unavailable_without_a_key(client, monkeypatch):
 
 def test_chat_is_rate_limited(client, monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "test")
-    monkeypatch.setattr(chat, "get_embedding", lambda text: None)
 
     def offline(*args, **kwargs):
         raise OSError
@@ -36,7 +38,36 @@ def test_sponsor_checkout_stays_off_with_live_keys(client, monkeypatch):
     assert client.get("/api/sponsors/tiers").json()["enabled"] is False
 
 
-def test_chat_context_builds_for_every_topic():
-    for word in ("history", "chairman", "member", "wbsc", "event", "journal", "rera", "rent", "hello"):
-        assert "baipune1@gmail.com" in chat.get_local_context(word)
-    assert "4,087" in chat.get_local_context("membership fee")
+def test_chat_context_holds_the_matching_site_facts():
+    expected = {
+        "how much does membership cost": "4,087",
+        "who is the treasurer": "Sushil N. Agarwal",
+        "who is on the housing committee": "S. B. Thorave",
+        "what is the wbsc entry fee": "29,500",
+        "do you help with RERA": "MahaRERA",
+    }
+    for question, fact in expected.items():
+        context = chat.get_context(question)
+        assert fact in context, question
+        assert "baipune1@gmail.com" in context
+        assert len(context) <= chat.CONTEXT_CHARS + 100
+    # "current" must not be read as "rent".
+    assert "Wheeling" not in chat.get_context("current")
+
+
+def test_chat_sends_context_and_earlier_questions(client, monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    sent = {}
+
+    def fake(req, timeout):
+        sent.update(json.loads(req.data))
+        return io.BytesIO(json.dumps({"choices": [{"message": {"content": "**ok**"}}]}).encode())
+
+    monkeypatch.setattr(chat.urllib.request, "urlopen", fake)
+    submissions._recent_posts.clear()
+    body = {"message": "and the fee?", "history": ["tell me about the wbsc awards"]}
+    assert client.post("/api/chat", json=body).json()["reply"] == "ok"
+    submissions._recent_posts.clear()
+    assert sent["temperature"] == 0
+    assert "29,500" in sent["messages"][0]["content"]
+    assert "wbsc awards" in sent["messages"][1]["content"]

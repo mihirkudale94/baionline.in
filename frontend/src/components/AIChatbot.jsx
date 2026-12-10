@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { HiSparkles, HiArrowUp, HiXMark, HiOutlinePencilSquare, HiOutlineClipboard, HiCheck, HiArrowPath } from "react-icons/hi2";
 import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
+import contactData from "../../../backend/data/site-content/contact-data.json";
 import "./AIChatbot.css";
 
 // Retrieve API base dynamically
@@ -24,37 +25,9 @@ const DEFAULT_SUGGESTIONS = [
   "How can I rent machinery on Wheeling & Dealing?",
 ];
 
-const getFallbackReply = (query) => {
-  const q = query.toLowerCase();
-  if (q.includes("founded") || q.includes("history") || q.includes("1941") || q.includes("start") || q.includes("jackson")) {
-    return "🏗️ BAI Pune Centre History & Foundation\n\nBuilders Association of India was founded in 1941 in Pune, under the guidance of Brig. C.V.S. Jackson of the Military Engineering Services (MES). It started with 250 members across 3 regional centres. This is BAI Pune Centre — the Mother Centre, based right where the historical 'Jackson Hut' office stands in Pune.";
-  }
-  if (q.includes("chairman") || q.includes("president") || q.includes("gujar") || q.includes("ajay") || q.includes("leader") || q.includes("vice chairman") || q.includes("secretary") || q.includes("treasurer") || q.includes("governing")) {
-    return "👤 BAI Pune Centre Governing Council 2026-27\n\n- **Chairman**: Shri Ajay Gujar\n- **Vice Chairman**: Shri Rajaram Hajare\n- **Secretary**: Shri Mahesh Rathi\n- **Jt. Secretary**: Shri Sanjay Apte\n- **Treasurer**: Shri Sushil Agarwal";
-  }
-  if (q.includes("wbsc") || q.includes("well built structure") || q.includes("award") || q.includes("competition") || q.includes("shirke")) {
-    return "🏆 WBSC Awards — Well Built Structure Competition\n\nNow in its 30th edition, WBSC is BAI Pune Centre's flagship recognition programme celebrating construction excellence across categories like Residential, Commercial, Infrastructure and more. Visit the WBSC Awards page for entry details.";
-  }
-  if (q.includes("event") || q.includes("seminar") || q.includes("convention") || q.includes("workshop") || q.includes("site visit")) {
-    return "📅 Events at BAI Pune Centre\n\nBAI Pune Centre regularly hosts technical seminars, workshops, industrial and technical site visits, networking meets and its annual convention. Check the Events page for upcoming dates and the event calendar.";
-  }
-  if (q.includes("member") || q.includes("join") || q.includes("register")) {
-    return "✍️ Membership at BAI Pune Centre\n\nBAI Pune Centre welcomes builders, contractors, developers and allied professionals as members, as part of BAI's nationwide network. Categories include Life, Corporate, Associate and Student Member. You can start an application from the Membership page.";
-  }
-  if (q.includes("machinery") || q.includes("rent") || q.includes("jcb") || q.includes("equipment") || q.includes("wheeling")) {
-    return "🚜 Machinery Exchange (Wheeling & Dealing)\n\nThrough our Wheeling & Dealing portal, BAI Pune Centre members can rent, hire, or list heavy machinery like JCB loaders, concrete pumps, road rollers, and excavators.";
-  }
-  if (q.includes("rera") || q.includes("maharera")) {
-    return "🏢 RERA Services\n\nBAI Pune Centre runs a RERA desk for members: MahaRERA project registration, agent registration, quarterly compliance, Form 1/2/3 certification, extensions and complaint guidance. See the BAI Services page for details.";
-  }
-  if (q.includes("publication") || q.includes("journal") || q.includes("icj") || q.includes("magazine")) {
-    return "📖 Indian Construction Journal (ICJ)\n\nBAI publishes the official monthly journal 'Indian Construction' featuring cost indices, steel prices, cement price trends, and legal circular updates. For copies or a subscription, contact the Centre office.";
-  }
-  if (q.includes("contact") || q.includes("address") || q.includes("office") || q.includes("location")) {
-    return "📍 BAI Pune Centre Office\n\n**Address**: BAI’s Padma Shri B. G. Shirke Activity Centre, Office Nos. 23, 24 & 25, “Sangam,” Phase II, Near Sangam Bridge, Pune – 411001.\n\n**Phone**: (020) 2605 9255 / (020) 2605 7441\n\n**Email**: baipune1@gmail.com";
-  }
-  return "👋 Welcome to the BAI Pune Centre Assistant!\n\nI can assist you with:\n- **History**: BAI Pune Centre's 1941 founding by Brig. C.V.S. Jackson\n- **Leadership**: Chairman Shri Ajay Gujar & the Governing Council\n- **Machinery exchange**: Rent machinery on Wheeling & Dealing\n- **RERA Services**: MahaRERA registration & compliance support\n\nHow can I help you build today?";
-};
+// Shown when there is no AI answer. No canned facts here: they drift from the site.
+const { office } = contactData;
+const OFFICE_HELP = `Please call the Pune Centre office on ${office.tel.join(" or ")}, or email ${office.email}.`;
 
 const AIChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -87,12 +60,16 @@ const AIChatbot = () => {
     setInput("");
   };
 
-  // Throws when there is no AI answer, so the caller falls back to getFallbackReply.
+  // Throws when there is no AI answer, so the caller can point to the office.
   const fetchAiReply = async (msgText) => {
     const response = await fetch(`${API_BASE}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: msgText }),
+      body: JSON.stringify({
+        message: msgText,
+        history: messages.filter((m) => m.sender === "user").map((m) => m.text).slice(-3),
+      }),
+      signal: AbortSignal.timeout?.(20000),
     });
     if (!response.ok) throw new Error("Status " + response.status);
     return (await response.json()).reply;
@@ -110,8 +87,8 @@ const AIChatbot = () => {
     try {
       reply = await fetchAiReply(msgText);
     } catch (err) {
-      console.warn("AI chat unavailable, using local response:", err);
-      reply = getFallbackReply(msgText);
+      console.warn("AI chat unavailable:", err);
+      reply = `Sorry, I can't answer right now. ${OFFICE_HELP}`;
     }
     setMessages((prev) => [...prev, { sender: "bot", text: reply, suggestions: DEFAULT_SUGGESTIONS }]);
     setIsTyping(false);
