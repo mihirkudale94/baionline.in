@@ -22,6 +22,7 @@ import StepFlow from "../components/StepFlow";
 import MembershipPaymentModal from "../components/MembershipPaymentModal";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import PageHero from "../components/PageHero";
+import PaymentLinkForm from "../components/PaymentLinkForm";
 import "./Membership.css";
 
 // A Razorpay Payment Page or Link. Set it in the host's environment variables
@@ -288,13 +289,9 @@ const Membership = () => {
                   <FaBolt />
                   <div>
                     <span className="membership-payment-label">Pay Online</span>
-                    <p>
-                      <a href={PAYMENT_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                        Pay by UPI or card
-                      </a>
-                    </p>
+                    <PaymentLinkForm link={PAYMENT_LINK} plans={data.feeStructure.plans} />
                     <p className="membership-payment-sub">
-                      Opens Razorpay. Send your application form to the office as well.
+                      Payment opens in Razorpay. Send your application form to the office as well.
                     </p>
                   </div>
                 </div>
