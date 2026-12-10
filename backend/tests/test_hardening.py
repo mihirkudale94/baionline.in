@@ -37,5 +37,6 @@ def test_sponsor_checkout_stays_off_with_live_keys(client, monkeypatch):
 
 
 def test_chat_context_builds_for_every_topic():
-    for word in ("history", "chairman", "member", "journal", "rera", "rent", "hello"):
-        assert chat.get_local_context(word)
+    for word in ("history", "chairman", "member", "wbsc", "event", "journal", "rera", "rent", "hello"):
+        assert "baipune1@gmail.com" in chat.get_local_context(word)
+    assert "4,087" in chat.get_local_context("membership fee")

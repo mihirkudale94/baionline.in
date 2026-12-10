@@ -5,7 +5,8 @@ import urllib.request
 import urllib.parse
 import json
 import time
-from data.content import LEADERSHIP
+from data.content import CONTACT_DATA, LEADERSHIP
+from routers.payments import SUBSCRIPTION_CATALOGUE
 from routers.submissions import _client_ip, _rate_limited
 
 router = APIRouter(prefix="/api", tags=["chat"])
@@ -198,6 +199,31 @@ def get_local_context(query: str) -> str:
             "BAI has 25,000+ members across 264+ centres in India."
         )
         
+    # 4. Membership application and fees, WBSC, events
+    if "member" in q or "join" in q or "fee" in q or "register" in q:
+        fees = "; ".join(
+            f"{plan['label']}: Rs {plan['amount_paise'] // 100:,}"
+            for key, plan in SUBSCRIPTION_CATALOGUE.items() if key != "wbsc_entry"
+        )
+        context_parts.append(
+            f"To join, use the Membership page of this website. Fees: {fees}. "
+            "Payment is by Demand Draft or NEFT."
+        )
+
+    if "wbsc" in q or "award" in q or "competition" in q or "well built" in q:
+        fee = SUBSCRIPTION_CATALOGUE["wbsc_entry"]["amount_paise"] // 100
+        context_parts.append(
+            "WBSC, the Well Built Structure Competition, is BAI Pune Centre's recognition programme for construction "
+            f"excellence, now in its 30th edition. The 2026 entry fee is Rs {fee:,} per entry including GST. "
+            "Details and forms are on the WBSC Awards page."
+        )
+
+    if "event" in q or "seminar" in q or "workshop" in q or "site visit" in q:
+        context_parts.append(
+            "BAI Pune Centre holds technical seminars, workshops, site visits, networking meets and an annual "
+            "convention. Dates are on the Events page."
+        )
+
     # 5. Check publications / ICJ
     if "publication" in q or "journal" in q or "magazine" in q or "icj" in q or "construction book" in q:
         context_parts.append(
@@ -225,6 +251,10 @@ def get_local_context(query: str) -> str:
             "Builders Association of India (BAI) is the apex national body of civil engineering construction companies and real estate developers, founded in 1941."
         )
         
+    office = CONTACT_DATA["office"]
+    context_parts.append(
+        f"BAI Pune Centre office: {office['address']} Phone: {', '.join(office['tel'])}. Email: {office['email']}."
+    )
     return " ".join(context_parts)
 
 @router.post("/chat")
@@ -265,10 +295,10 @@ def handle_chat_query(payload: ChatMessage, request: Request):
         }
 
         system_prompt = (
-            "You are an AI assistant for the Builders Association of India (BAI), an apex national body "
-            "representing 25,000+ construction companies founded in 1941. Use the following context to answer "
-            "the user's question. If the information is not in the context, use your general knowledge but mention "
-            "that it is standard industry practice. Be polite, concise, and respond in plain text. "
+            "You are the website assistant of the Builders Association of India (BAI) Pune Centre. "
+            "Answer only from the context below. Never use outside knowledge, and never guess or add details. "
+            "If the context does not answer the question, say you do not have that information and give the "
+            "Pune Centre office phone and email from the context. Be polite, concise, and respond in plain text. "
             "Do not use markdown bold markers or asterisks for emphasis.\n\n"
             f"Context: {context}"
         )
