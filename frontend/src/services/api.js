@@ -23,23 +23,10 @@ import socialActivitiesContent from "../../../backend/data/site-content/social-a
 
 export {
   heroSlides,
-  stats,
-  leadership,
   navLinks,
   footerData,
-  aboutContent,
-  contactData,
-  announcements,
-  events,
-  newsTicker,
-  indianConstruction,
-  committeesData,
-  executiveCommittee,
-  committeeGuidelines,
-  pastPresidentsData,
   puneOfficeBearersData,
-  platinumJubileeData,
-  socialActivitiesContent
+  platinumJubileeData
 };
 
 const API_BASE = (import.meta.env && import.meta.env.VITE_API_BASE_URL) || (
@@ -211,21 +198,6 @@ export async function getContactData() {
   } catch (err) {
     console.warn("Using local fallback for Contact data:", err);
     return contactData;
-  }
-}
-
-export async function getNavigationData() {
-  try {
-    const res = await fetchWithTimeout(`${API_BASE}/navigation`);
-    if (!res.ok) throw new Error("Status " + res.status);
-    const data = await res.json();
-    return {
-      navLinks: data.nav_links,
-      footerData: data.footer
-    };
-  } catch (err) {
-    console.warn("Using local fallback for Navigation data:", err);
-    return { navLinks, footerData };
   }
 }
 

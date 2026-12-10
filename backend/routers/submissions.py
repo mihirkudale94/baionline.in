@@ -9,6 +9,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import storage
+
 router = APIRouter(prefix="/api", tags=["submissions"])
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "submissions.db")
@@ -77,15 +79,16 @@ def _check_recaptcha(form_type: str, token: str) -> None:
 
 
 def _client_ip(request: Request) -> str:
-    # Behind a reverse proxy the socket address is the proxy's, so prefer the
-    # first hop in X-Forwarded-For when one is set.
+    # Behind a reverse proxy the socket address is the proxy's. The proxy appends
+    # the real address last; anything before it is caller-supplied and fakeable.
+    # shortcut: assumes exactly one proxy; with none, the header is still fakeable.
     forwarded = request.headers.get("x-forwarded-for", "")
     if forwarded:
-        return forwarded.split(",")[0].strip()
+        return forwarded.split(",")[-1].strip()
     return request.client.host if request.client else "unknown"
 
 
-def _rate_limited(ip: str, now: float) -> bool:
+def _rate_limited(ip: str, now: float, limit: int = RATE_LIMIT_MAX) -> bool:
     cutoff = now - RATE_LIMIT_WINDOW_SECONDS
     with _rate_lock:
         for known_ip in list(_recent_posts):
@@ -95,7 +98,7 @@ def _rate_limited(ip: str, now: float) -> bool:
             else:
                 del _recent_posts[known_ip]
         hits = _recent_posts.setdefault(ip, [])
-        if len(hits) >= RATE_LIMIT_MAX:
+        if len(hits) >= limit:
             return True
         hits.append(now)
         return False
@@ -130,7 +133,8 @@ def _init_db():
     conn.close()
 
 
-_init_db()
+if storage.AVAILABLE:
+    _init_db()
 
 
 class SubmissionIn(BaseModel):
@@ -140,6 +144,7 @@ class SubmissionIn(BaseModel):
 
 @router.post("/submissions")
 def create_submission(sub: SubmissionIn, request: Request):
+    storage.require()
     if not sub.form_type or not sub.data:
         raise HTTPException(status_code=400, detail="form_type and data are required")
     # A spent token is of no use to anyone, so it never reaches the table.

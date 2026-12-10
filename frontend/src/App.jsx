@@ -42,7 +42,7 @@ const PlaceholderPage = ({ title }) => (
 
 const App = () => {
   return (
-    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <Router>
       <ScrollToTop />
       <div className="app-container" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
         <Navbar />

@@ -19,6 +19,7 @@ import os
 import re
 import sqlite3
 
+import storage
 from razorpay_gateway import (
     create_order as gateway_create_order,
     inr as _inr,
@@ -70,7 +71,8 @@ def _init_db():
     conn.close()
 
 
-_init_db()
+if storage.AVAILABLE:
+    _init_db()
 
 
 def _now():
@@ -254,6 +256,7 @@ async def razorpay_webhook(request: Request, x_razorpay_signature: str = Header(
     https://<site>/api/payments/webhook, the events payment.captured and
     order.paid, and the same secret as RAZORPAY_WEBHOOK_SECRET.
     """
+    storage.require()
     if not webhook_secret():
         raise HTTPException(status_code=503, detail="Webhook is not configured.")
 

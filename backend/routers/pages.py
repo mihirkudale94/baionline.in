@@ -33,13 +33,6 @@ def get_about():
 def get_contact():
     return CONTACT_DATA
 
-@router.get("/api/navigation")
-def get_navigation():
-    return {
-        "nav_links": NAV_LINKS,
-        "footer": FOOTER_DATA
-    }
-
 @router.get("/api/team")
 def get_team():
     return LEADERSHIP

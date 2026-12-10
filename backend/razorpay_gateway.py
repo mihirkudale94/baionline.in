@@ -24,6 +24,8 @@ import os
 import urllib.error
 import urllib.request
 
+import storage
+
 RAZORPAY_ORDERS_URL = "https://api.razorpay.com/v1/orders"
 REQUEST_TIMEOUT_SECONDS = 20
 
@@ -41,7 +43,8 @@ def webhook_secret():
 
 
 def payments_enabled():
-    return bool(key_id() and key_secret())
+    # Never take money on a host that cannot record it.
+    return storage.AVAILABLE and bool(key_id() and key_secret())
 
 
 def inr(amount_paise):

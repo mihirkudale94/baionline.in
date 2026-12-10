@@ -271,22 +271,6 @@
 .markdown-content a { color: var(--primary); text-decoration: underline; }
 .markdown-content > *:last-child { margin-bottom: 0; }
 
-/* Streaming cursor */
-.chat-bubble.streaming .markdown-content > *:last-child::after {
-  content: "";
-  display: inline-block;
-  width: 2px;
-  height: 0.9em;
-  margin-left: 2px;
-  background: var(--primary);
-  vertical-align: text-bottom;
-  animation: cursor-blink 0.9s step-start infinite;
-}
-
-@keyframes cursor-blink {
-  50% { opacity: 0; }
-}
-
 /* Message actions (copy / regenerate) */
 .message-actions {
   display: flex;

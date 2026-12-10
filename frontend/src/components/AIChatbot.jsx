@@ -56,24 +56,6 @@ const getFallbackReply = (query) => {
   return "👋 Welcome to the BAI Pune Centre Assistant!\n\nI can assist you with:\n- **History**: BAI Pune Centre's 1941 founding by Brig. C.V.S. Jackson\n- **Leadership**: Chairman Shri Ajay Gujar & the Governing Council\n- **Machinery exchange**: Rent machinery on Wheeling & Dealing\n- **RERA Services**: MahaRERA registration & compliance support\n\nHow can I help you build today?";
 };
 
-// Parses one SSE "data: {...}" chunk buffer, returning parsed events and any leftover partial buffer.
-const parseSseBuffer = (buffer) => {
-  const parts = buffer.split("\n\n");
-  const remainder = parts.pop() || "";
-  const events = [];
-  for (const part of parts) {
-    const line = part.trim();
-    if (!line.startsWith("data:")) continue;
-    const jsonStr = line.slice("data:".length).trim();
-    try {
-      events.push(JSON.parse(jsonStr));
-    } catch {
-      // ignore malformed chunk
-    }
-  }
-  return { events, remainder };
-};
-
 const AIChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -105,68 +87,15 @@ const AIChatbot = () => {
     setInput("");
   };
 
-  const appendToken = (token) => {
-    setMessages((prev) => {
-      const next = [...prev];
-      const last = next[next.length - 1];
-      next[next.length - 1] = { ...last, text: last.text + token };
-      return next;
-    });
-  };
-
-  const finishStreaming = (suggestions) => {
-    setMessages((prev) => {
-      const next = [...prev];
-      const last = next[next.length - 1];
-      next[next.length - 1] = { ...last, streaming: false, suggestions };
-      return next;
-    });
-  };
-
-  const streamReply = async (msgText) => {
-    const response = await fetch(`${API_BASE}/chat/stream`, {
+  // Throws when there is no AI answer, so the caller falls back to getFallbackReply.
+  const fetchAiReply = async (msgText) => {
+    const response = await fetch(`${API_BASE}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message: msgText }),
     });
-
-    if (!response.ok || !response.body) {
-      throw new Error("Chat stream unavailable");
-    }
-
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-    let botMessageStarted = false;
-
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-
-      const { events, remainder } = parseSseBuffer(buffer);
-      buffer = remainder;
-
-      for (const evt of events) {
-        if (evt.token) {
-          if (!botMessageStarted) {
-            botMessageStarted = true;
-            setIsTyping(false);
-            setMessages((prev) => [...prev, { sender: "bot", text: evt.token, streaming: true }]);
-          } else {
-            appendToken(evt.token);
-          }
-        } else if (evt.done) {
-          if (botMessageStarted) {
-            finishStreaming(evt.suggestions || []);
-          }
-        }
-      }
-    }
-
-    if (!botMessageStarted) {
-      throw new Error("Empty chat stream");
-    }
+    if (!response.ok) throw new Error("Status " + response.status);
+    return (await response.json()).reply;
   };
 
   const handleSendMessage = async (textToSend) => {
@@ -177,15 +106,15 @@ const AIChatbot = () => {
     if (!textToSend) setInput("");
     setIsTyping(true);
 
+    let reply;
     try {
-      await streamReply(msgText);
+      reply = await fetchAiReply(msgText);
     } catch (err) {
-      console.warn("Chat stream unavailable, providing instant local response:", err);
-      const fallbackReply = getFallbackReply(msgText);
-      setMessages((prev) => [...prev, { sender: "bot", text: fallbackReply, suggestions: DEFAULT_SUGGESTIONS }]);
-    } finally {
-      setIsTyping(false);
+      console.warn("AI chat unavailable, using local response:", err);
+      reply = getFallbackReply(msgText);
     }
+    setMessages((prev) => [...prev, { sender: "bot", text: reply, suggestions: DEFAULT_SUGGESTIONS }]);
+    setIsTyping(false);
   };
 
   const handleRegenerate = (idx) => {
@@ -213,7 +142,7 @@ const AIChatbot = () => {
 
   const lastMessage = messages[messages.length - 1];
   const showFollowUps = messages.length > 1 && !isTyping
-    && lastMessage?.sender === "bot" && !lastMessage.streaming
+    && lastMessage?.sender === "bot"
     && lastMessage.suggestions?.length > 0;
 
   return (
@@ -289,7 +218,7 @@ const AIChatbot = () => {
                     </div>
                   )}
                   <div className="chat-bubble-col">
-                    <div className={`chat-bubble ${msg.streaming ? "streaming" : ""}`}>
+                    <div className="chat-bubble">
                       {msg.sender === "bot" ? (
                         <div className="markdown-content">
                           <ReactMarkdown>{msg.text}</ReactMarkdown>
@@ -298,7 +227,7 @@ const AIChatbot = () => {
                         <p style={{ whiteSpace: "pre-line" }}>{msg.text}</p>
                       )}
                     </div>
-                    {msg.sender === "bot" && !msg.streaming && idx > 0 && (
+                    {msg.sender === "bot" && idx > 0 && (
                       <div className="message-actions">
                         <button
                           className="message-action-btn"
@@ -381,6 +310,7 @@ const AIChatbot = () => {
               <div className="chatbot-composer">
                 <input
                   type="text"
+                  maxLength={1000}
                   aria-label="Message BAI AI Assistant"
                   placeholder="Ask a question about BAI..."
                   value={input}

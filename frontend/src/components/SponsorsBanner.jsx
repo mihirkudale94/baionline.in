@@ -3,26 +3,14 @@ import { Link } from "react-router-dom";
 import { getSponsors } from "../services/sponsors";
 import "./SponsorsBanner.css";
 
-const DEFAULT_PLACEHOLDER_SPONSORS = [
-  { name: "Aether Systems", logo: "/images/sponsors/aether-systems.jpg", url: "" },
-  { name: "Apex Build Corp", logo: "/images/sponsors/apex-build.jpg", url: "" },
-  { name: "Vanguard Steel", logo: "/images/sponsors/vanguard-steel.jpg", url: "" },
-  { name: "Verdant Infra", logo: "/images/sponsors/verdant-infra.jpg", url: "" },
-  { name: "Titan Heavy Industries", logo: "/images/sponsors/titan-heavy.jpg", url: "" },
-  { name: "Solaris Power", logo: "/images/sponsors/solaris-power.jpg", url: "" }
-];
-
-/* Shows verified paid sponsors from backend merged with placeholder industry sponsors */
+/* Shows only verified paid sponsors from the backend. */
 const SponsorsBanner = () => {
-  const [sponsors, setSponsors] = useState(DEFAULT_PLACEHOLDER_SPONSORS);
+  const [sponsors, setSponsors] = useState([]);
 
   useEffect(() => {
     let active = true;
     getSponsors().then((rows) => {
-      if (active && Array.isArray(rows) && rows.length > 0) {
-        // Merge paid sponsors at the front of the marquee
-        setSponsors([...rows, ...DEFAULT_PLACEHOLDER_SPONSORS]);
-      }
+      if (active && Array.isArray(rows)) setSponsors(rows);
     });
     return () => {
       active = false;
@@ -32,7 +20,7 @@ const SponsorsBanner = () => {
   // The marquee animates by -50%, so the list is rendered twice to loop
   // seamlessly. A short list is repeated further to fill the track.
   const minChips = 6;
-  const reps = Math.max(1, Math.ceil(minChips / sponsors.length));
+  const reps = Math.max(1, Math.ceil(minChips / (sponsors.length || 1)));
   const single = Array.from({ length: reps }, () => sponsors).flat();
 
   const renderChip = (sponsor, idx) => {
@@ -74,12 +62,14 @@ const SponsorsBanner = () => {
         </div>
       </div>
 
-      <div className="sponsors-banner-track">
-        <div className="sponsors-banner-content">
-          {single.map(renderChip)}
-          {single.map((s, idx) => renderChip(s, `dup-${idx}`))}
+      {sponsors.length > 0 && (
+        <div className="sponsors-banner-track">
+          <div className="sponsors-banner-content">
+            {single.map(renderChip)}
+            {single.map((s, idx) => renderChip(s, `dup-${idx}`))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="container text-center sponsors-banner-cta">
         <Link to="/sponsors-inquiry#become-a-sponsor" className="sponsor-banner-cta-link">

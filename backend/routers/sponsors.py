@@ -31,6 +31,7 @@ import re
 import secrets
 import sqlite3
 
+import storage
 from razorpay_gateway import (
     create_order,
     inr,
@@ -123,7 +124,8 @@ def _init_db():
     conn.close()
 
 
-_init_db()
+if storage.AVAILABLE:
+    _init_db()
 
 
 def _now():
@@ -177,6 +179,12 @@ def _tier_or_400(tier_id):
     return tier
 
 
+def sponsorships_enabled():
+    """Live keys are refused while the tier prices above are placeholders.
+    Delete the second condition once the approved rate card is in."""
+    return payments_enabled() and not key_id().startswith("rzp_live_")
+
+
 class SponsorOrderIn(BaseModel):
     tier: str
     company_name: str = Field(min_length=2, max_length=200)
@@ -204,6 +212,8 @@ def list_sponsors():
     returned, and only the three fields the banner renders — no contact details
     or payment identifiers leave the server here.
     """
+    if not storage.AVAILABLE:
+        return []
     conn = _connect()
     rows = conn.execute(
         """SELECT id, company_name, website, logo_ext, tier
@@ -231,7 +241,7 @@ def list_sponsors():
 def sponsorship_tiers():
     """Tells the frontend whether to offer online payment, with which
     publishable key, and at what advertised prices. The secret stays here."""
-    enabled = payments_enabled()
+    enabled = sponsorships_enabled()
     return {
         "enabled": enabled,
         "key_id": key_id() if enabled else "",
@@ -251,7 +261,7 @@ def sponsorship_tiers():
 
 @router.post("/order")
 def create_sponsor_order(payload: SponsorOrderIn):
-    if not payments_enabled():
+    if not sponsorships_enabled():
         raise HTTPException(
             status_code=503,
             detail="Online sponsorship payment is not configured. Please use the inquiry form and we will contact you.",
@@ -411,6 +421,7 @@ async def upload_sponsor_logo(
     push a file onto the server. Re-uploading replaces the previous file, which
     lets a sponsor correct a bad crop without contacting anyone.
     """
+    storage.require()
     conn = _connect()
     row = conn.execute(
         "SELECT id, status, upload_token, logo_ext FROM sponsors WHERE order_id = ?",
@@ -471,6 +482,7 @@ async def upload_sponsor_logo(
 @router.get("/{sponsor_id}/logo")
 def sponsor_logo(sponsor_id: int):
     """PUBLIC. Serves an uploaded logo, but only for a listing that is live."""
+    storage.require()
     conn = _connect()
     row = conn.execute(
         "SELECT logo_ext FROM sponsors WHERE id = ? AND status = 'paid' AND listed = 1",

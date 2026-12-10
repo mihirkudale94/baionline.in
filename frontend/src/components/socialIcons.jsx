@@ -21,5 +21,3 @@ export const getSocialIcon = (platform) => {
   const Icon = icons[platform];
   return Icon ? <Icon /> : null;
 };
-
-export default getSocialIcon;

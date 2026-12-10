@@ -7,11 +7,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from routers import payments, sponsors, submissions
+from routers import chat, payments, sponsors, submissions
 
 GOOD_CAPTCHA_TOKEN = "token-google-accepts"
 
-LIVE_KEY_ID = "rzp_live_unittest"
+LIVE_KEY_ID = "rzp_test_unittest"
 LIVE_KEY_SECRET = "unittest_secret"
 WEBHOOK_SECRET = "unittest_webhook_secret"
 
@@ -84,6 +84,7 @@ def client(db_path):
     app.include_router(payments.router)
     app.include_router(sponsors.router)
     app.include_router(submissions.router)
+    app.include_router(chat.router)
     return TestClient(app)
 
 
