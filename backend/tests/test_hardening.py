@@ -34,3 +34,8 @@ def test_sponsor_checkout_stays_off_with_live_keys(client, monkeypatch):
     monkeypatch.setenv("RAZORPAY_KEY_ID", "rzp_live_x")
     monkeypatch.setenv("RAZORPAY_KEY_SECRET", "x")
     assert client.get("/api/sponsors/tiers").json()["enabled"] is False
+
+
+def test_chat_context_builds_for_every_topic():
+    for word in ("history", "chairman", "member", "journal", "rera", "rent", "hello"):
+        assert chat.get_local_context(word)

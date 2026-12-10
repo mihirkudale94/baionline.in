@@ -5,7 +5,7 @@ import urllib.request
 import urllib.parse
 import json
 import time
-from data.content import LEADERSHIP, STATS
+from data.content import LEADERSHIP
 from routers.submissions import _client_ip, _rate_limited
 
 router = APIRouter(prefix="/api", tags=["chat"])
@@ -194,10 +194,9 @@ def get_local_context(query: str) -> str:
         
     # 3. Check stats
     if "member" in q or "how many" in q or "count" in q or "statistics" in q:
-      context_parts.append(
-          f"BAI has more than {STATS[5]['count']} members (over 25,000 direct corporate members and 2 Lakh+ indirect members). "
-          f"It has {STATS[2]['count']} Vice Chairmen and {STATS[3]['count']} State Chairmen representing regional state boards."
-      )
+        context_parts.append(
+            "BAI has 25,000+ members across 264+ centres in India."
+        )
         
     # 5. Check publications / ICJ
     if "publication" in q or "journal" in q or "magazine" in q or "icj" in q or "construction book" in q:
