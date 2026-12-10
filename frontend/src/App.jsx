@@ -4,7 +4,6 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import AIChatbot from "./components/AIChatbot";
-import FloatingSocials from "./components/FloatingSocials";
 
 // Pages
 import Home from "./pages/Home";
@@ -85,7 +84,6 @@ const App = () => {
         </main>
         <Footer />
         <AIChatbot />
-        <FloatingSocials />
       </div>
     </Router>
   );

@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import { footerData } from "../services/api";
+import { getSocialIcon, socialLabels } from "./socialIcons";
 import "./Footer.css";
 
 const Footer = () => {
@@ -18,6 +19,21 @@ const Footer = () => {
             <div className="footer-logo-wrapper">
               <img src={footerData.logo} alt="BAI Logo White" className="footer-logo" />
             </div>
+            <ul className="footer-social" aria-label="Social media links">
+              {footerData.social?.filter((s) => getSocialIcon(s.platform)).map((soc) => (
+                <li key={soc.platform}>
+                  <a
+                    href={soc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={socialLabels[soc.platform] || soc.platform}
+                    title={socialLabels[soc.platform] || soc.platform}
+                  >
+                    {getSocialIcon(soc.platform)}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Registered Office column */}
