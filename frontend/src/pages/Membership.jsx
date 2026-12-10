@@ -24,6 +24,10 @@ import useDocumentTitle from "../hooks/useDocumentTitle";
 import PageHero from "../components/PageHero";
 import "./Membership.css";
 
+// A Razorpay Payment Page or Link. Set it in the host's environment variables
+// and redeploy; the pay button stays hidden until then.
+const PAYMENT_LINK = (import.meta.env.VITE_MEMBERSHIP_PAYMENT_LINK || "").trim();
+
 const CENTRES_PREVIEW = 48;
 
 const Membership = () => {
@@ -275,6 +279,22 @@ const Membership = () => {
                     <p>UPI, Card, Net Banking or Wallet</p>
                     <p className="membership-payment-sub">
                       Processed securely by Razorpay. Choose your category above and pay instantly.
+                    </p>
+                  </div>
+                </div>
+              )}
+              {PAYMENT_LINK.startsWith("https://") && (
+                <div className="membership-payment-row">
+                  <FaBolt />
+                  <div>
+                    <span className="membership-payment-label">Pay Online</span>
+                    <p>
+                      <a href={PAYMENT_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                        Pay by UPI or card
+                      </a>
+                    </p>
+                    <p className="membership-payment-sub">
+                      Opens Razorpay. Send your application form to the office as well.
                     </p>
                   </div>
                 </div>
