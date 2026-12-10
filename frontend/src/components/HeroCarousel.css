@@ -98,37 +98,6 @@
   .hero-caption { animation: none; }
 }
 
-/* Swiper navigation styling */
-.hero-swiper .swiper-button-next,
-.hero-swiper .swiper-button-prev {
-  color: #fff;
-  width: 50px;
-  height: 50px;
-  background: rgba(7, 11, 22, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
-  border-radius: 50%;
-  transition: all var(--dur-fast) ease;
-}
-
-/* The fixed social rail hugs the right edge (44px wide) at the same height
-   as these arrows; inset the next arrow so it isn't hidden underneath. */
-.hero-swiper .swiper-button-next {
-  right: 60px;
-}
-
-.hero-swiper .swiper-button-next:after,
-.hero-swiper .swiper-button-prev:after {
-  font-size: 1.1rem;
-  font-weight: bold;
-}
-
-.hero-swiper .swiper-button-next:hover,
-.hero-swiper .swiper-button-prev:hover {
-  background: var(--primary);
-  border-color: var(--primary);
-}
-
 /* Swiper pagination styling */
 .hero-swiper .swiper-pagination-bullet {
   background: #fff;
@@ -149,10 +118,6 @@
 
 /* Responsive tweaks */
 @media (max-width: 768px) {
-  .hero-swiper .swiper-button-next,
-  .hero-swiper .swiper-button-prev {
-    display: none;
-  }
   .hero-intro {
     padding: 2rem 0 1.75rem;
   }

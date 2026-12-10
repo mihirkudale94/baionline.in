@@ -1,10 +1,9 @@
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay, EffectFade } from "swiper/modules";
+import { Pagination, Autoplay, EffectFade } from "swiper/modules";
 
 // Import Swiper styles
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
 
@@ -24,11 +23,10 @@ const HeroCarousel = ({ slides, intro }) => {
     <>
       <div className="hero-carousel-container">
         <Swiper
-          modules={[Navigation, Pagination, Autoplay, EffectFade]}
+          modules={[Pagination, Autoplay, EffectFade]}
           effect="fade"
           spaceBetween={0}
           slidesPerView={1}
-          navigation
           pagination={{ clickable: true }}
           autoplay={{
             delay: 4000,
