@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { FaRobot, FaPaperPlane, FaTimes, FaCommentDots, FaSyncAlt, FaCopy, FaCheck, FaRedo } from "react-icons/fa";
+import { HiSparkles, HiArrowUp, HiXMark, HiOutlinePencilSquare, HiOutlineClipboard, HiCheck, HiArrowPath } from "react-icons/hi2";
 import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import "./AIChatbot.css";
@@ -134,16 +134,26 @@ const AIChatbot = () => {
     });
   };
 
-  const handleKeyPress = (e) => {
-    if (e.key === "Enter") {
-      handleSendMessage();
+  const handleKeyDown = (e) => {
+    // Shift+Enter adds a line; Enter during IME composition only confirms the word.
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      if (!isTyping) handleSendMessage();
     }
   };
 
+  const isWelcome = messages.length === 1;
   const lastMessage = messages[messages.length - 1];
-  const showFollowUps = messages.length > 1 && !isTyping
-    && lastMessage?.sender === "bot"
-    && lastMessage.suggestions?.length > 0;
+  const asked = new Set(messages.filter((m) => m.sender === "user").map((m) => m.text));
+  const followUps = !isWelcome && !isTyping && lastMessage?.sender === "bot"
+    ? (lastMessage.suggestions || []).filter((sug) => !asked.has(sug)).slice(0, 3)
+    : [];
+
+  const renderSuggestion = (sug) => (
+    <button key={sug} className="suggestion-pill" onClick={() => handleSendMessage(sug)}>
+      {sug}
+    </button>
+  );
 
   return (
     <div className="ai-chatbot-wrapper">
@@ -151,27 +161,25 @@ const AIChatbot = () => {
       <motion.button
         className={`chatbot-float-btn ${isOpen ? "active" : ""}`}
         onClick={() => setIsOpen(!isOpen)}
-        whileHover={{ scale: 1.08 }}
+        whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
         title={isOpen ? "Close BAI Assistant" : "Open BAI Assistant"}
         aria-label={isOpen ? "Close BAI Assistant" : "Open BAI Assistant"}
         aria-expanded={isOpen}
       >
-        {isOpen ? <FaTimes /> : <FaCommentDots />}
-        {!isOpen && (
-          <span className="pulse-dot"></span>
-        )}
+        <HiSparkles />
+        <span>Ask BAI</span>
       </motion.button>
 
-      {/* Chat Drawer/Window */}
+      {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             className="chatbot-window"
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            exit={{ opacity: 0, y: 24, scale: 0.96 }}
+            transition={{ type: "spring", damping: 28, stiffness: 320 }}
             role="dialog"
             aria-label="BAI AI Assistant"
           >
@@ -179,45 +187,55 @@ const AIChatbot = () => {
             <div className="chatbot-header">
               <div className="bot-info">
                 <div className="bot-avatar-badge">
-                  <FaRobot />
+                  <HiSparkles />
                 </div>
                 <div>
-                  <h4>BAI AI Assistant</h4>
-                  <span className="online-tag">Online</span>
+                  <h4>BAI Assistant</h4>
+                  <span className="bot-subtitle">Pune Centre</span>
                 </div>
               </div>
               <div className="header-actions">
-                {messages.length > 1 && (
+                {!isWelcome && (
                   <button
-                    className="clear-chat-btn"
+                    className="header-btn"
                     onClick={handleClearChat}
-                    title="Reset Conversation"
-                    aria-label="Reset Conversation"
+                    title="New chat"
+                    aria-label="New chat"
                   >
-                    <FaSyncAlt />
+                    <HiOutlinePencilSquare />
                   </button>
                 )}
                 <button
-                  className="close-window-btn"
+                  className="header-btn"
                   onClick={() => setIsOpen(false)}
                   title="Close assistant"
                   aria-label="Close assistant"
                 >
-                  <FaTimes />
+                  <HiXMark />
                 </button>
               </div>
             </div>
 
             {/* Chat Messages */}
             <div className="chatbot-messages">
-              {messages.map((msg, idx) => (
-                <div key={idx} className={`chat-bubble-row ${msg.sender}`}>
-                  {msg.sender === "bot" && (
-                    <div className="bot-bubble-icon">
-                      <FaRobot />
-                    </div>
-                  )}
-                  <div className="chat-bubble-col">
+              {isWelcome && (
+                <div className="chat-welcome">
+                  <h3>
+                    <span>Namaste!</span>
+                    <br />
+                    How can I help?
+                  </h3>
+                  <p>Ask about BAI Pune Centre: history, leadership, membership and events.</p>
+                  <div className="suggestions-grid">
+                    {DEFAULT_SUGGESTIONS.map(renderSuggestion)}
+                  </div>
+                </div>
+              )}
+
+              {!isWelcome && messages.slice(1).map((msg, i) => {
+                const idx = i + 1;
+                return (
+                  <div key={idx} className={`chat-bubble-row ${msg.sender}`}>
                     <div className="chat-bubble">
                       {msg.sender === "bot" ? (
                         <div className="markdown-content">
@@ -227,7 +245,7 @@ const AIChatbot = () => {
                         <p style={{ whiteSpace: "pre-line" }}>{msg.text}</p>
                       )}
                     </div>
-                    {msg.sender === "bot" && idx > 0 && (
+                    {msg.sender === "bot" && (
                       <div className="message-actions">
                         <button
                           className="message-action-btn"
@@ -235,7 +253,7 @@ const AIChatbot = () => {
                           title="Copy response"
                           aria-label="Copy response"
                         >
-                          {copiedIdx === idx ? <FaCheck /> : <FaCopy />}
+                          {copiedIdx === idx ? <HiCheck /> : <HiOutlineClipboard />}
                         </button>
                         <button
                           className="message-action-btn"
@@ -244,79 +262,37 @@ const AIChatbot = () => {
                           aria-label="Regenerate response"
                           disabled={isTyping}
                         >
-                          <FaRedo />
+                          <HiArrowPath />
                         </button>
                       </div>
                     )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
 
               {isTyping && (
-                <div className="chat-bubble-row bot">
-                  <div className="bot-bubble-icon">
-                    <FaRobot />
-                  </div>
-                  <div className="chat-bubble typing-bubble">
-                    <span className="typing-dot"></span>
-                    <span className="typing-dot"></span>
-                    <span className="typing-dot"></span>
-                  </div>
+                <div className="thinking" role="status">Thinking…</div>
+              )}
+
+              {followUps.length > 0 && (
+                <div className="suggestions-grid followups">
+                  {followUps.map(renderSuggestion)}
                 </div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Onboarding Suggestion Chips (first open only) */}
-            {messages.length === 1 && !isTyping && (
-              <div className="chatbot-suggestions">
-                <span className="suggestions-label">Popular questions</span>
-                <div className="suggestions-grid">
-                  {DEFAULT_SUGGESTIONS.map((sug) => (
-                    <button
-                      key={sug}
-                      className="suggestion-pill"
-                      onClick={() => handleSendMessage(sug)}
-                    >
-                      <span>{sug}</span>
-                      <span className="suggestion-arrow" aria-hidden="true">→</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Dynamic follow-up chips after the latest bot reply */}
-            {showFollowUps && (
-              <div className="chatbot-suggestions followups">
-                <span className="suggestions-label">Ask a follow-up</span>
-                <div className="suggestions-grid">
-                  {lastMessage.suggestions.map((sug) => (
-                    <button
-                      key={sug}
-                      className="suggestion-pill"
-                      onClick={() => handleSendMessage(sug)}
-                    >
-                      <span>{sug}</span>
-                      <span className="suggestion-arrow" aria-hidden="true">→</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {/* Input Footer */}
             <div className="chatbot-footer">
               <div className="chatbot-composer">
-                <input
-                  type="text"
+                <textarea
+                  rows={1}
                   maxLength={1000}
                   aria-label="Message BAI AI Assistant"
-                  placeholder="Ask a question about BAI..."
+                  placeholder="Ask anything about BAI…"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyPress}
-                  disabled={isTyping}
+                  onKeyDown={handleKeyDown}
                 />
                 <button
                   className="chat-send-btn"
@@ -324,7 +300,7 @@ const AIChatbot = () => {
                   disabled={!input.trim() || isTyping}
                   aria-label="Send message"
                 >
-                  <FaPaperPlane />
+                  <HiArrowUp />
                 </button>
               </div>
               <span className="chatbot-disclaimer">AI responses may need verification.</span>
