@@ -149,9 +149,6 @@ const SocialActivities = () => {
         <div className="container">
           <div className="overview-grid">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="overview-text-col"
             >
@@ -162,9 +159,6 @@ const SocialActivities = () => {
 
             {data.stats?.length > 0 && (
               <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
                 className="overview-stats-col"
               >
@@ -198,9 +192,6 @@ const SocialActivities = () => {
             {data.csrInitiatives.map((init, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
                 className="csr-card glass-card"
               >
@@ -231,9 +222,6 @@ const SocialActivities = () => {
             {data.outreachPrograms.map((prog, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
                 className="outreach-card"
               >
@@ -261,9 +249,6 @@ const SocialActivities = () => {
         <div className="container green-container-bg">
           <div className="green-grid">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="green-info-col"
             >
@@ -287,9 +272,6 @@ const SocialActivities = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="disaster-relief-card"
             >
@@ -329,9 +311,6 @@ const SocialActivities = () => {
                   type="button"
                   key={img.src}
                   className="social-gallery-tile"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: idx * 0.05 }}
                   onClick={() => openLightbox(img.src, img.caption)}
                   aria-label={`View photo: ${img.caption}`}

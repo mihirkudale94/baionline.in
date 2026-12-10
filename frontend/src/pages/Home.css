@@ -69,8 +69,6 @@
   line-height: 1.7;
   color: var(--gray-800);
   margin-bottom: 2rem;
-  text-align: justify;
-  hyphens: auto;
 }
 
 .welcome-features-list {

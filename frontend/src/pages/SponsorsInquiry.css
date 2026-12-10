@@ -155,8 +155,6 @@
   line-height: 1.6;
   color: var(--gray-800);
   margin-bottom: 2rem;
-  text-align: justify;
-  hyphens: auto;
 }
 
 .benefits-list {

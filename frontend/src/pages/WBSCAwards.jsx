@@ -135,9 +135,6 @@ const WBSCAwards = () => {
             {data.whyParticipate.map((item, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="wbsc-why-card glass-card"
               >
@@ -167,9 +164,6 @@ const WBSCAwards = () => {
                 <motion.button
                   key={photo.src}
                   type="button"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: Math.min(idx, 6) * 0.06 }}
                   className={`wbsc-gallery-tile ${idx === 0 ? "is-lead" : ""}`}
                   onClick={() => setLightbox({ src: photo.src, alt: photo.caption })}
@@ -277,9 +271,6 @@ const WBSCAwards = () => {
             {data.schedule.milestones.map((m, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className={`wbsc-schedule-item ${m.confirmed ? "confirmed" : ""}`}
               >
@@ -311,9 +302,6 @@ const WBSCAwards = () => {
               return (
                 <motion.div
                   key={dl.key || idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   className={`wbsc-download-card glass-card ${available ? "" : "is-pending"}`}
                 >
@@ -350,9 +338,6 @@ const WBSCAwards = () => {
             {data.entryChecklist.map((block, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="wbsc-checklist-card"
               >
@@ -379,9 +364,6 @@ const WBSCAwards = () => {
             {data.entryTerms.map((term, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
                 className="wbsc-entry-term-card glass-card"
               >
@@ -453,9 +435,6 @@ const WBSCAwards = () => {
             {nirman.awardees.map((a, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: Math.min(idx, 8) * 0.04 }}
                 className="wbsc-nirman-card"
               >

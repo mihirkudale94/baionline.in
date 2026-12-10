@@ -258,7 +258,3 @@
   .thinking { animation: none; color: var(--text-muted); }
   .suggestion-pill { transition: none; }
 }
-
-/* Beats the site-wide justify rule in index.css. */
-.ai-chatbot-wrapper .chatbot-window p,
-.ai-chatbot-wrapper .chatbot-window li { text-align: left !important; }

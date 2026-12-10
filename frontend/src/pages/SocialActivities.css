@@ -154,13 +154,6 @@
   max-width: none;
 }
 
-@media (min-width: 769px) {
-  :is(.social-csr-section, .social-outreach-section) .section-intro {
-    text-align: justify;
-    text-align-last: center;
-    hyphens: auto;
-  }
-}
 
 .csr-cards-grid {
   display: grid;

@@ -24,8 +24,6 @@
   line-height: 1.8;
   margin-bottom: 1.5rem;
   max-width: none;
-  text-align: justify;
-  hyphens: auto;
 }
 
 /* Jackson monument box */
@@ -474,8 +472,6 @@
   font-size: 0.95rem;
   line-height: 1.8;
   color: var(--gray-800);
-  text-align: justify;
-  hyphens: auto;
 }
 
 .vision-statement-card {
@@ -498,8 +494,6 @@
 }
 
 .vision-statement-text {
-  text-align: justify;
-  hyphens: auto;
   font-size: 1.05rem;
   line-height: 1.7;
   color: var(--navy);
@@ -513,7 +507,6 @@
 }
 
 .mission-points-list li {
-  text-align: justify;
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;

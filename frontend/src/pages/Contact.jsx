@@ -231,9 +231,6 @@ const Contact = () => {
         <div className="container contact-grid">
           {/* Contact Info column */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="contact-info-col"
           >
@@ -294,9 +291,6 @@ const Contact = () => {
 
           {/* Form column */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="contact-form-col"
           >

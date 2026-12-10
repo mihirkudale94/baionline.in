@@ -100,9 +100,6 @@ const Events = () => {
                     type="button"
                     key={img.src}
                     className="events-gallery-tile"
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: Math.min(idx, 6) * 0.05 }}
                     onClick={() => openLightbox(img.src, img.caption)}
                     aria-label={`View photo: ${img.caption}`}
@@ -135,9 +132,6 @@ const Events = () => {
             {data.upcoming.map((ev, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="event-card glass-card"
               >
@@ -166,9 +160,6 @@ const Events = () => {
             {data.past.map((ev, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
                 className="event-timeline-card glass-card"
               >
@@ -207,9 +198,6 @@ const Events = () => {
             {data.siteVisits.map((visit, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="sitevisit-card glass-card"
                 onClick={() => openLightbox(visit.image, visit.title)}

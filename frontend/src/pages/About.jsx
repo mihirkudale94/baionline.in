@@ -95,9 +95,6 @@ const About = () => {
       <section className="about-history-section">
         <div className="container history-grid">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="history-content-col"
           >
@@ -112,9 +109,6 @@ const About = () => {
                 {content.history_stats.map((stat, idx) => (
                   <motion.div
                     key={idx}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: idx * 0.08 }}
                     className="history-stat-card"
                   >
@@ -127,9 +121,6 @@ const About = () => {
           </motion.div>
           
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="history-meta-col"
           >
@@ -172,9 +163,6 @@ const About = () => {
 
           <div className="heritage-photos-grid">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="heritage-photo-tile"
             >
@@ -273,9 +261,6 @@ const About = () => {
             {values.map((val, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
                 className="value-card glass-card"
               >
@@ -298,9 +283,6 @@ const About = () => {
               <div className="section-title-line"></div>
             </div>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="whoweare-text"
             >
@@ -308,9 +290,6 @@ const About = () => {
             </motion.p>
             {content.vision_statement && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="vision-statement-card"
               >
@@ -344,9 +323,6 @@ const About = () => {
                 return (
                   <motion.div
                     key={idx}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: idx * 0.1 }}
                     className="whatwedo-card glass-card"
                   >
@@ -378,9 +354,6 @@ const About = () => {
               {content.why_join.map((point, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, x: -15 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   className="whyjoin-item"
                 >
@@ -406,9 +379,6 @@ const About = () => {
             {content.achievements.map((ach, idx) => (
               <motion.div 
                 key={idx}
-                initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
                 className="achievement-timeline-card glass-card"
               >

@@ -90,9 +90,6 @@ const Home = () => {
             
             {/* History Section */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="welcome-text-block glass-card"
             >
@@ -125,9 +122,6 @@ const Home = () => {
 
             {/* Indian Construction Bulletin Section */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="bulletin-section glass-card"
             >
@@ -160,9 +154,6 @@ const Home = () => {
 
             {/* Announcements Section */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="announcements-layout glass-card"
             >
@@ -200,9 +191,6 @@ const Home = () => {
             {/* Events Gallery Section - temporarily hidden */}
             {false && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="events-gallery-layout glass-card"
             >
@@ -354,9 +342,6 @@ const Home = () => {
       <section className="presence-band" aria-labelledby="presence-title">
         <div className="container">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <span className="presence-eyebrow">Our Presence</span>

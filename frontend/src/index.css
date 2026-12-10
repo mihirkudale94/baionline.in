@@ -85,30 +85,7 @@ img, video {
   max-width: 100%;
 }
 
-/* Site-wide justified body copy on tablet and desktop. !important overrides
-   per-component left/center alignment. Headings, nav, buttons and form
-   controls are left alone so short single-line labels keep their layout.
-   Phones keep normal alignment: columns there are too narrow to justify
-   without wide gaps between words. */
 @media (min-width: 769px) {
-  /* List items and table cells are short, and the excluded card texts sit
-     in narrow columns: justifying those only opens gaps between words, so
-     they keep their own alignment. */
-  :is(p, blockquote, dd, figcaption):not(:is(
-    .csr-card p, .inquiry-info-col p,
-    .value-card p, .wbsc-why-card p, .minister-details p,
-    .communique-links-list p, .news-desc, .outreach-text, .service-card-desc,
-    .sitevisit-desc, .step-flow-desc, .wbsc-entry-term-value,
-    .section-intro, .vision-statement-text, .wbsc-advance-body,
-    .wbsc-download-desc, .wbsc-pay-note, .membership-form-card > p,
-    .sponsors-info-card > p, .non-member-info-card > p
-  )) {
-    text-align: justify !important;
-    text-justify: inter-word;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-  }
-
   /* Cards and sections fill the screen, but a line of body text stops at a
      readable length (~80 characters) on wide monitors. */
   p {

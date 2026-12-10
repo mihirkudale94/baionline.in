@@ -28,9 +28,6 @@ const Activities = () => {
               key={act.slug}
               id={act.slug}
               className={`activity-row ${idx % 2 === 1 ? "activity-row-reverse" : ""}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5 }}
             >
               <div className="activity-media">

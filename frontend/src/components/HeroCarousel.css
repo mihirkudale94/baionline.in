@@ -12,8 +12,8 @@
   width: 100%;
 }
 
-/* Swiper's `autoHeight` resizes the banner to each photo, so every
-   photograph is shown whole at full width — never cropped or letterboxed. */
+/* Swiper's `autoHeight` resizes the banner to each photo, so photographs are
+   shown whole at full width unless a height is set below. */
 .hero-slide {
   width: 100%;
 }
@@ -22,6 +22,17 @@
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* On the home page, trim the photo on larger screens so the headline below it
+   is visible without scrolling. */
+@media (min-width: 769px) {
+  .hero-carousel-container:has(+ .hero-intro) .hero-slide-img {
+    height: 58vh;
+    min-height: 280px;
+    object-fit: cover;
+    object-position: center 10%;
+  }
 }
 
 /* ---------------------------------------------------------------------
