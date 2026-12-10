@@ -22,7 +22,7 @@ const DATA = [
 const SERVICES = [
   ["Vercel", "hosts the website and keeps server logs."],
   ["Groq", "an AI service that receives your chat messages to write the replies."],
-  ["Google", "provides the map on the Contact page, video thumbnails on the home page and, where enabled, the reCAPTCHA spam check. Google may set its own cookies."],
+  ["Google", "provides the map on the Contact page, video thumbnails on the home page, Gmail to deliver your enquiries to the office and, where enabled, the reCAPTCHA spam check. Google may set its own cookies."],
   ["Razorpay", "processes online payments when they are available."]
 ];
 

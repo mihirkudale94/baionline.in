@@ -2,9 +2,13 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 import sqlite3
 import os
+import re
 import json
 import datetime
 import threading
+import logging
+import smtplib
+from email.message import EmailMessage
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -12,6 +16,7 @@ import urllib.request
 import storage
 
 router = APIRouter(prefix="/api", tags=["submissions"])
+log = logging.getLogger(__name__)
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "submissions.db")
 
@@ -117,6 +122,36 @@ def _validate_payload(data: dict) -> str:
     return payload
 
 
+def email_settings():
+    """The sending account, its password and who receives enquiries, or None.
+
+    Change the addresses in the host's environment variables; no code change.
+    """
+    user = os.getenv("SMTP_USER", "").strip()
+    # Google shows app passwords in groups of four; the spaces are not part of it.
+    password = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
+    if not user or not password:
+        return None
+    return user, password, os.getenv("ENQUIRY_EMAIL", "").strip() or user
+
+
+def _send_email(settings, form_type: str, data: dict) -> None:
+    user, password, recipient = settings
+    message = EmailMessage()
+    # Visitor text must not be able to add headers.
+    message["Subject"] = f"Website enquiry: {' '.join(form_type.split())[:60]}"
+    message["From"] = user
+    message["To"] = recipient
+    reply_to = str(data.get("email", "")).strip()
+    if re.fullmatch(r"[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+", reply_to):
+        message["Reply-To"] = reply_to
+    message.set_content("\n".join(f"{key}: {value}" for key, value in data.items()))
+    host = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
+    with smtplib.SMTP_SSL(host, 465, timeout=15) as server:
+        server.login(user, password)
+        server.send_message(message)
+
+
 def _init_db():
     conn = sqlite3.connect(DB_PATH)
     conn.execute(
@@ -144,7 +179,10 @@ class SubmissionIn(BaseModel):
 
 @router.post("/submissions")
 def create_submission(sub: SubmissionIn, request: Request):
-    storage.require()
+    settings = email_settings()
+    # An enquiry has to reach someone: by email, or on a host that keeps records.
+    if not settings:
+        storage.require()
     if not sub.form_type or not sub.data:
         raise HTTPException(status_code=400, detail="form_type and data are required")
     # A spent token is of no use to anyone, so it never reaches the table.
@@ -158,11 +196,26 @@ def create_submission(sub: SubmissionIn, request: Request):
             detail="Too many submissions from this address. Please try again later.",
         )
     _check_recaptcha(sub.form_type, token)
+    if storage.AVAILABLE:
+        _save(sub.form_type, payload, now)
+    if settings:
+        try:
+            _send_email(settings, sub.form_type, data)
+        except (OSError, smtplib.SMTPException, ValueError) as error:
+            log.warning("Enquiry email failed: %s", error)
+            if not storage.AVAILABLE:
+                raise HTTPException(
+                    status_code=502,
+                    detail="Your message could not be sent. Please contact us directly.",
+                ) from None
+    return {"status": "ok"}
+
+
+def _save(form_type: str, payload: str, now: datetime.datetime) -> None:
     conn = sqlite3.connect(DB_PATH)
     conn.execute(
         "INSERT INTO submissions (form_type, payload, created_at) VALUES (?, ?, ?)",
-        (sub.form_type, payload, now.isoformat()),
+        (form_type, payload, now.isoformat()),
     )
     conn.commit()
     conn.close()
-    return {"status": "ok"}
