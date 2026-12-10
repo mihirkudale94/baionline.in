@@ -97,7 +97,7 @@ const Home = () => {
               <h2 className="welcome-title">Building Better Infrastructure. Empowering the Construction Industry.</h2>
               <div className="title-line"></div>
               <p className="welcome-desc">
-                Founded in 1941 right here in Pune under the guidance of Brig. C.V.S. Jackson of Military Engineering Services, the Builders' Association of India (BAI) began as a body to find solutions to builders' problems — and Pune Centre carries that founding legacy forward today, representing builders, contractors, consultants, engineers and developers in and around the city. As a constituent centre of BAI's nationwide network, Pune Centre also connects its members to India's largest construction industry body — 264+ regional centres strong across the country.
+                Founded in 1941 right here in Pune under the guidance of Brig. C.V.S. Jackson of Military Engineering Services, the Builders Association of India (BAI) began as a body to find solutions to builders' problems — and Pune Centre carries that founding legacy forward today, representing builders, contractors, consultants, engineers and developers in and around the city. As a constituent centre of BAI's nationwide network, Pune Centre also connects its members to India's largest construction industry body — 264+ regional centres strong across the country.
               </p>
               <div className="welcome-features-list">
                 <div className="feature-item">
@@ -353,10 +353,10 @@ const Home = () => {
               <figure className="map-card">
                 <img
                   src="/images/maps/map-171.png"
-                  alt="Builders' Association of India map showing Centres by region and state"
+                  alt="Builders Association of India map showing Centres by region and state"
                   className="india-map-img"
                   loading="lazy"
-                  onClick={() => handleOpenLightbox("/images/maps/map-171.png", "Builders' Association of India Map")}
+                  onClick={() => handleOpenLightbox("/images/maps/map-171.png", "Builders Association of India Map")}
                 />
               </figure>
               <figure className="map-card">

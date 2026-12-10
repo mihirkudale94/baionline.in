@@ -53,7 +53,7 @@ const Navbar = () => {
             className="navbar-logo"
           />
           <div className="logo-text">
-            <span className="logo-title">BUILDERS' ASSOCIATION OF INDIA</span>
+            <span className="logo-title">BUILDERS ASSOCIATION OF INDIA</span>
             <span className="logo-subtitle">Pune Centre</span>
           </div>
         </Link>

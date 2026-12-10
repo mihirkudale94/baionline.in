@@ -60,7 +60,7 @@ function fetchWithTimeout(url, options = {}) {
    banner below the fold — update all three together. */
 export const heroIntro = {
   tag: "Estd. 1941 · Pune — The Mother Centre",
-  title: "Builders' Association of India",
+  title: "Builders Association of India",
   subtitle:
     "India's apex association of engineering construction contractors and builders — 264+ centres, 25,000+ members, since 1941."
 };
@@ -402,7 +402,7 @@ export const wbscAwardsData = {
   entryTerms: [
     { label: "Entry fee", value: "₹25,000 + GST @ 18% per entry (and other taxes as applicable), payable with the application" },
     { label: "Entry form", value: "Free of cost — use a photocopy, or complete the soft copy and submit a printout" },
-    { label: "Cheque in favour of", value: "Builders' Association of India – Pune Centre" },
+    { label: "Cheque in favour of", value: "Builders Association of India – Pune Centre" },
     { label: "Presentation", value: "Maximum 30 minutes to the Panel of Juries, including PowerPoint and video" },
     { label: "Submission", value: "A copy of the presentation must reach the BAI Office at least 10 days before the presentation date" },
     { label: "Video format", value: "AVI only, maximum 10 minutes" },
@@ -463,7 +463,7 @@ export const wbscAwardsData = {
         "Supporting photographs, documents, certificates and other appropriate data",
         "The entry form and supporting documents, well bound or filed",
         "Applicant's signature, name and company stamp",
-        "Cheque for the entry fee in favour of Builders' Association of India – Pune Centre"
+        "Cheque for the entry fee in favour of Builders Association of India – Pune Centre"
       ]
     }
   ],
@@ -1654,7 +1654,7 @@ export const membershipPageData = {
   title: "Membership Application",
   subtitle: "Join the All-India Association of Engineering Construction Contractors & Builders",
   headOffice: {
-    name: "Builders' Association of India",
+    name: "Builders Association of India",
     tagline: "All-India Association of Engineering Construction Contractors & Builders",
     address: "G-1/G-20, 7th Floor, Commerce Centre, J. Dadajee Road, Tardeo, Mumbai 400034",
     phones: "022-2351 4802 · 022-2352 0507 · 022-2352 1328",
@@ -1781,7 +1781,7 @@ export const membershipPageData = {
     title: "Declaration & Undertaking",
     intro: "The completed form is addressed to the Executive Secretary at Head Office and carries the following undertaking:",
     points: [
-      "A request to enrol the applicant as an Annual, Patron, Corporate or Affiliated Association member of Builders' Association of India.",
+      "A request to enrol the applicant as an Annual, Patron, Corporate or Affiliated Association member of Builders Association of India.",
       "Confirmation that the applicant is connected with the building profession, trade and construction industry in the categories ticked on the form.",
       "Confirmation that the applicant has read the Rules and Regulations of the Association and agrees to abide by them — the Rules are supplied by Head Office on request.",
       "Details of the amount remitted towards the new membership subscription, with the Demand Draft or NEFT/RTGS reference number and date."
@@ -1789,9 +1789,9 @@ export const membershipPageData = {
   },
   payment: {
     title: "Payment & Submission",
-    beneficiary: "BUILDERS' ASSOCIATION OF INDIA",
+    beneficiary: "BUILDERS ASSOCIATION OF INDIA",
     modes: "Demand Draft / NEFT / RTGS drawn in favour of the beneficiary name above.",
-    addressee: "The Executive Secretary, Builders' Association of India",
+    addressee: "The Executive Secretary, Builders Association of India",
     address: "G-1/G-20, 7th Floor, Commerce Centre, J. Dadajee Road, Tardeo, Mumbai 400034",
     gstin: "27AAATB0212F1ZI",
     notes: [
@@ -1801,7 +1801,7 @@ export const membershipPageData = {
   },
   importantNotes: [
     "The membership application should be recommended by a Centre — Pune applicants may route it through BAI Pune Centre.",
-    "Admission is subject to the approval of the Managing Committee of Builders' Association of India.",
+    "Admission is subject to the approval of the Managing Committee of Builders Association of India.",
     "Applicants are further certified in their respective category. Such certification is available on payment of certain charges, details of which can be had on request."
   ],
   howToJoin: [

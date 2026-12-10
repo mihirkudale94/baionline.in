@@ -147,7 +147,7 @@ function verifyPayment(response) {
 export async function payForMembership(applicant) {
   const order = await postJson("order", applicant);
   return openCheckout(order, {
-    name: "Builders' Association of India",
+    name: "Builders Association of India",
     description: order.category_label,
     verify: verifyPayment
   });

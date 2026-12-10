@@ -72,7 +72,7 @@ async function postJson(path, body) {
 export async function paySponsorship(details) {
   const order = await postJson("order", details);
   return openCheckout(order, {
-    name: "Builders' Association of India — Pune Centre",
+    name: "Builders Association of India — Pune Centre",
     description: `${order.tier_label} — Sponsorship`,
     verify: (response) =>
       postJson("verify", {

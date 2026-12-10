@@ -196,7 +196,7 @@ export function generateGSTInvoice({
   <div class="invoice-card">
     <div class="invoice-header">
       <div>
-        <h1 class="brand-title">Builders' Association of India</h1>
+        <h1 class="brand-title">Builders Association of India</h1>
         <p class="brand-sub">Pune Centre — Origin of Movement (Estd. 1941)</p>
         <span class="gst-tag">GSTIN: 27AAAAA0000A1Z5 | SAC: 999599</span>
       </div>
@@ -248,7 +248,7 @@ export function generateGSTInvoice({
       <div class="verify-icon">✓</div>
       <div class="verify-text">
         <p>Verified Payment — Secured by Razorpay Gateway</p>
-        <span>Payment status is verified and recorded by Builders' Association of India (Pune Centre).</span>
+        <span>Payment status is verified and recorded by Builders Association of India (Pune Centre).</span>
       </div>
     </div>
 

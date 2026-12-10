@@ -337,7 +337,7 @@ const SocialActivities = () => {
             <div className="inquiry-info-col">
               <h2>Join Our CSR Initiatives</h2>
               <p>
-                We invite corporate members, developers, healthcare partners, NGOs, and individual professionals to join hands with Builders' Association of India, Pune Centre. 
+                We invite corporate members, developers, healthcare partners, NGOs, and individual professionals to join hands with Builders Association of India, Pune Centre. 
               </p>
               <ul className="inquiry-benefits-list">
                 <li>

@@ -62,7 +62,7 @@ const PastPresidents = () => {
     <div className="presidents-page-wrapper">
       <PageHero
         image="/images/heritage/founding-members-bai.jpg"
-        alt="Founding members of the Builders' Association of India, photographed in 1941"
+        alt="Founding members of the Builders Association of India, photographed in 1941"
         tag="Pune Centre Archives"
         title="Past Office Bearers"
         subtitle="Honor roll of BAI Pune Centre's own leaders through the years"
@@ -150,7 +150,7 @@ const PastPresidents = () => {
             <h2 className="section-title">BAI National — Past Presidents</h2>
             <div className="section-title-line"></div>
             <p className="section-intro">
-              Pune is the founding city of the Builders’ Association of India (BAI), the national body to which BAI Pune Centre belongs. Shown below for historical reference is the lineage of the Association’s national presidents since 1941.
+              Pune is the founding city of the Builders Association of India (BAI), the national body to which BAI Pune Centre belongs. Shown below for historical reference is the lineage of the Association’s national presidents since 1941.
             </p>
           </div>
           <ol className="decade-timeline">

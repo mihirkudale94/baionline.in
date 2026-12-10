@@ -293,7 +293,7 @@
   }
   /* The wordmark wraps to two lines here, which frees ~80px and keeps the
      menu legible instead of shrinking it. Header height is unchanged.
-     185px breaks it cleanly after "BUILDERS' ASSOCIATION" (which needs 176px);
+     185px breaks it cleanly after "BUILDERS ASSOCIATION" (which needs 176px);
      going narrower spills it onto a third line. */
   .logo-title {
     font-size: 0.9rem;
