@@ -312,3 +312,15 @@ ul {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Small text links get a taller tap area on phones. */
+@media (max-width: 768px) {
+  .ticker-item,
+  .ann-email,
+  .yt-channel-link,
+  .feed-download-link,
+  .contact-text a {
+    display: inline-block;
+    padding-block: 0.45rem;
+  }
+}

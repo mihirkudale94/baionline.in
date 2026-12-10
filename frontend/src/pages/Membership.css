@@ -19,7 +19,7 @@
   padding-left: 0.7rem;
   margin-left: 0.2rem;
   border-left: 1px solid rgba(255,255,255,0.35);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   opacity: 0.85;
 }
@@ -45,7 +45,7 @@
   color: var(--primary-dark);
   border-radius: var(--r-pill);
   font-family: var(--font-heading);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
@@ -80,7 +80,7 @@
 }
 .membership-fee-amount svg { font-size: 1.05rem; color: var(--primary); align-self: center; }
 .membership-fee-amount strong { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 800; line-height: 1; }
-.membership-fee-amount span { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-left: 0.3rem; }
+.membership-fee-amount span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-left: 0.3rem; }
 .membership-fee-breakup { list-style: none; padding: 0; margin: 1rem 0 1.25rem; flex-grow: 1; }
 .membership-fee-breakup li {
   display: flex;
@@ -229,7 +229,7 @@
 .membership-payment-label {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: var(--primary);
@@ -316,7 +316,7 @@
 }
 .membership-form-banner-text h3 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--navy); font-weight: 700; margin-bottom: 0.4rem; }
 .membership-form-banner-text p { font-size: 0.82rem; color: var(--gray-800); line-height: 1.6; margin-bottom: 0.5rem; }
-.membership-form-banner-meta { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
+.membership-form-banner-meta { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
 .membership-form-banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin-top: auto; }
 .membership-form-banner-btn {
   display: inline-flex;

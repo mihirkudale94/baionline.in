@@ -80,7 +80,7 @@
 .brig-title-tag {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   color: var(--primary-soft);

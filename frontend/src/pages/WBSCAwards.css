@@ -129,7 +129,7 @@
 }
 
 .wbsc-hero-credit {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.62);
 }
@@ -230,7 +230,7 @@
 }
 .wbsc-download-meta {
   font-family: var(--font-heading);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -478,7 +478,7 @@
 .wbsc-entry-term-label {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -630,7 +630,7 @@
 .wbsc-schedule-date {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

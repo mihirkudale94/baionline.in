@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { getAboutData, submitForm } from "../services/api";
 import { FaHistory, FaBullseye, FaUsers, FaAward, FaChevronDown, FaFilePdf, FaEnvelopeOpenText, FaCheckCircle, FaTools, FaLandmark, FaHandsHelping, FaGraduationCap, FaTrophy, FaImage } from "react-icons/fa";
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import PhoneFold from "../components/PhoneFold";
 import PageHero from "../components/PageHero";
 import "./About.css";
 
@@ -92,7 +93,8 @@ const About = () => {
       />
 
       {/* 2. Main History Content */}
-      <section className="about-history-section">
+      <PhoneFold label="Our foundation">
+<section className="about-history-section">
         <div className="container history-grid">
           <motion.div
             transition={{ duration: 0.8 }}
@@ -151,9 +153,11 @@ const About = () => {
           </motion.div>
         </div>
       </section>
+</PhoneFold>
 
       {/* 2b. Historical Heritage — Jackson Hut */}
-      <section className="about-heritage-section">
+      <PhoneFold label="Our heritage">
+<section className="about-heritage-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Rich Legacy</span>
@@ -247,6 +251,7 @@ const About = () => {
           </div>
         </div>
       </section>
+</PhoneFold>
 
       {/* 3. Core Pillars Grid */}
       <section className="about-values-section">
@@ -310,7 +315,8 @@ const About = () => {
 
       {/* 3c. What We Do */}
       {content.what_we_do && (
-        <section className="about-whatwedo-section">
+        <PhoneFold label="What we do">
+<section className="about-whatwedo-section">
           <div className="container">
             <div className="section-header text-center">
               <span className="subtitle">Our Focus Areas</span>
@@ -339,6 +345,7 @@ const About = () => {
             </div>
           </div>
         </section>
+</PhoneFold>
       )}
 
       {/* 3d. Why Join */}
@@ -367,7 +374,8 @@ const About = () => {
       )}
 
       {/* 4. Key Achievements Section */}
-      <section className="about-achievements-section">
+      <PhoneFold label="All achievements">
+<section className="about-achievements-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Milestones</span>
@@ -389,6 +397,7 @@ const About = () => {
           </div>
         </div>
       </section>
+</PhoneFold>
 
       {/* 5. Vision, Constitution & Brochure Accordions */}
       <section className="about-accordions-section">

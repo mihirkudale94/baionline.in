@@ -4,11 +4,24 @@
   background: var(--ink);
 }
 
-/* Full width at the photo's own height — shown whole, never cropped. */
+/* Full width at the photo's own height; trimmed on larger screens (below). */
 .page-hero-photo-img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Keeps the page title visible without scrolling. */
+@media (min-width: 769px) {
+  .page-hero-photo-img {
+    max-height: 52vh;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+  /* The founders' group photo fills its frame: show it whole, not cropped. */
+  .page-hero-photo-img[src*="founding-members"] {
+    object-fit: contain;
+  }
 }
 
 /* Stand-in for a banner whose photograph is not ready yet. Keeps a banner's

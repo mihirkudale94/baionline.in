@@ -24,10 +24,10 @@
   display: block;
 }
 
-/* On the home page, trim the photo on larger screens so the headline below it
-   is visible without scrolling. */
+/* Trim the photo on larger screens so the heading below it is visible without
+   scrolling. */
 @media (min-width: 769px) {
-  .hero-carousel-container:has(+ .hero-intro) .hero-slide-img {
+  .hero-slide-img {
     height: 58vh;
     min-height: 280px;
     object-fit: cover;

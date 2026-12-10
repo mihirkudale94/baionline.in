@@ -6,6 +6,7 @@ import StepFlow from "../components/StepFlow";
 import MembershipPaymentModal from "../components/MembershipPaymentModal";
 import ImageLightbox from "../components/ImageLightbox";
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import PhoneFold from "../components/PhoneFold";
 import "./WBSCAwards.css";
 
 /* React's synthetic onError is unreliable for these frames: an image carrying
@@ -124,7 +125,8 @@ const WBSCAwards = () => {
         </div>
       </section>
 
-      <section className="wbsc-why-section">
+      <PhoneFold label="Why participate">
+<section className="wbsc-why-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Benefits</span>
@@ -146,6 +148,7 @@ const WBSCAwards = () => {
           </div>
         </div>
       </section>
+</PhoneFold>
 
       {/* Ceremony gallery. Placed straight after the benefits and ahead of the
           entry detail: a builder weighing the entry fee sees what recognition
@@ -247,7 +250,8 @@ const WBSCAwards = () => {
         </div>
       </section>
 
-      <section className="wbsc-process-section">
+      <PhoneFold label="Competition process">
+<section className="wbsc-process-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Process</span>
@@ -257,6 +261,7 @@ const WBSCAwards = () => {
           <StepFlow steps={data.process} />
         </div>
       </section>
+</PhoneFold>
 
       {/* Tentative programme from the invitation circular. Only the entry
           form date is fixed; the rest are conveyed to applicants directly. */}
@@ -327,7 +332,8 @@ const WBSCAwards = () => {
       </section>
 
       {/* What to assemble before opening the entry form. */}
-      <section className="wbsc-checklist-section">
+      <PhoneFold label="Entry form details">
+<section className="wbsc-checklist-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Before you apply</span>
@@ -352,8 +358,10 @@ const WBSCAwards = () => {
           </div>
         </div>
       </section>
+</PhoneFold>
 
-      <section className="wbsc-entry-terms-section" id="wbsc-entry-terms">
+      <PhoneFold label="Fees and terms">
+<section className="wbsc-entry-terms-section" id="wbsc-entry-terms">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Entry</span>
@@ -397,6 +405,7 @@ const WBSCAwards = () => {
           </ul>
         </div>
       </section>
+</PhoneFold>
 
       {/* Advance reservation for the next two editions — new with the
           2026 circular, and the reason entries stay open year-round. */}
@@ -421,7 +430,8 @@ const WBSCAwards = () => {
       </section>
 
       {/* Lifetime achievement award presented alongside the WBSC. */}
-      <section className="wbsc-nirman-section">
+      <PhoneFold label="Nirman Ratna awardees">
+<section className="wbsc-nirman-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">{nirman.subtitle}</span>
@@ -445,8 +455,10 @@ const WBSCAwards = () => {
           </div>
         </div>
       </section>
+</PhoneFold>
 
-      <section className="wbsc-archive-section">
+      <PhoneFold label="Past editions">
+<section className="wbsc-archive-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">30 Years of Excellence</span>
@@ -545,6 +557,7 @@ const WBSCAwards = () => {
           <p className="wbsc-archive-note">{archive.note}</p>
         </div>
       </section>
+</PhoneFold>
 
       <ImageLightbox
         src={lightbox?.src}

@@ -8,6 +8,9 @@ import useDocumentTitle from "../hooks/useDocumentTitle";
 import PageHero from "../components/PageHero";
 import "./Events.css";
 
+// Photos shown before "Load more".
+const PHOTO_PAGE = 24;
+
 const Events = () => {
   const data = eventsPageData;
   useDocumentTitle("Events");
@@ -16,10 +19,22 @@ const Events = () => {
   const [lightboxAlt, setLightboxAlt] = useState("");
   const [activeAlbum, setActiveAlbum] = useState("all");
   const galleryRef = useRef(null);
+  const [limit, setLimit] = useState(PHOTO_PAGE);
 
   const albumsById = Object.fromEntries(data.albums.map((a) => [a.id, a]));
   const visibleAlbums = activeAlbum === "all" ? data.albums : data.albums.filter((a) => a.id === activeAlbum);
   const totalPhotos = data.albums.reduce((sum, a) => sum + a.photos.length, 0);
+
+  const shownAlbums = [];
+  let room = limit;
+  for (const album of visibleAlbums) {
+    if (room <= 0) break;
+    shownAlbums.push({ ...album, shown: album.photos.slice(0, room) });
+    room -= album.photos.length;
+  }
+  const remaining = visibleAlbums.reduce((sum, a) => sum + a.photos.length, 0) - limit;
+
+  useEffect(() => setLimit(PHOTO_PAGE), [activeAlbum]);
 
   const openLightbox = (src, alt) => {
     setLightboxSrc(src);
@@ -84,7 +99,7 @@ const Events = () => {
             )}
           </div>
 
-          {visibleAlbums.map((album) => (
+          {shownAlbums.map((album) => (
             <div key={album.id} className="events-album" id={`album-${album.id}`}>
               <div className="events-album-header">
                 <h3>{album.title}</h3>
@@ -95,7 +110,7 @@ const Events = () => {
                 </div>
               </div>
               <div className="events-gallery-grid">
-                {album.photos.map((img, idx) => (
+                {album.shown.map((img, idx) => (
                   <motion.button
                     type="button"
                     key={img.src}
@@ -117,6 +132,13 @@ const Events = () => {
               </div>
             </div>
           ))}
+          {remaining > 0 && (
+            <div className="text-center">
+              <button type="button" className="btn btn-primary" onClick={() => setLimit(limit + PHOTO_PAGE)}>
+                Load more photos ({remaining} left)
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
