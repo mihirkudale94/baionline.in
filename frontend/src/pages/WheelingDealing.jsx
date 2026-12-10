@@ -2,7 +2,10 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaTruckLoading, FaSearch, FaUserAlt, FaUserCheck, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 import PageHero from "../components/PageHero";
+import contactData from "../../../backend/data/site-content/contact-data.json";
 import "./WheelingDealing.css";
+
+const { office } = contactData;
 
 const WheelingDealing = ({ defaultTab = "listings" }) => {
   const [activeTab, setActiveTab] = useState(defaultTab);
@@ -23,33 +26,6 @@ const WheelingDealing = ({ defaultTab = "listings" }) => {
     { id: 4, equipment: "Volvo EC210 Excavator", rate: "₹2,500 / hr", firm: "Mayflower Infrastructure", contact: "98450-12000", city: "Bangalore", category: "Earthmovers" },
     { id: 5, equipment: "Ajax Fiori Concrete Mixer", rate: "₹8,000 / day", firm: "Deepika Infratech Ltd.", contact: "96112-40200", city: "Hyderabad", category: "Concrete" }
   ];
-
-  // Forms state
-  const [memberForm, setMemberForm] = useState({ memberNo: "", firmName: "", tel: "", email: "", details: "" });
-  const [nonMemberForm, setNonMemberForm] = useState({ name: "", firmName: "", address: "", tel: "", email: "", details: "" });
-  
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleMemberSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setMemberForm({ memberNo: "", firmName: "", tel: "", email: "", details: "" });
-    }, 1200);
-  };
-
-  const handleNonMemberSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setNonMemberForm({ name: "", firmName: "", address: "", tel: "", email: "", details: "" });
-    }, 1200);
-  };
 
   const categories = ["All", "Earthmovers", "Concrete", "Cranes"];
 
@@ -76,13 +52,13 @@ const WheelingDealing = ({ defaultTab = "listings" }) => {
           
           {/* Tab Buttons */}
           <div className="wd-tabs-header">
-            <button className={`tab-btn ${activeTab === "listings" ? "active" : ""}`} onClick={() => { setActiveTab("listings"); setSubmitted(false); }}>
+            <button className={`tab-btn ${activeTab === "listings" ? "active" : ""}`} onClick={() => { setActiveTab("listings"); }}>
               <FaTruckLoading /> Equipment Listings
             </button>
-            <button className={`tab-btn ${activeTab === "member" ? "active" : ""}`} onClick={() => { setActiveTab("member"); setSubmitted(false); }}>
+            <button className={`tab-btn ${activeTab === "member" ? "active" : ""}`} onClick={() => { setActiveTab("member"); }}>
               <FaUserCheck /> Member Postings
             </button>
-            <button className={`tab-btn ${activeTab === "nonmember" ? "active" : ""}`} onClick={() => { setActiveTab("nonmember"); setSubmitted(false); }}>
+            <button className={`tab-btn ${activeTab === "nonmember" ? "active" : ""}`} onClick={() => { setActiveTab("nonmember"); }}>
               <FaUserAlt /> Non-Member Postings
             </button>
           </div>
@@ -154,168 +130,34 @@ const WheelingDealing = ({ defaultTab = "listings" }) => {
                 </motion.div>
               )}
 
-              {/* Tab 2: Member Form Post */}
-              {activeTab === "member" && (
+              {/* Posting tabs: online posting is not available, so say so. */}
+              {activeTab !== "listings" && (
                 <motion.div
-                  key="member"
+                  key={activeTab}
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   className="form-panel-content"
                 >
-                  <div className="form-card-container glass-card">
-                    <h2>Post Equipment (BAI Members)</h2>
-                    <p className="form-helper-text">Post your idle cranes, generators or mixers to rent them out to other developer firms.</p>
-
-                    {submitted ? (
-                      <div className="success-banner">
-                        <span className="success-icon">✓</span>
-                        <h3>Post Registered!</h3>
-                        <p>Your machinery listing is saved and will appear in the Display Area after authorization.</p>
-                        <button className="btn btn-outline btn-sm" onClick={() => setSubmitted(false)}>Post Another Equipment</button>
-                      </div>
-                    ) : (
-                      <form onSubmit={handleMemberSubmit} className="wd-inputs-form">
-                        <div className="form-grid-columns">
-                          <div className="form-group">
-                            <label>Membership Number*</label>
-                            <input 
-                              type="text" required placeholder="e.g. BAI/MEM/56100" 
-                              value={memberForm.memberNo}
-                              onChange={(e) => setMemberForm({ ...memberForm, memberNo: e.target.value })}
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Member Firm Name*</label>
-                            <input 
-                              type="text" required placeholder="Firm name" 
-                              value={memberForm.firmName}
-                              onChange={(e) => setMemberForm({ ...memberForm, firmName: e.target.value })}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="form-grid-columns">
-                          <div className="form-group">
-                            <label>Telephone/Mobile*</label>
-                            <input 
-                              type="tel" required placeholder="10-digit number" 
-                              value={memberForm.tel}
-                              onChange={(e) => setMemberForm({ ...memberForm, tel: e.target.value })}
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Email Address*</label>
-                            <input 
-                              type="email" required placeholder="email@firm.com" 
-                              value={memberForm.email}
-                              onChange={(e) => setMemberForm({ ...memberForm, email: e.target.value })}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="form-group">
-                          <label>Equipment Particulars & Rates*</label>
-                          <textarea 
-                            rows={3} required placeholder="Detailed specifications, model year, and hire rate expected..." 
-                            value={memberForm.details}
-                            onChange={(e) => setMemberForm({ ...memberForm, details: e.target.value })}
-                          />
-                        </div>
-
-                        <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
-                          {loading ? "Submitting post..." : "Register Member Listing"}
-                        </button>
-                      </form>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-
-              {/* Tab 3: Non-Member Form Post */}
-              {activeTab === "nonmember" && (
-                <motion.div
-                  key="nonmember"
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  className="form-panel-content"
-                >
-                  <div className="form-card-container glass-card">
-                    <h2>Post Equipment (Non-Members)</h2>
-                    <p className="form-helper-text">Advertise machinery for hire or seek equipment details from BAI's network.</p>
-
-                    {submitted ? (
-                      <div className="success-banner">
-                        <span className="success-icon">✓</span>
-                        <h3>Post Registered!</h3>
-                        <p>Your inquiry is saved. A BAI coordinator will contact you shortly regarding the listing terms.</p>
-                        <button className="btn btn-outline btn-sm" onClick={() => setSubmitted(false)}>Post Another Request</button>
-                      </div>
-                    ) : (
-                      <form onSubmit={handleNonMemberSubmit} className="wd-inputs-form">
-                        
-                        <div className="form-grid-columns">
-                          <div className="form-group">
-                            <label>Contact Person Name*</label>
-                            <input 
-                              type="text" required placeholder="Enter contact name" 
-                              value={nonMemberForm.name}
-                              onChange={(e) => setNonMemberForm({ ...nonMemberForm, name: e.target.value })}
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Firm Name*</label>
-                            <input 
-                              type="text" required placeholder="Firm name" 
-                              value={nonMemberForm.firmName}
-                              onChange={(e) => setNonMemberForm({ ...nonMemberForm, firmName: e.target.value })}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="form-group">
-                          <label>Office Address*</label>
-                          <textarea 
-                            rows={2} required placeholder="Enter office mailing address" 
-                            value={nonMemberForm.address}
-                            onChange={(e) => setNonMemberForm({ ...nonMemberForm, address: e.target.value })}
-                          />
-                        </div>
-
-                        <div className="form-grid-columns">
-                          <div className="form-group">
-                            <label>Telephone/Mobile*</label>
-                            <input 
-                              type="tel" required placeholder="Contact phone" 
-                              value={nonMemberForm.tel}
-                              onChange={(e) => setNonMemberForm({ ...nonMemberForm, tel: e.target.value })}
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Email Address*</label>
-                            <input 
-                              type="email" required placeholder="email@example.com" 
-                              value={nonMemberForm.email}
-                              onChange={(e) => setNonMemberForm({ ...nonMemberForm, email: e.target.value })}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="form-group">
-                          <label>Particulars of Machinery Required / Offered*</label>
-                          <textarea 
-                            rows={3} required placeholder="Description of heavy equipment model specifications..." 
-                            value={nonMemberForm.details}
-                            onChange={(e) => setNonMemberForm({ ...nonMemberForm, details: e.target.value })}
-                          />
-                        </div>
-
-                        <button type="submit" className="btn btn-primary submit-btn" disabled={loading}>
-                          {loading ? "Submitting post..." : "Register Non-Member Listing"}
-                        </button>
-                      </form>
-                    )}
+                  <div className="form-card-container glass-card text-center">
+                    <h2>Post Equipment ({activeTab === "member" ? "BAI Members" : "Non-Members"})</h2>
+                    <p className="form-helper-text">
+                      Online posting is not available yet. To list or request equipment, please contact the
+                      Pune Centre office with {activeTab === "member" ? "your membership number, " : "your name, "}
+                      firm name, phone number and the machinery details.
+                    </p>
+                    <p>
+                      <FaPhone />{" "}
+                      {office.tel.map((num, i) => (
+                        <React.Fragment key={num}>
+                          {i > 0 && " / "}
+                          <a href={`tel:${num.replace(/[^\d+]/g, "")}`}>{num}</a>
+                        </React.Fragment>
+                      ))}
+                    </p>
+                    <a className="btn btn-primary" href={`mailto:${office.email}?subject=Machinery%20listing`}>
+                      Email {office.email}
+                    </a>
                   </div>
                 </motion.div>
               )}
