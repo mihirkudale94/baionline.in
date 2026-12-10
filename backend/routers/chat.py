@@ -78,7 +78,8 @@ def _build_sections():
         for key, plan in SUBSCRIPTION_CATALOGUE.items() if key != "wbsc_entry"
     )
     sections.append(("Membership fee apply register category",
-                     f"Apply on the Membership page of this website. Fees: {fees}. Payment is by Demand Draft or NEFT."))
+                     f"Apply on the Membership page of this website. Fees: {fees}. Payment is by Demand Draft or NEFT. "
+                     "How often each fee is paid is not stated here, so do not call them annual or one-time."))
     wbsc_fee = SUBSCRIPTION_CATALOGUE["wbsc_entry"]["amount_paise"] // 100
     sections.append(("WBSC Well Built Structure Competition entry fee",
                      "WBSC is BAI Pune Centre's recognition programme for construction excellence, now in its 30th "
