@@ -13,14 +13,10 @@ import Team from "./pages/Team";
 import Contact from "./pages/Contact";
 import Committees from "./pages/Committees";
 import PastPresidents from "./pages/PastPresidents";
-import MembersArea from "./pages/MembersArea";
 import SocialActivities from "./pages/SocialActivities";
 import Activities from "./pages/Activities";
 
 import SponsorsInquiry from "./pages/SponsorsInquiry";
-import Links from "./pages/Links";
-import NonMembersArea from "./pages/NonMembersArea";
-import WheelingDealing from "./pages/WheelingDealing";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 // Heavy pages carry large data tables; load them only when visited.
@@ -72,8 +68,6 @@ const App = () => {
             {/* secondary routes */}
             <Route path="/services" element={<Services />} />
             <Route path="/sponsors-inquiry" element={<SponsorsInquiry />} />
-            <Route path="/members-area" element={<MembersArea />} />
-            <Route path="/non-members-area" element={<NonMembersArea />} />
             <Route path="/membership" element={<Membership />} />
             <Route path="/wbsc-awards" element={<WBSCAwards />} />
             <Route path="/events" element={<Events />} />
@@ -81,10 +75,6 @@ const App = () => {
             <Route path="/activities" element={<Activities />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             
-            <Route path="/wd-member" element={<WheelingDealing defaultTab="member" />} />
-            <Route path="/wd-non-member" element={<WheelingDealing defaultTab="nonmember" />} />
-            <Route path="/wd-display" element={<WheelingDealing defaultTab="listings" />} />
-            <Route path="/links" element={<Links />} />
             
             <Route path="/past-presidents" element={<PastPresidents />} />
             <Route path="/committees" element={<Committees />} />

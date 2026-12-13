@@ -188,39 +188,6 @@ const Home = () => {
               </div>
             </motion.div>
 
-            {/* Events Gallery Section - temporarily hidden */}
-            {false && (
-            <motion.div
-              transition={{ duration: 0.6 }}
-              className="events-gallery-layout glass-card"
-            >
-              <div className="section-header-box">
-                <FaCalendarAlt className="header-icon" />
-                <h3>Recent Events & Conventions</h3>
-              </div>
-              
-              <div className="events-grid-cards">
-                {data.events.map((evt, idx) => (
-                  <TiltCard key={idx} className="event-item-card">
-                    <img 
-                      src={evt.image} 
-                      alt={evt.title} 
-                      className="event-flyer-img"
-                      loading="lazy"
-                      onClick={() => handleOpenLightbox(evt.image, evt.title)}
-                      style={{ cursor: "zoom-in" }}
-                    />
-                    <div className="event-info-pane">
-                      <h4>{evt.title}</h4>
-                      <span className="evt-date">{evt.date}</span>
-                      <p className="evt-venue">{evt.venue}</p>
-                    </div>
-                  </TiltCard>
-                ))}
-              </div>
-            </motion.div>
-            )}
-
           </div>
 
           {/* RIGHT SIDE WIDGETS COLUMN */}
