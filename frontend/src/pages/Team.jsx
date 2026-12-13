@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import {
   getTeamData,
   getExecutiveCommitteeData,
@@ -12,6 +13,7 @@ import "./Team.css";
 import "./Committees.css";
 
 const Team = () => {
+  useDocumentTitle("Office Bearers");
   const [team, setTeam] = useState(null);
   const [exec, setExec] = useState(null);
   const [committees, setCommittees] = useState([]);

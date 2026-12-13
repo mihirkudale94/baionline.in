@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import { baiServicesData } from "../data/services";
 import { heroSlides, submitForm } from "../services/api";
 import HeroCarousel from "../components/HeroCarousel";
@@ -10,6 +11,7 @@ import "./Services.css";
   holding the intro line, the eight numbered write-ups and the inquiry form.
 */
 const Services = () => {
+  useDocumentTitle("BAI Services");
   const { title, intro, items, inquiry } = baiServicesData;
 
   const blankForm = Object.fromEntries(inquiry.fields.map((f) => [f.name, ""]));

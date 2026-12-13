@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaTruckLoading, FaSearch, FaUserAlt, FaUserCheck, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 import PageHero from "../components/PageHero";
@@ -8,6 +9,7 @@ import "./WheelingDealing.css";
 const { office } = contactData;
 
 const WheelingDealing = ({ defaultTab = "listings" }) => {
+  useDocumentTitle("Wheeling & Dealing");
   const [activeTab, setActiveTab] = useState(defaultTab);
 
   useEffect(() => {

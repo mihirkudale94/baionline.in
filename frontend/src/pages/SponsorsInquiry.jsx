@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import { FaHandshake } from "react-icons/fa";
 import { submitForm } from "../services/api";
 import SponsorshipCheckout from "../components/SponsorshipCheckout";
@@ -6,6 +7,7 @@ import PageHero from "../components/PageHero";
 import "./SponsorsInquiry.css";
 
 const SponsorsInquiry = () => {
+  useDocumentTitle("Sponsors Inquiry");
   const [formData, setFormData] = useState({
     name: "",
     email: "",

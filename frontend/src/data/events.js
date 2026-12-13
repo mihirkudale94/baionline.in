@@ -10,6 +10,7 @@ export const eventsPageData = {
       date: "23rd December 2026 · Registration from 6.00 PM",
       venue: "Sheraton Grand, Pune",
       image: "/images/events/event_builders-day-2026.webp",
+      startDate: "2026-12-23T18:00:00+05:30", // ISO date for search-engine Event markup
       focal: "center 38%",
       link: "https://docs.google.com/forms/d/e/1FAIpQLSejVll-5XUTb6mMIxJIXGj8vTkrHAYEqcWsRH-csVLZFRTPZg/viewform"
     }

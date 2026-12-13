@@ -1,10 +1,12 @@
 import React, { useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import { FaUserPlus } from "react-icons/fa";
 import { submitForm } from "../services/api";
 import PageHero from "../components/PageHero";
 import "./NonMembersArea.css";
 
 const NonMembersArea = () => {
+  useDocumentTitle("Non-Members Area");
   const [formData, setFormData] = useState({
     name: "",
     designation: "",

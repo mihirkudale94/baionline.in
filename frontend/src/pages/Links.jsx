@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import { FaLink, FaBuilding, FaTools } from "react-icons/fa";
 import PageHero from "../components/PageHero";
 import "./Links.css";
 
 const Links = () => {
+  useDocumentTitle("Useful Links");
   const [activeAccordion, setActiveAccordion] = useState(0);
 
   const constructionCompanies = [

@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import { FaUnlockAlt, FaCheckCircle, FaFileDownload, FaTable } from "react-icons/fa";
 import PageHero from "../components/PageHero";
 import "./MembersArea.css";
 
 const MembersArea = () => {
+  useDocumentTitle("Members Area");
   const [memberId, setMemberId] = useState("");
   const [phone, setPhone] = useState("");
   const [otpSent, setOtpSent] = useState(false);

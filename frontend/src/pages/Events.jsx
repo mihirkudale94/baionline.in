@@ -70,6 +70,22 @@ const Events = () => {
         subtitle={data.subtitle}
       />
 
+      {data.upcoming.filter((ev) => ev.startDate).map((ev) => (
+        <script key={ev.title} type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Event",
+            name: ev.title,
+            startDate: ev.startDate,
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            location: { "@type": "Place", name: ev.venue, address: ev.venue },
+            image: `https://baionline.in${ev.image}`,
+            organizer: { "@type": "Organization", name: "Builders Association of India — Pune Centre", url: "https://baionline.in/" },
+            ...(ev.link && { url: ev.link })
+          })}
+        </script>
+      ))}
       {data.upcoming.length > 0 && (
       <section className="events-upcoming-section">
         <div className="container">

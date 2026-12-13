@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import {
   getPastPresidentsData,
   getPuneOfficeBearersData,
@@ -10,6 +11,7 @@ import PageHero from "../components/PageHero";
 import "./PastPresidents.css";
 
 const PastPresidents = () => {
+  useDocumentTitle("Past Presidents");
   const [list, setList] = useState([]);
   const [bearers, setBearers] = useState(puneOfficeBearersData);
   const [loading, setLoading] = useState(true);
