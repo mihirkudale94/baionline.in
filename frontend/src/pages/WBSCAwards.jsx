@@ -293,44 +293,6 @@ const WBSCAwards = () => {
         </div>
       </section>
 
-      <section className="wbsc-downloads-section" id="wbsc-downloads">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="subtitle">Resources</span>
-            <h2 className="section-title">Downloads</h2>
-            <div className="section-title-line"></div>
-          </div>
-          <div className="wbsc-downloads-grid">
-            {data.downloads.map((dl, idx) => {
-              const available = dl.status === "available" && dl.file;
-              const Icon = dl.format === "DOCX" ? FaFileWord : FaFilePdf;
-              return (
-                <motion.div
-                  key={dl.key || idx}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className={`wbsc-download-card glass-card ${available ? "" : "is-pending"}`}
-                >
-                  <Icon className="wbsc-download-icon" />
-                  <h4>{dl.label}</h4>
-                  {dl.desc && <p className="wbsc-download-desc">{dl.desc}</p>}
-                  {dl.note && <p className="wbsc-download-note">{dl.note}</p>}
-                  {available ? (
-                    <>
-                      <span className="wbsc-download-meta">{dl.format} · {dl.size}</span>
-                      <a href={dl.file} download className="wbsc-download-btn">
-                        <FaDownload /> Download {dl.format}
-                      </a>
-                    </>
-                  ) : (
-                    <span className="wbsc-download-status">Download coming soon</span>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* What to assemble before opening the entry form. */}
       <PhoneFold label="Entry form details">
 <section className="wbsc-checklist-section">
@@ -406,6 +368,44 @@ const WBSCAwards = () => {
         </div>
       </section>
 </PhoneFold>
+
+      <section className="wbsc-downloads-section" id="wbsc-downloads">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="subtitle">Resources</span>
+            <h2 className="section-title">Downloads</h2>
+            <div className="section-title-line"></div>
+          </div>
+          <div className="wbsc-downloads-grid">
+            {data.downloads.map((dl, idx) => {
+              const available = dl.status === "available" && dl.file;
+              const Icon = dl.format === "DOCX" ? FaFileWord : FaFilePdf;
+              return (
+                <motion.div
+                  key={dl.key || idx}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className={`wbsc-download-card glass-card ${available ? "" : "is-pending"}`}
+                >
+                  <Icon className="wbsc-download-icon" />
+                  <h4>{dl.label}</h4>
+                  {dl.desc && <p className="wbsc-download-desc">{dl.desc}</p>}
+                  {dl.note && <p className="wbsc-download-note">{dl.note}</p>}
+                  {available ? (
+                    <>
+                      <span className="wbsc-download-meta">{dl.format} · {dl.size}</span>
+                      <a href={dl.file} download className="wbsc-download-btn">
+                        <FaDownload /> Download {dl.format}
+                      </a>
+                    </>
+                  ) : (
+                    <span className="wbsc-download-status">Download coming soon</span>
+                  )}
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Advance reservation for the next two editions — new with the
           2026 circular, and the reason entries stay open year-round. */}

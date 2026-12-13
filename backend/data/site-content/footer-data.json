@@ -17,16 +17,16 @@
       "path": "/committees"
     },
     {
+      "label": "Membership",
+      "path": "/membership"
+    },
+    {
       "label": "Events",
       "path": "/events"
     },
     {
       "label": "WBSC Awards 2026",
       "path": "/wbsc-awards"
-    },
-    {
-      "label": "Membership",
-      "path": "/membership"
     },
     {
       "label": "Social Activities",

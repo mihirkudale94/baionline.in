@@ -28,6 +28,14 @@
     ]
   },
   {
+    "label": "Membership",
+    "path": "/membership"
+  },
+  {
+    "label": "BAI Services",
+    "path": "/services"
+  },
+  {
     "label": "BAI Activities Pune",
     "path": "/activities"
   },
@@ -39,14 +47,6 @@
     "label": "WBSC 2026",
     "path": "/wbsc-awards",
     "highlight": true
-  },
-  {
-    "label": "Membership",
-    "path": "/membership"
-  },
-  {
-    "label": "BAI Services",
-    "path": "/services"
   },
   {
     "label": "Social Activities",
