@@ -71,3 +71,32 @@ def test_chat_sends_context_and_earlier_questions(client, monkeypatch):
     assert sent["temperature"] == 0
     assert "29,500" in sent["messages"][0]["content"]
     assert "wbsc awards" in sent["messages"][1]["content"]
+
+
+def test_youtube_endpoint_caches_and_survives_an_outage(monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from routers import youtube
+
+    app = FastAPI()
+    app.include_router(youtube.router)
+    client = TestClient(app)
+
+    calls = []
+
+    def feed():
+        calls.append(1)
+        return [{"id": "abc", "title": "New upload"}]
+
+    monkeypatch.setitem(youtube._cache, "at", 0.0)
+    monkeypatch.setattr(youtube, "_fetch_videos", feed)
+    assert client.get("/api/youtube").json() == [{"id": "abc", "title": "New upload"}]
+    client.get("/api/youtube")
+    assert len(calls) == 1  # second hit served from cache
+
+    def down():
+        raise OSError
+
+    monkeypatch.setitem(youtube._cache, "at", 0.0)
+    monkeypatch.setattr(youtube, "_fetch_videos", down)
+    assert client.get("/api/youtube").json() == [{"id": "abc", "title": "New upload"}]

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { getHomeData, heroIntro, youtubeVideos, youtubeChannel } from "../services/api";
+import { getHomeData, getYoutubeVideos, heroIntro, youtubeVideos, youtubeChannel } from "../services/api";
 import HeroCarousel from "../components/HeroCarousel";
 import SponsorsBanner from "../components/SponsorsBanner";
 import ImageLightbox from "../components/ImageLightbox";
@@ -28,6 +28,7 @@ const EVENTS_IN_WIDGET = 4;
 
 const Home = () => {
   const [data, setData] = useState(null);
+  const [videos, setVideos] = useState(youtubeVideos);
   const [loading, setLoading] = useState(true);
 
   // Lightbox overlay state
@@ -40,6 +41,7 @@ const Home = () => {
       setData(res);
       setLoading(false);
     });
+    getYoutubeVideos().then(setVideos);
   }, []);
 
   const handleOpenLightbox = (src, alt) => {
@@ -237,14 +239,14 @@ const Home = () => {
 
 {/* Youtube Channel Widget */}
             <div className="widget-card youtube-widget">
-              {youtubeVideos.length > 0 ? (
+              {videos.length > 0 ? (
                 <>
                   <div className="widget-header">
                     <FaYoutube className="widget-icon yt-icon" />
                     <h3>BAI on YouTube</h3>
                   </div>
                   <ul className="yt-video-list">
-                    {youtubeVideos.map((video) => (
+                    {videos.map((video) => (
                       <li key={video.id}>
                         <a
                           href={`https://www.youtube.com/watch?v=${video.id}`}

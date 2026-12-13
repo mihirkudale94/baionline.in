@@ -168,6 +168,18 @@ export async function getHomeData() {
   }
 }
 
+// Latest uploads from the channel feed; the hard-coded list above is the fallback.
+export async function getYoutubeVideos() {
+  try {
+    const res = await fetchWithTimeout(`${API_BASE}/youtube`);
+    if (!res.ok) throw new Error("Status " + res.status);
+    const videos = await res.json();
+    return Array.isArray(videos) && videos.length > 0 ? videos : youtubeVideos;
+  } catch {
+    return youtubeVideos;
+  }
+}
+
 export async function getAboutData() {
   try {
     const res = await fetchWithTimeout(`${API_BASE}/about`);
