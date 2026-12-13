@@ -9,7 +9,7 @@ router = APIRouter()
 
 CHANNEL_ID = "UCkf26hHfuXebQ0brdMzOPGg"
 FEED_URL = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
-MAX_VIDEOS = 4
+MAX_VIDEOS = 10
 CACHE_SECONDS = 1800
 _NS = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
 _cache = {"at": 0.0, "videos": []}

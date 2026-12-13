@@ -678,6 +678,12 @@
   flex-direction: column;
   gap: 1rem;
   margin-top: 1.25rem;
+  /* About four and a half rows show, so the half row hints that the list scrolls;
+     the card stays this size however many videos the channel has. */
+  max-height: 21rem;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-width: thin;
 }
 
 .yt-video-item {
