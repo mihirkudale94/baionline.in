@@ -12,7 +12,7 @@ import re
 import time
 import urllib.error
 import urllib.request
-from datetime import date
+from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -23,6 +23,9 @@ from routers.submissions import _client_ip, _rate_limited
 
 router = APIRouter(prefix="/api", tags=["chat"])
 log = logging.getLogger(__name__)
+
+# The server clock is UTC; "today" for visitors is India's. No DST, so a fixed offset is exact.
+IST = timezone(timedelta(hours=5, minutes=30))
 
 # Each call costs money, so cap both the size and the rate.
 # shortcut: counted per server instance, so Vercel can allow more; use a shared store if abused.
@@ -194,7 +197,7 @@ def handle_chat_query(payload: ChatMessage, request: Request):
         "model": model,
         "messages": [
             {"role": "system",
-             "content": f"{SYSTEM_PROMPT}\nToday is {date.today():%d %B %Y}.\n\nCONTEXT:\n{context}"},
+             "content": f"{SYSTEM_PROMPT}\nToday is {datetime.now(IST):%d %B %Y}.\n\nCONTEXT:\n{context}"},
             {"role": "user", "content": question},
         ],
         "temperature": 0,

@@ -17,7 +17,7 @@ import datetime
 import json
 import os
 import re
-import sqlite3
+import time
 
 import storage
 from razorpay_gateway import (
@@ -30,8 +30,12 @@ from razorpay_gateway import (
     webhook_signature_is_valid,
 )
 from routers import sponsors
+from routers.submissions import _client_ip, _rate_limited
 
 router = APIRouter(prefix="/api/payments", tags=["payments"])
+
+# Order attempts per address per window (the window is submissions.py's).
+ORDER_RATE_LIMIT = 10
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "submissions.db")
 
@@ -51,24 +55,22 @@ PHONE_RE = re.compile(r"^[0-9]{10,15}$")
 
 
 def _init_db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.execute(
-        """
-        CREATE TABLE IF NOT EXISTS membership_payments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            order_id TEXT NOT NULL UNIQUE,
-            payment_id TEXT,
-            category TEXT NOT NULL,
-            amount_paise INTEGER NOT NULL,
-            applicant TEXT NOT NULL,
-            status TEXT NOT NULL,
-            created_at TEXT NOT NULL,
-            updated_at TEXT NOT NULL
+    with storage.connect(DB_PATH) as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS membership_payments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_id TEXT NOT NULL UNIQUE,
+                payment_id TEXT,
+                category TEXT NOT NULL,
+                amount_paise INTEGER NOT NULL,
+                applicant TEXT NOT NULL,
+                status TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """
         )
-        """
-    )
-    conn.commit()
-    conn.close()
 
 
 if storage.AVAILABLE:
@@ -115,12 +117,15 @@ def payment_config():
 
 
 @router.post("/order")
-def create_order(payload: OrderIn):
+def create_order(payload: OrderIn, request: Request):
     if not _payments_enabled():
         raise HTTPException(
             status_code=503,
             detail="Online payment is not configured. Please use the Demand Draft / NEFT route.",
         )
+    # Every call creates a real Razorpay order and a table row.
+    if _rate_limited(f"order:{_client_ip(request)}", time.time(), ORDER_RATE_LIMIT):
+        raise HTTPException(status_code=429, detail="Too many attempts. Please try again later.")
 
     plan = SUBSCRIPTION_CATALOGUE.get(payload.category)
     if not plan:
@@ -152,23 +157,21 @@ def create_order(payload: OrderIn):
         "phone": phone,
     }
 
-    conn = sqlite3.connect(DB_PATH)
-    conn.execute(
-        """INSERT INTO membership_payments
-           (order_id, category, amount_paise, applicant, status, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?)""",
-        (
-            order["id"],
-            payload.category,
-            plan["amount_paise"],
-            json.dumps(applicant),
-            "created",
-            _now(),
-            _now(),
-        ),
-    )
-    conn.commit()
-    conn.close()
+    with storage.connect(DB_PATH) as conn:
+        conn.execute(
+            """INSERT INTO membership_payments
+               (order_id, category, amount_paise, applicant, status, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (
+                order["id"],
+                payload.category,
+                plan["amount_paise"],
+                json.dumps(applicant),
+                "created",
+                _now(),
+                _now(),
+            ),
+        )
 
     return {
         "order_id": order["id"],
@@ -189,15 +192,13 @@ def verify_payment(payload: VerifyIn):
     if not signature_is_valid(
         payload.razorpay_order_id, payload.razorpay_payment_id, payload.razorpay_signature
     ):
-        conn = sqlite3.connect(DB_PATH)
-        # Never downgrade an order that has already been paid.
-        conn.execute(
-            """UPDATE membership_payments SET status = ?, updated_at = ?
-               WHERE order_id = ? AND status != 'paid'""",
-            ("signature_failed", _now(), payload.razorpay_order_id),
-        )
-        conn.commit()
-        conn.close()
+        with storage.connect(DB_PATH) as conn:
+            # Never downgrade an order that has already been paid.
+            conn.execute(
+                """UPDATE membership_payments SET status = ?, updated_at = ?
+                   WHERE order_id = ? AND status != 'paid'""",
+                ("signature_failed", _now(), payload.razorpay_order_id),
+            )
         raise HTTPException(status_code=400, detail="Payment signature verification failed.")
 
     row = _mark_paid(payload.razorpay_order_id, payload.razorpay_payment_id)
@@ -217,25 +218,22 @@ def _mark_paid(order_id, payment_id):
     """Flip a membership order to 'paid' once a signature has verified. Returns
     the row as a dict, or None for an unknown order. Idempotent, because the
     checkout handler and the webhook both report the same payment."""
-    conn = sqlite3.connect(DB_PATH)
-    row = conn.execute(
-        "SELECT category, amount_paise, payment_id, status FROM membership_payments WHERE order_id = ?",
-        (order_id,),
-    ).fetchone()
-    if not row:
-        conn.close()
-        return None
+    with storage.connect(DB_PATH) as conn:
+        row = conn.execute(
+            "SELECT category, amount_paise, payment_id, status FROM membership_payments WHERE order_id = ?",
+            (order_id,),
+        ).fetchone()
+        if not row:
+            return None
 
-    category, amount_paise, existing_payment, status = row
-    if status == "paid" and existing_payment:
-        payment_id = existing_payment
+        category, amount_paise, existing_payment, status = row
+        if status == "paid" and existing_payment:
+            payment_id = existing_payment
 
-    conn.execute(
-        "UPDATE membership_payments SET payment_id = ?, status = ?, updated_at = ? WHERE order_id = ?",
-        (payment_id, "paid", _now(), order_id),
-    )
-    conn.commit()
-    conn.close()
+        conn.execute(
+            "UPDATE membership_payments SET payment_id = ?, status = ?, updated_at = ? WHERE order_id = ?",
+            (payment_id, "paid", _now(), order_id),
+        )
     return {"category": category, "amount_paise": amount_paise, "payment_id": payment_id}
 
 

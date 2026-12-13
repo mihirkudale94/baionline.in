@@ -6,7 +6,8 @@ import json
 
 import pytest
 
-from routers.payments import SUBSCRIPTION_CATALOGUE
+from routers import sponsors
+from routers.payments import ORDER_RATE_LIMIT, SUBSCRIPTION_CATALOGUE
 from tests.conftest import LIVE_KEY_ID, LIVE_KEY_SECRET, WEBHOOK_SECRET
 
 VALID_ORDER = {
@@ -292,3 +293,35 @@ def test_webhook_and_checkout_verify_agree_on_one_payment(
 
     assert response.status_code == 200
     assert query("SELECT payment_id, status FROM membership_payments") == [("pay_same", "paid")]
+
+
+def test_order_endpoint_is_rate_limited(client, live_keys, fake_razorpay):
+    codes = [place_order(client).status_code for _ in range(ORDER_RATE_LIMIT + 1)]
+
+    assert codes == [200] * ORDER_RATE_LIMIT + [429]
+    assert len(fake_razorpay) == ORDER_RATE_LIMIT
+
+
+def test_sponsor_webhook_and_verify_hand_out_the_same_upload_token(
+    client, live_keys, webhook_secret, fake_razorpay, query, monkeypatch
+):
+    notes = []
+    monkeypatch.setattr(sponsors, "notify_office", lambda subject, body: notes.append(subject))
+    order_id = client.post(
+        "/api/sponsors/order",
+        json={"tier": "bronze", "company_name": "Acme Builders", "email": "a@acme.example", "phone": "9876543210"},
+    ).json()["order_id"]
+
+    send_webhook(client, "payment.captured", order_id, "pay_sp")
+    receipt = client.post(
+        "/api/sponsors/verify",
+        json={
+            "razorpay_order_id": order_id,
+            "razorpay_payment_id": "pay_sp",
+            "razorpay_signature": sign(order_id, "pay_sp"),
+        },
+    ).json()
+
+    assert query("SELECT upload_token FROM sponsors") == [(receipt["upload_token"],)]
+    assert receipt["upload_token"]
+    assert notes == ["Sponsorship paid: Acme Builders"]  # once, not once per path

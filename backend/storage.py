@@ -2,6 +2,8 @@
 read-only, and its temporary folder is wiped, so nothing there would last."""
 
 import os
+import sqlite3
+from contextlib import contextmanager
 
 from fastapi import HTTPException
 
@@ -14,3 +16,14 @@ def require():
             status_code=503,
             detail="This feature is temporarily unavailable. Please contact us directly.",
         )
+
+
+@contextmanager
+def connect(path):
+    """A SQLite connection that commits on success and always closes."""
+    conn = sqlite3.connect(path)
+    try:
+        yield conn
+        conn.commit()
+    finally:
+        conn.close()

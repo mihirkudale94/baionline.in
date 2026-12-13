@@ -1,7 +1,7 @@
 import storage
 from routers import submissions
 
-BODY = {"form_type": "contact\r\nBcc: x@y.com", "data": {"name": "A", "email": "a@b.com"}}
+BODY = {"form_type": "contact", "data": {"name": "A", "email": "a@b.com"}}
 
 
 class FakeSMTP:

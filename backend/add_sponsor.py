@@ -12,6 +12,7 @@ Run it from the backend directory:
         --reference "NEFT UTR 123456789" --amount 250000 \
         --website acmecement.com --logo ./acme.png
 
+    python add_sponsor.py --set-logo 4 --logo ./acme.png   # logo for an existing sponsor
     python add_sponsor.py --list
     python add_sponsor.py --unlist 4        # pull a listing off the banner
     python add_sponsor.py --relist 4
@@ -132,6 +133,19 @@ def show(_args):
         )
 
 
+def set_logo(sponsor_id, path):
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        if not conn.execute("SELECT 1 FROM sponsors WHERE id = ?", (sponsor_id,)).fetchone():
+            raise SystemExit(f"No sponsor with id {sponsor_id}.")
+        ext = _store_logo(sponsor_id, path)
+        conn.execute("UPDATE sponsors SET logo_ext = ?, updated_at = ? WHERE id = ?", (ext, _now(), sponsor_id))
+        conn.commit()
+    finally:
+        conn.close()
+    print(f"Logo attached to sponsor {sponsor_id}.")
+
+
 def set_listed(sponsor_id, listed):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.execute(
@@ -150,6 +164,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="show every sponsor row and whether it is live")
     parser.add_argument("--unlist", type=int, metavar="ID", help="hide a listing without deleting it")
     parser.add_argument("--relist", type=int, metavar="ID", help="put a hidden listing back on the banner")
+    parser.add_argument("--set-logo", type=int, metavar="ID", help="attach --logo FILE to an existing sponsor")
 
     parser.add_argument("--company", help="company name as it should appear on the banner")
     parser.add_argument("--tier", choices=list(SPONSORSHIP_TIERS), help="sponsorship tier")
@@ -165,6 +180,10 @@ def main():
 
     if args.list:
         return show(args)
+    if args.set_logo is not None:
+        if not args.logo:
+            parser.error("--set-logo needs --logo FILE")
+        return set_logo(args.set_logo, args.logo)
     if args.unlist is not None:
         return set_listed(args.unlist, False)
     if args.relist is not None:

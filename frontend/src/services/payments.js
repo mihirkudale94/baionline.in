@@ -3,11 +3,7 @@
    backend looks up the authoritative fee. Success is only confirmed after the
    backend verifies Razorpay's signature. */
 
-const API_BASE = (import.meta.env && import.meta.env.VITE_API_BASE_URL) || (
-  typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-    ? "http://localhost:8000/api"
-    : "/api"
-);
+import { API_BASE } from "./api";
 
 const CHECKOUT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
 

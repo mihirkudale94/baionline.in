@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -54,9 +54,9 @@ def serve_favicon():
 # Catch-all to serve index.html for React Router (Single Page App)
 @app.get("/{catchall:path}")
 def serve_react_app(catchall: str):
-    if catchall.startswith("api"):
-        return {"error": "API route not found"}
-        
+    if catchall == "api" or catchall.startswith("api/"):
+        raise HTTPException(status_code=404, detail="API route not found")
+
     index_file = os.path.join(frontend_dist, "index.html")
     if os.path.exists(index_file):
         return FileResponse(index_file)
@@ -65,4 +65,5 @@ def serve_react_app(catchall: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    # Development only (auto-reload). Production runs `uvicorn main:app` directly.
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)

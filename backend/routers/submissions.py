@@ -1,6 +1,5 @@
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
-import sqlite3
 import os
 import re
 import json
@@ -38,6 +37,17 @@ RECAPTCHA_FIELD = "recaptcha_token"
 # Only the forms that actually render the widget. Listing a form here before
 # its page shows a captcha would reject every genuine submission to it.
 CAPTCHA_FORM_TYPES = {"contact"}
+
+# Every form the site really has. An unknown name would skip the captcha check
+# above, so it is refused instead of stored.
+FORM_TYPES = CAPTCHA_FORM_TYPES | {
+    "brochure_request",
+    "membership_payment",
+    "membership_registration",
+    "service_providers_inquiry",
+    "social_activities_inquiry",
+    "sponsors_inquiry",
+}
 
 # Per-IP sliding window. A human filling in several forms in one visit stays
 # well under this; a bot hammering the endpoint does not.
@@ -135,37 +145,59 @@ def email_settings():
     return user, password, os.getenv("ENQUIRY_EMAIL", "").strip() or user
 
 
-def _send_email(settings, form_type: str, data: dict) -> None:
+def _send(settings, subject: str, body: str, reply_to: str = "") -> None:
     user, password, recipient = settings
     message = EmailMessage()
     # Visitor text must not be able to add headers.
-    message["Subject"] = f"Website enquiry: {' '.join(form_type.split())[:60]}"
+    message["Subject"] = " ".join(subject.split())[:100]
     message["From"] = user
     message["To"] = recipient
-    reply_to = str(data.get("email", "")).strip()
     if re.fullmatch(r"[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+", reply_to):
         message["Reply-To"] = reply_to
-    message.set_content("\n".join(f"{key}: {value}" for key, value in data.items()))
+    message.set_content(body)
     host = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
     with smtplib.SMTP_SSL(host, 465, timeout=15) as server:
         server.login(user, password)
         server.send_message(message)
 
 
-def _init_db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.execute(
-        """
-        CREATE TABLE IF NOT EXISTS submissions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            form_type TEXT NOT NULL,
-            payload TEXT NOT NULL,
-            created_at TEXT NOT NULL
-        )
-        """
+def _send_email(settings, form_type: str, data: dict) -> None:
+    _send(
+        settings,
+        f"Website enquiry: {form_type}",
+        "\n".join(f"{key}: {value}" for key, value in data.items()),
+        str(data.get("email", "")).strip(),
     )
-    conn.commit()
-    conn.close()
+
+
+def notify_office(subject: str, body: str) -> None:
+    """Best-effort note to the enquiry inbox. Sent from a thread so a slow mail
+    server cannot hold up a payment response; a failure is only logged."""
+    settings = email_settings()
+    if not settings:
+        return
+
+    def send():
+        try:
+            _send(settings, subject, body)
+        except (OSError, smtplib.SMTPException, ValueError) as error:
+            log.warning("Office notification failed: %s", error)
+
+    threading.Thread(target=send, daemon=True).start()
+
+
+def _init_db():
+    with storage.connect(DB_PATH) as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS submissions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                form_type TEXT NOT NULL,
+                payload TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
 
 
 if storage.AVAILABLE:
@@ -185,6 +217,8 @@ def create_submission(sub: SubmissionIn, request: Request):
         storage.require()
     if not sub.form_type or not sub.data:
         raise HTTPException(status_code=400, detail="form_type and data are required")
+    if sub.form_type not in FORM_TYPES:
+        raise HTTPException(status_code=400, detail="Unknown form.")
     # A spent token is of no use to anyone, so it never reaches the table.
     data = dict(sub.data)
     token = str(data.pop(RECAPTCHA_FIELD, "") or "")
@@ -212,10 +246,8 @@ def create_submission(sub: SubmissionIn, request: Request):
 
 
 def _save(form_type: str, payload: str, now: datetime.datetime) -> None:
-    conn = sqlite3.connect(DB_PATH)
-    conn.execute(
-        "INSERT INTO submissions (form_type, payload, created_at) VALUES (?, ?, ?)",
-        (form_type, payload, now.isoformat()),
-    )
-    conn.commit()
-    conn.close()
+    with storage.connect(DB_PATH) as conn:
+        conn.execute(
+            "INSERT INTO submissions (form_type, payload, created_at) VALUES (?, ?, ?)",
+            (form_type, payload, now.isoformat()),
+        )

@@ -5,13 +5,8 @@
    and the signature has verified. There is deliberately no bundled fallback
    list here: an unreachable backend means an empty banner, not a stale one. */
 
+import { API_BASE } from "./api";
 import { openCheckout, readableError } from "./payments";
-
-const API_BASE = (import.meta.env && import.meta.env.VITE_API_BASE_URL) || (
-  typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-    ? "http://localhost:8000/api"
-    : "/api"
-);
 
 const FETCH_TIMEOUT_MS = 5000;
 

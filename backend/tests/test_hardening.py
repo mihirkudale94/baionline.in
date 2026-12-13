@@ -25,7 +25,7 @@ def test_chat_is_rate_limited(client, monkeypatch):
 
 def test_spoofed_forwarded_for_does_not_reset_the_limit(client):
     submissions._recent_posts.clear()
-    codes = [client.post("/api/submissions", json={"form_type": "x", "data": {"a": "b"}},
+    codes = [client.post("/api/submissions", json={"form_type": "sponsors_inquiry", "data": {"a": "b"}},
                          headers={"X-Forwarded-For": f"10.0.0.{i}, 203.0.113.9"}).status_code
              for i in range(submissions.RATE_LIMIT_MAX + 1)]
     submissions._recent_posts.clear()

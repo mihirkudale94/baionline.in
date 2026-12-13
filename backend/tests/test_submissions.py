@@ -178,3 +178,10 @@ def test_forms_without_a_widget_are_not_asked_for_a_token(client, query, recaptc
     assert client.post("/api/submissions", json=other).status_code == 200
     assert recaptcha_configured == []
     assert query("SELECT COUNT(*) FROM submissions") == [(1,)]
+
+
+def test_unknown_form_type_is_refused_so_it_cannot_dodge_the_captcha(client, query, recaptcha_configured):
+    response = client.post("/api/submissions", json={"form_type": "anything", "data": {"name": "bot"}})
+
+    assert response.status_code == 400
+    assert query("SELECT COUNT(*) FROM submissions") == [(0,)]
