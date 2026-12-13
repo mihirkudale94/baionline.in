@@ -72,7 +72,7 @@ const Home = () => {
         </div>
         <div className="ticker-track">
           <div className="ticker-content">
-            {data.announcements.map((ann, idx) => (
+            {[...data.newsTicker.map((n) => ({ title: n.text, pdf: n.link })), ...data.announcements].map((ann, idx) => (
               <a key={idx} href={ann.pdf} target="_blank" rel="noreferrer" className="ticker-item">
                 • {ann.title}
               </a>
