@@ -68,65 +68,22 @@ const Membership = () => {
         </a>
       </PageHero>
 
-      <section className="membership-letterhead-section">
-        <div className="container">
-          <div className="membership-letterhead">
-            <div className="membership-letterhead-identity">
-              <h2>{data.headOffice.name}</h2>
-              <p>{data.headOffice.tagline}</p>
-              <span className="membership-letterhead-network">{data.headOffice.network}</span>
-            </div>
-            <div className="membership-letterhead-contact">
-              <div>
-                <FaMapMarkerAlt />
-                <span>{data.headOffice.address}</span>
-              </div>
-              <div>
-                <FaPhoneAlt />
-                <span>{data.headOffice.phones}</span>
-              </div>
-              <div>
-                <FaEnvelope />
-                <span>{data.headOffice.email}</span>
-              </div>
-              <div>
-                <FaGlobe />
-                <span>
-                  {data.headOffice.website} &middot; GSTIN {data.headOffice.gstin}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="membership-centres-section">
+      <section className="membership-eligibility-section">
         <div className="container">
           <div className="section-header text-center">
-            <span className="subtitle">National Network</span>
-            <h2 className="section-title">{data.centres.length} Centres Across India</h2>
+            <span className="subtitle">Eligibility</span>
+            <h2 className="section-title">Who Can Apply</h2>
             <div className="section-title-line"></div>
           </div>
-          <p className="membership-centres-intro">
-            Every Centre listed on the Head Office application form. Applications from Pune are
-            recommended to Head Office through BAI Pune Centre.
-          </p>
-          <ul className="membership-centres-list">
-            {(showAllCentres ? data.centres : data.centres.slice(0, CENTRES_PREVIEW)).map((centre) => (
-              <li key={centre} className={centre === "Pune" ? "is-own" : undefined}>
-                {centre}
-              </li>
+          <p className="membership-eligibility-intro">{data.eligibility.intro}</p>
+          <div className="membership-eligibility-grid">
+            {data.eligibility.trades.map((trade, idx) => (
+              <div key={idx} className="membership-eligibility-item">
+                <FaRegCheckSquare />
+                <span>{trade}</span>
+              </div>
             ))}
-          </ul>
-          {data.centres.length > CENTRES_PREVIEW && (
-            <div className="membership-centres-toggle">
-              <button type="button" onClick={() => setShowAllCentres((open) => !open)}>
-                {showAllCentres
-                  ? "Show fewer Centres"
-                  : `Show all ${data.centres.length} Centres`}
-              </button>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -179,22 +136,21 @@ const Membership = () => {
         </div>
       </section>
 
-      <section className="membership-eligibility-section">
+      <section className="membership-howtojoin-section">
         <div className="container">
           <div className="section-header text-center">
-            <span className="subtitle">Eligibility</span>
-            <h2 className="section-title">Who Can Apply</h2>
+            <span className="subtitle">Process</span>
+            <h2 className="section-title">How to Join</h2>
             <div className="section-title-line"></div>
           </div>
-          <p className="membership-eligibility-intro">{data.eligibility.intro}</p>
-          <div className="membership-eligibility-grid">
-            {data.eligibility.trades.map((trade, idx) => (
-              <div key={idx} className="membership-eligibility-item">
-                <FaRegCheckSquare />
-                <span>{trade}</span>
-              </div>
+          <StepFlow steps={data.howToJoin} />
+          <ul className="membership-important-notes">
+            {data.importantNotes.map((note, idx) => (
+              <li key={idx}>
+                <FaInfoCircle /> <span>{note}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -214,24 +170,6 @@ const Membership = () => {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section className="membership-howtojoin-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="subtitle">Process</span>
-            <h2 className="section-title">How to Join</h2>
-            <div className="section-title-line"></div>
-          </div>
-          <StepFlow steps={data.howToJoin} />
-          <ul className="membership-important-notes">
-            {data.importantNotes.map((note, idx) => (
-              <li key={idx}>
-                <FaInfoCircle /> <span>{note}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -322,6 +260,69 @@ const Membership = () => {
           </div>
         </div>
       </section>
+
+      <section className="membership-centres-section">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="subtitle">National Network</span>
+            <h2 className="section-title">{data.centres.length} Centres Across India</h2>
+            <div className="section-title-line"></div>
+          </div>
+          <p className="membership-centres-intro">
+            Every Centre listed on the Head Office application form. Applications from Pune are
+            recommended to Head Office through BAI Pune Centre.
+          </p>
+          <ul className="membership-centres-list">
+            {(showAllCentres ? data.centres : data.centres.slice(0, CENTRES_PREVIEW)).map((centre) => (
+              <li key={centre} className={centre === "Pune" ? "is-own" : undefined}>
+                {centre}
+              </li>
+            ))}
+          </ul>
+          {data.centres.length > CENTRES_PREVIEW && (
+            <div className="membership-centres-toggle">
+              <button type="button" onClick={() => setShowAllCentres((open) => !open)}>
+                {showAllCentres
+                  ? "Show fewer Centres"
+                  : `Show all ${data.centres.length} Centres`}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="membership-letterhead-section">
+        <div className="container">
+          <div className="membership-letterhead">
+            <div className="membership-letterhead-identity">
+              <h2>{data.headOffice.name}</h2>
+              <p>{data.headOffice.tagline}</p>
+              <span className="membership-letterhead-network">{data.headOffice.network}</span>
+            </div>
+            <div className="membership-letterhead-contact">
+              <div>
+                <FaMapMarkerAlt />
+                <span>{data.headOffice.address}</span>
+              </div>
+              <div>
+                <FaPhoneAlt />
+                <span>{data.headOffice.phones}</span>
+              </div>
+              <div>
+                <FaEnvelope />
+                <span>{data.headOffice.email}</span>
+              </div>
+              <div>
+                <FaGlobe />
+                <span>
+                  {data.headOffice.website} &middot; GSTIN {data.headOffice.gstin}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       {selectedPlan && (
         <MembershipPaymentModal plan={selectedPlan} onClose={() => setSelectedPlan(null)} />

@@ -92,6 +92,76 @@ const About = () => {
         subtitle={content.subtitle}
       />
 
+      {/* 3b. Who We Are / Mission */}
+      {content.who_we_are && (
+        <section className="about-whoweare-section">
+          <div className="container">
+            <div className="section-header text-center">
+              <span className="subtitle">Who We Are</span>
+              <h2 className="section-title">Our Vision &amp; Mission</h2>
+              <div className="section-title-line"></div>
+            </div>
+            <motion.p
+              transition={{ duration: 0.6 }}
+              className="whoweare-text"
+            >
+              {content.who_we_are}
+            </motion.p>
+            {content.vision_statement && (
+              <motion.div
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="vision-statement-card"
+              >
+                <h3 className="vision-statement-label">Our Vision</h3>
+                <p className="vision-statement-text">{content.vision_statement}</p>
+              </motion.div>
+            )}
+            {content.mission && (
+              <ul className="mission-points-list">
+                {content.mission.map((point, idx) => (
+                  <li key={idx}><FaCheckCircle className="mission-check-icon" /> {point}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 3c. What We Do */}
+      {content.what_we_do && (
+        <PhoneFold label="What we do">
+<section className="about-whatwedo-section">
+          <div className="container">
+            <div className="section-header text-center">
+              <span className="subtitle">Our Focus Areas</span>
+              <h2 className="section-title">What We Do</h2>
+              <div className="section-title-line"></div>
+            </div>
+            <div className="whatwedo-grid">
+              {content.what_we_do.map((block, idx) => {
+                const Icon = whatWeDoIcons[idx % whatWeDoIcons.length];
+                return (
+                  <motion.div
+                    key={idx}
+                    transition={{ duration: 0.6, delay: idx * 0.1 }}
+                    className="whatwedo-card glass-card"
+                  >
+                    <div className="whatwedo-icon"><Icon /></div>
+                    <h3>{block.title}</h3>
+                    <ul>
+                      {block.items.map((item, iIdx) => (
+                        <li key={iIdx}>{item}</li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+</PhoneFold>
+      )}
+
       {/* 2. Main History Content */}
       <PhoneFold label="Our foundation">
 <section className="about-history-section">
@@ -253,126 +323,6 @@ const About = () => {
       </section>
 </PhoneFold>
 
-      {/* 3. Core Pillars Grid */}
-      <section className="about-values-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="subtitle">Core Pillars</span>
-            <h2 className="section-title">What Drives BAI</h2>
-            <div className="section-title-line"></div>
-          </div>
-          
-          <div className="values-grid">
-            {values.map((val, idx) => (
-              <motion.div
-                key={idx}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="value-card glass-card"
-              >
-                <div className="value-icon">{val.icon}</div>
-                <h3>{val.title}</h3>
-                <p>{val.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3b. Who We Are / Mission */}
-      {content.who_we_are && (
-        <section className="about-whoweare-section">
-          <div className="container">
-            <div className="section-header text-center">
-              <span className="subtitle">Who We Are</span>
-              <h2 className="section-title">Our Vision &amp; Mission</h2>
-              <div className="section-title-line"></div>
-            </div>
-            <motion.p
-              transition={{ duration: 0.6 }}
-              className="whoweare-text"
-            >
-              {content.who_we_are}
-            </motion.p>
-            {content.vision_statement && (
-              <motion.div
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="vision-statement-card"
-              >
-                <h3 className="vision-statement-label">Our Vision</h3>
-                <p className="vision-statement-text">{content.vision_statement}</p>
-              </motion.div>
-            )}
-            {content.mission && (
-              <ul className="mission-points-list">
-                {content.mission.map((point, idx) => (
-                  <li key={idx}><FaCheckCircle className="mission-check-icon" /> {point}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* 3c. What We Do */}
-      {content.what_we_do && (
-        <PhoneFold label="What we do">
-<section className="about-whatwedo-section">
-          <div className="container">
-            <div className="section-header text-center">
-              <span className="subtitle">Our Focus Areas</span>
-              <h2 className="section-title">What We Do</h2>
-              <div className="section-title-line"></div>
-            </div>
-            <div className="whatwedo-grid">
-              {content.what_we_do.map((block, idx) => {
-                const Icon = whatWeDoIcons[idx % whatWeDoIcons.length];
-                return (
-                  <motion.div
-                    key={idx}
-                    transition={{ duration: 0.6, delay: idx * 0.1 }}
-                    className="whatwedo-card glass-card"
-                  >
-                    <div className="whatwedo-icon"><Icon /></div>
-                    <h3>{block.title}</h3>
-                    <ul>
-                      {block.items.map((item, iIdx) => (
-                        <li key={iIdx}>{item}</li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-</PhoneFold>
-      )}
-
-      {/* 3d. Why Join */}
-      {content.why_join && (
-        <section className="about-whyjoin-section">
-          <div className="container">
-            <div className="section-header text-center">
-              <span className="subtitle">Membership</span>
-              <h2 className="section-title">Why Join BAI Pune?</h2>
-              <div className="section-title-line"></div>
-            </div>
-            <div className="whyjoin-list">
-              {content.why_join.map((point, idx) => (
-                <motion.div
-                  key={idx}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="whyjoin-item"
-                >
-                  <FaCheckCircle className="whyjoin-icon" />
-                  <span>{point}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* 4. Key Achievements Section */}
       <PhoneFold label="All achievements">
 <section className="about-achievements-section">
@@ -398,6 +348,31 @@ const About = () => {
         </div>
       </section>
 </PhoneFold>
+
+      {/* 3. Core Pillars Grid */}
+      <section className="about-values-section">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="subtitle">Core Pillars</span>
+            <h2 className="section-title">What Drives BAI</h2>
+            <div className="section-title-line"></div>
+          </div>
+          
+          <div className="values-grid">
+            {values.map((val, idx) => (
+              <motion.div
+                key={idx}
+                transition={{ duration: 0.6, delay: idx * 0.15 }}
+                className="value-card glass-card"
+              >
+                <div className="value-icon">{val.icon}</div>
+                <h3>{val.title}</h3>
+                <p>{val.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 5. Vision, Constitution & Brochure Accordions */}
       <section className="about-accordions-section">
@@ -546,6 +521,31 @@ const About = () => {
 
         </div>
       </section>
+
+      {/* 3d. Why Join */}
+      {content.why_join && (
+        <section className="about-whyjoin-section">
+          <div className="container">
+            <div className="section-header text-center">
+              <span className="subtitle">Membership</span>
+              <h2 className="section-title">Why Join BAI Pune?</h2>
+              <div className="section-title-line"></div>
+            </div>
+            <div className="whyjoin-list">
+              {content.why_join.map((point, idx) => (
+                <motion.div
+                  key={idx}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className="whyjoin-item"
+                >
+                  <FaCheckCircle className="whyjoin-icon" />
+                  <span>{point}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
     </div>
   );

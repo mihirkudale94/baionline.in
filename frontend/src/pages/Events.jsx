@@ -70,6 +70,96 @@ const Events = () => {
         subtitle={data.subtitle}
       />
 
+      {data.upcoming.length > 0 && (
+      <section className="events-upcoming-section">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="subtitle">Coming up</span>
+            <h2 className="section-title">Upcoming Events</h2>
+            <div className="section-title-line"></div>
+          </div>
+          <div className="events-card-grid">
+            {data.upcoming.map((ev, idx) => (
+              <motion.div
+                key={idx}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                className="event-card glass-card"
+              >
+                <div className="event-card-img" style={{ backgroundImage: `url(${ev.image})`, backgroundPosition: ev.focal }}></div>
+                <div className="event-card-body">
+                  <h3>{ev.title}</h3>
+                  <div className="event-card-meta"><FaCalendarAlt /> {ev.date}</div>
+                  <div className="event-card-meta"><FaMapMarkerAlt /> {ev.venue}</div>
+                  {ev.link ? (
+                    <a href={ev.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm event-register-btn">Register</a>
+                  ) : (
+                    <Link to="/contact" className="btn btn-primary btn-sm event-register-btn">Register</Link>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
+      {data.calendar.length > 0 && (
+      <section className="events-calendar-section">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="subtitle">At a glance</span>
+            <h2 className="section-title">Event Calendar</h2>
+            <div className="section-title-line"></div>
+          </div>
+          <div className="events-calendar-list">
+            {data.calendar.map((month, idx) => (
+              <div key={idx} className="events-calendar-month glass-card">
+                <h4>{month.month}</h4>
+                <ul>
+                  {month.items.map((item, iIdx) => <li key={iIdx}>{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
+      <section className="events-past-section">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="subtitle">Archive</span>
+            <h2 className="section-title">Past Events</h2>
+            <div className="section-title-line"></div>
+          </div>
+          <div className="events-timeline-list">
+            {data.past.map((ev, idx) => (
+              <motion.div
+                key={idx}
+                transition={{ duration: 0.5 }}
+                className="event-timeline-card glass-card"
+              >
+                <div className="event-timeline-icon"><FaAward /></div>
+                <div className="event-timeline-content">
+                  <h4>{ev.title}</h4>
+                  <div className="event-card-meta"><FaCalendarAlt /> {ev.date} &middot; <FaMapMarkerAlt /> {ev.venue}</div>
+                  <div className="event-timeline-links">
+                    {ev.album && albumsById[ev.album] && (
+                      <button type="button" className="event-timeline-gallery-btn" onClick={() => showAlbum(ev.album)}>
+                        <FaImages /> View photos ({albumsById[ev.album].photos.length})
+                      </button>
+                    )}
+                    {(ev.links || []).map((l, lIdx) => (
+                      <span key={lIdx} className="event-timeline-link-chip">{l}</span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="events-gallery-section" ref={galleryRef}>
         <div className="container">
           <div className="section-header text-center">
@@ -142,74 +232,6 @@ const Events = () => {
         </div>
       </section>
 
-      {data.upcoming.length > 0 && (
-      <section className="events-upcoming-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="subtitle">Coming up</span>
-            <h2 className="section-title">Upcoming Events</h2>
-            <div className="section-title-line"></div>
-          </div>
-          <div className="events-card-grid">
-            {data.upcoming.map((ev, idx) => (
-              <motion.div
-                key={idx}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="event-card glass-card"
-              >
-                <div className="event-card-img" style={{ backgroundImage: `url(${ev.image})`, backgroundPosition: ev.focal }}></div>
-                <div className="event-card-body">
-                  <h3>{ev.title}</h3>
-                  <div className="event-card-meta"><FaCalendarAlt /> {ev.date}</div>
-                  <div className="event-card-meta"><FaMapMarkerAlt /> {ev.venue}</div>
-                  {ev.link ? (
-                    <a href={ev.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm event-register-btn">Register</a>
-                  ) : (
-                    <Link to="/contact" className="btn btn-primary btn-sm event-register-btn">Register</Link>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-      )}
-
-      <section className="events-past-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="subtitle">Archive</span>
-            <h2 className="section-title">Past Events</h2>
-            <div className="section-title-line"></div>
-          </div>
-          <div className="events-timeline-list">
-            {data.past.map((ev, idx) => (
-              <motion.div
-                key={idx}
-                transition={{ duration: 0.5 }}
-                className="event-timeline-card glass-card"
-              >
-                <div className="event-timeline-icon"><FaAward /></div>
-                <div className="event-timeline-content">
-                  <h4>{ev.title}</h4>
-                  <div className="event-card-meta"><FaCalendarAlt /> {ev.date} &middot; <FaMapMarkerAlt /> {ev.venue}</div>
-                  <div className="event-timeline-links">
-                    {ev.album && albumsById[ev.album] && (
-                      <button type="button" className="event-timeline-gallery-btn" onClick={() => showAlbum(ev.album)}>
-                        <FaImages /> View photos ({albumsById[ev.album].photos.length})
-                      </button>
-                    )}
-                    {(ev.links || []).map((l, lIdx) => (
-                      <span key={lIdx} className="event-timeline-link-chip">{l}</span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="events-sitevisits-section">
         <div className="container">
           <div className="section-header text-center">
@@ -267,28 +289,6 @@ const Events = () => {
         </div>
       </section>
 
-
-      {data.calendar.length > 0 && (
-      <section className="events-calendar-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="subtitle">At a glance</span>
-            <h2 className="section-title">Event Calendar</h2>
-            <div className="section-title-line"></div>
-          </div>
-          <div className="events-calendar-list">
-            {data.calendar.map((month, idx) => (
-              <div key={idx} className="events-calendar-month glass-card">
-                <h4>{month.month}</h4>
-                <ul>
-                  {month.items.map((item, iIdx) => <li key={iIdx}>{item}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      )}
 
       <ImageLightbox
         src={lightboxSrc}

@@ -120,38 +120,6 @@ const Home = () => {
               </Link>
             </motion.div>
 
-            {/* Indian Construction Bulletin Section */}
-            <motion.div
-              transition={{ duration: 0.6 }}
-              className="bulletin-section glass-card"
-            >
-              <div className="bulletin-header">
-                <FaBookOpen className="header-icon" />
-                <h3>{data.indianConstruction.title}</h3>
-              </div>
-
-              <div className="bulletin-body-grid">
-                <div className="bulletin-cover-col">
-                  <img 
-                    src={data.indianConstruction.cover_image} 
-                    alt="Indian Construction Bulletin Cover" 
-                    className="bulletin-cover-img"
-                    loading="lazy"
-                    onClick={() => handleOpenLightbox(data.indianConstruction.cover_image, data.indianConstruction.title)}
-                    style={{ cursor: "zoom-in" }}
-                  />
-                </div>
-                <div className="bulletin-info-col">
-                  <p className="bulletin-desc">{data.indianConstruction.desc}</p>
-                  <div className="bulletin-buttons">
-                    <a href={data.indianConstruction.links.advertise} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">Advertise in Indian Construction</a>
-                    <a href={data.indianConstruction.links.archives} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">Archives</a>
-                    <a href={data.indianConstruction.links.subscribe} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm">Subscribe to Indian Construction</a>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
             {/* Announcements Section */}
             <motion.div
               transition={{ duration: 0.6 }}
@@ -185,6 +153,38 @@ const Home = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            </motion.div>
+
+            {/* Indian Construction Bulletin Section */}
+            <motion.div
+              transition={{ duration: 0.6 }}
+              className="bulletin-section glass-card"
+            >
+              <div className="bulletin-header">
+                <FaBookOpen className="header-icon" />
+                <h3>{data.indianConstruction.title}</h3>
+              </div>
+
+              <div className="bulletin-body-grid">
+                <div className="bulletin-cover-col">
+                  <img 
+                    src={data.indianConstruction.cover_image} 
+                    alt="Indian Construction Bulletin Cover" 
+                    className="bulletin-cover-img"
+                    loading="lazy"
+                    onClick={() => handleOpenLightbox(data.indianConstruction.cover_image, data.indianConstruction.title)}
+                    style={{ cursor: "zoom-in" }}
+                  />
+                </div>
+                <div className="bulletin-info-col">
+                  <p className="bulletin-desc">{data.indianConstruction.desc}</p>
+                  <div className="bulletin-buttons">
+                    <a href={data.indianConstruction.links.advertise} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm">Advertise in Indian Construction</a>
+                    <a href={data.indianConstruction.links.archives} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">Archives</a>
+                    <a href={data.indianConstruction.links.subscribe} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm">Subscribe to Indian Construction</a>
+                  </div>
+                </div>
               </div>
             </motion.div>
 
@@ -226,6 +226,49 @@ const Home = () => {
           {/* RIGHT SIDE WIDGETS COLUMN */}
           <div className="right-widgets-column">
             
+            {/* Events & Latest News Widget */}
+            <div className="widget-card news-feed-widget glass-card">
+              {data.events.length > 0 && (
+                <>
+                  <div className="widget-header">
+                    <FaCalendarAlt className="widget-icon" />
+                    <h3>Events</h3>
+                  </div>
+
+                  <ul className="widget-events-list">
+                    {data.events.slice(0, EVENTS_IN_WIDGET).map((evt, idx) => (
+                      <li key={idx}>
+                        <Link to="/events">
+                          <span className="widget-event-title">{evt.title}</span>
+                          <span className="widget-event-date">{evt.date}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link to="/events" className="feed-download-link widget-see-all">
+                    See all events <FaArrowRight />
+                  </Link>
+                </>
+              )}
+
+              <div className="widget-header widget-header--second">
+                <FaNewspaper className="widget-icon" />
+                <h3>Latest News</h3>
+              </div>
+
+              <ul className="communique-links-list">
+                {data.newsTicker.map((item, idx) => (
+                  <li key={idx}>
+                    <p>{item.text}</p>
+                    <a href={item.link} target="_blank" rel="noreferrer" className="feed-download-link">
+                      Read more
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Chairman Ajay Gujar Widget */}
             <TiltCard className="widget-card minister-widget" maxTilt={6}>
               <div 
@@ -287,49 +330,6 @@ const Home = () => {
                   <img src="/images/brand/bai-on-youtube.gif" alt="BAI YouTube Channel" className="yt-gif-banner" loading="lazy" />
                 </a>
               )}
-            </div>
-
-            {/* Events & Latest News Widget */}
-            <div className="widget-card news-feed-widget glass-card">
-              {data.events.length > 0 && (
-                <>
-                  <div className="widget-header">
-                    <FaCalendarAlt className="widget-icon" />
-                    <h3>Events</h3>
-                  </div>
-
-                  <ul className="widget-events-list">
-                    {data.events.slice(0, EVENTS_IN_WIDGET).map((evt, idx) => (
-                      <li key={idx}>
-                        <Link to="/events">
-                          <span className="widget-event-title">{evt.title}</span>
-                          <span className="widget-event-date">{evt.date}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link to="/events" className="feed-download-link widget-see-all">
-                    See all events <FaArrowRight />
-                  </Link>
-                </>
-              )}
-
-              <div className="widget-header widget-header--second">
-                <FaNewspaper className="widget-icon" />
-                <h3>Latest News</h3>
-              </div>
-
-              <ul className="communique-links-list">
-                {data.newsTicker.map((item, idx) => (
-                  <li key={idx}>
-                    <p>{item.text}</p>
-                    <a href={item.link} target="_blank" rel="noreferrer" className="feed-download-link">
-                      Read more
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
 
 
