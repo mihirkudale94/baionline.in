@@ -46,6 +46,7 @@ const HeroCarousel = ({ slides, intro }) => {
                   src={slide.image}
                   alt={slide.alt || ""}
                   className="hero-slide-img"
+                  style={slide.focal ? { objectPosition: slide.focal } : undefined}
                   /* The banner takes each photo's height, so re-measure once
                      the photo has loaded and its height is known. */
                   onLoad={(e) =>
