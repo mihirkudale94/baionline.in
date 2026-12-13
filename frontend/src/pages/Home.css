@@ -651,40 +651,6 @@
   box-shadow: 0 4px 20px rgba(0,0,0,0.02);
 }
 
-.minister-widget {
-  display: flex;
-  gap: 1.25rem;
-  align-items: center;
-  background: linear-gradient(135deg, var(--navy), var(--navy-light));
-  color: var(--white);
-  border: none;
-}
-
-.minister-avatar {
-  width: 75px;
-  height: 75px;
-  border-radius: 50%;
-  background-size: cover;
-  background-position: top center;
-  flex-shrink: 0;
-  border: 2.5px solid var(--primary-soft);
-}
-
-.minister-details h4 {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--primary-soft);
-  margin-bottom: 0.35rem;
-}
-
-.minister-details p {
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.85);
-  line-height: 1.4;
-  margin-bottom: 0.75rem;
-}
-
 .youtube-widget {
   padding: 0;
   overflow: hidden;

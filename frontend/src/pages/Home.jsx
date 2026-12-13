@@ -4,7 +4,6 @@ import { getHomeData, heroIntro, youtubeVideos, youtubeChannel } from "../servic
 import HeroCarousel from "../components/HeroCarousel";
 import SponsorsBanner from "../components/SponsorsBanner";
 import ImageLightbox from "../components/ImageLightbox";
-import TiltCard from "../components/TiltCard";
 import { FaBuilding, FaGlobe, FaArrowRight, FaBullhorn, FaBookOpen, FaCalendarAlt, FaNewspaper, FaFilePdf, FaYoutube, FaPlay } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import "./Home.css";
@@ -236,21 +235,7 @@ const Home = () => {
               </ul>
             </div>
 
-            {/* Chairman Ajay Gujar Widget */}
-            <TiltCard className="widget-card minister-widget" maxTilt={6}>
-              <div 
-                className="minister-avatar" 
-                style={{ backgroundImage: "url(/images/people/Shri_Ajay_Gujar.jpg)", cursor: "zoom-in" }}
-                onClick={() => handleOpenLightbox("/images/people/Shri_Ajay_Gujar.jpg", "Shri Ajay R. Gujar (Chairman BAI Pune)")}
-              ></div>
-              <div className="minister-details">
-                <h4>Chairman's Message</h4>
-                <p>Shri Ajay R. Gujar (Chairman, BAI Pune Centre) leading the apex representative body of civil engineering construction companies.</p>
-                <Link to="/team" className="btn btn-secondary btn-sm">Read Details</Link>
-              </div>
-            </TiltCard>
-
-            {/* Youtube Channel Widget */}
+{/* Youtube Channel Widget */}
             <div className="widget-card youtube-widget">
               {youtubeVideos.length > 0 ? (
                 <>

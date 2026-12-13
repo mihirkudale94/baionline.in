@@ -265,7 +265,7 @@ const Membership = () => {
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">National Network</span>
-            <h2 className="section-title">{data.centres.length} Centres Across India</h2>
+            <h2 className="section-title">264+ Centres Across India</h2>
             <div className="section-title-line"></div>
           </div>
           <p className="membership-centres-intro">
