@@ -56,6 +56,7 @@ RATE_LIMIT_WINDOW_SECONDS = 600
 
 _recent_posts: dict[str, list[float]] = {}
 _rate_lock = threading.Lock()
+_last_sweep = 0.0
 
 
 def recaptcha_secret():
@@ -104,18 +105,22 @@ def _client_ip(request: Request) -> str:
 
 
 def _rate_limited(ip: str, now: float, limit: int = RATE_LIMIT_MAX) -> bool:
+    global _last_sweep
     cutoff = now - RATE_LIMIT_WINDOW_SECONDS
     with _rate_lock:
-        for known_ip in list(_recent_posts):
-            kept = [t for t in _recent_posts[known_ip] if t > cutoff]
-            if kept:
-                _recent_posts[known_ip] = kept
-            else:
-                del _recent_posts[known_ip]
-        hits = _recent_posts.setdefault(ip, [])
+        # Only the caller's own list is trimmed per request; the whole table is
+        # swept once a minute, so a flood of distinct addresses stays cheap.
+        if now - _last_sweep > 60:
+            _last_sweep = now
+            for known_ip in list(_recent_posts):
+                if not any(t > cutoff for t in _recent_posts[known_ip]):
+                    del _recent_posts[known_ip]
+        hits = [t for t in _recent_posts.get(ip, []) if t > cutoff]
         if len(hits) >= limit:
+            _recent_posts[ip] = hits
             return True
         hits.append(now)
+        _recent_posts[ip] = hits
         return False
 
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -10,13 +10,9 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Team from "./pages/Team";
 import Contact from "./pages/Contact";
-import Services from "./pages/Services";
 import Committees from "./pages/Committees";
 import PastPresidents from "./pages/PastPresidents";
 import MembersArea from "./pages/MembersArea";
-import WBSCAwards from "./pages/WBSCAwards";
-import Events from "./pages/Events";
-import Membership from "./pages/Membership";
 import SocialActivities from "./pages/SocialActivities";
 import Activities from "./pages/Activities";
 
@@ -26,8 +22,24 @@ import NonMembersArea from "./pages/NonMembersArea";
 import WheelingDealing from "./pages/WheelingDealing";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 
-// Simple fallback wrappers for secondary links
-const PlaceholderPage = ({ title }) => (
+// Heavy pages carry large data tables; load them only when visited.
+const Services = lazy(() => import("./pages/Services"));
+const WBSCAwards = lazy(() => import("./pages/WBSCAwards"));
+const Events = lazy(() => import("./pages/Events"));
+const Membership = lazy(() => import("./pages/Membership"));
+
+// Simple fallback wrappers for secondary links. The server answers 200 for any
+// path, so these pages (and "Page Not Found") ask search engines not to index them.
+const PlaceholderPage = ({ title }) => {
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex";
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, []);
+
+  return (
   <div className="container" style={{ padding: "8rem 2rem", minHeight: "60vh" }}>
     <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: "1px" }}>BAI Portal</span>
     <h1 style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--navy)", margin: "0.5rem 0 1.5rem 0" }}>{title}</h1>
@@ -37,7 +49,8 @@ const PlaceholderPage = ({ title }) => (
     </p>
     <Link to="/" className="btn btn-primary" style={{ borderRadius: "30px" }}>Return to Home</Link>
   </div>
-);
+  );
+};
 
 const App = () => {
   return (
@@ -46,6 +59,7 @@ const App = () => {
       <div className="app-container" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
         <Navbar />
         <main style={{ flex: 1 }}>
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -81,6 +95,7 @@ const App = () => {
             {/* catch-all */}
             <Route path="*" element={<PlaceholderPage title="Page Not Found" />} />
           </Routes>
+          </Suspense>
         </main>
         <Footer />
         <AIChatbot />

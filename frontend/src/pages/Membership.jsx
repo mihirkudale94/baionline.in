@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { membershipPageData } from "../services/api";
+import { membershipPageData } from "../data/membership";
 import { getPaymentConfig } from "../services/payments";
 import {
   FaFilePdf,

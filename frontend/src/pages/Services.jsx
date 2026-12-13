@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { baiServicesData, heroSlides, submitForm } from "../services/api";
+import { baiServicesData } from "../data/services";
+import { heroSlides, submitForm } from "../services/api";
 import HeroCarousel from "../components/HeroCarousel";
 import "./Services.css";
 

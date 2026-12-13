@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://baipune.org/sitemap.xml
+Sitemap: https://baionline.in/sitemap.xml

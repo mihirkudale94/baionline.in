@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { eventsPageData } from "../services/api";
+import { eventsPageData } from "../data/events";
 import { FaCalendarAlt, FaMapMarkerAlt, FaAward, FaImages } from "react-icons/fa";
 import ImageLightbox from "../components/ImageLightbox";
 import useDocumentTitle from "../hooks/useDocumentTitle";
@@ -157,12 +157,16 @@ const Events = () => {
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="event-card glass-card"
               >
-                <div className="event-card-img" style={{ backgroundImage: `url(${ev.image})` }}></div>
+                <div className="event-card-img" style={{ backgroundImage: `url(${ev.image})`, backgroundPosition: ev.focal }}></div>
                 <div className="event-card-body">
                   <h3>{ev.title}</h3>
                   <div className="event-card-meta"><FaCalendarAlt /> {ev.date}</div>
                   <div className="event-card-meta"><FaMapMarkerAlt /> {ev.venue}</div>
-                  <Link to="/contact" className="btn btn-primary btn-sm event-register-btn">Register</Link>
+                  {ev.link ? (
+                    <a href={ev.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm event-register-btn">Register</a>
+                  ) : (
+                    <Link to="/contact" className="btn btn-primary btn-sm event-register-btn">Register</Link>
+                  )}
                 </div>
               </motion.div>
             ))}

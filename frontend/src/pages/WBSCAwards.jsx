@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { wbscAwardsData, wbscArchiveData, nirmanRatnaData, wbscGalleryData } from "../services/api";
+import { wbscAwardsData, wbscArchiveData, nirmanRatnaData, wbscGalleryData } from "../data/wbsc";
 import { FaTrophy, FaCheckCircle, FaClipboardCheck, FaFilePdf, FaFileWord, FaDownload, FaLayerGroup, FaAward, FaHistory, FaChevronDown, FaUserTie, FaCalendarAlt, FaRegCalendarCheck, FaListUl, FaCrown, FaBookmark, FaLock, FaRegImage } from "react-icons/fa";
 import StepFlow from "../components/StepFlow";
 import MembershipPaymentModal from "../components/MembershipPaymentModal";
