@@ -80,16 +80,6 @@ const Footer = () => {
           </div>
 
           {/* Notifications column */}
-          <div className="footer-col col-links">
-            <h3 className="footer-col-title">Notifications</h3>
-            <ul className="footer-links-list">
-              {footerData.notifications.map((link, idx) => (
-                <li key={idx}>
-                  <Link to={link.path}>{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* Footer Bottom row */}

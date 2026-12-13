@@ -352,20 +352,20 @@ const Home = () => {
             <div className="presence-maps-grid">
               <figure className="map-card">
                 <img
-                  src="/images/maps/map-171.png"
+                  src="/images/maps/map-171.webp"
                   alt="Builders Association of India map showing Centres by region and state"
                   className="india-map-img"
                   loading="lazy"
-                  onClick={() => handleOpenLightbox("/images/maps/map-171.png", "Builders Association of India Map")}
+                  onClick={() => handleOpenLightbox("/images/maps/map-171.webp", "Builders Association of India Map")}
                 />
               </figure>
               <figure className="map-card">
                 <img
-                  src="/images/maps/map-new-bg-full.png"
+                  src="/images/maps/map-new-bg-full.webp"
                   alt="State-wise list of every BAI Centre across India"
                   className="india-map-img"
                   loading="lazy"
-                  onClick={() => handleOpenLightbox("/images/maps/map-new-bg-full.png", "BAI Centres, state by state")}
+                  onClick={() => handleOpenLightbox("/images/maps/map-new-bg-full.webp", "BAI Centres, state by state")}
                 />
               </figure>
             </div>

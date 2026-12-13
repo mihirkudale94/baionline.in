@@ -324,3 +324,18 @@ ul {
     padding-block: 0.45rem;
   }
 }
+
+/* Lets keyboard users jump past the header; visible only while focused. */
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 10000; padding: 0.6rem 1rem; background: var(--primary); color: #fff; border-radius: 0 0 8px 8px; font-weight: 600; transition: top 0.15s; }
+.skip-link:focus { top: 0; }
+
+/* Jump links under a long page's hero. Sticks below the header on scroll. */
+.page-jump { position: sticky; top: 80px; z-index: 40; display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.6rem 1rem; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--gray-200); scrollbar-width: none; }
+.page-jump::-webkit-scrollbar { display: none; }
+.page-jump a { flex: none; padding: 0.45rem 1rem; border-radius: 30px; background: var(--primary-tint); color: var(--primary-dark); font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.page-jump a:hover { background: var(--primary); color: #fff; }
+section[id] { scroll-margin-top: 120px; }
+.events-sticky-register { display: none; }
+@media (max-width: 768px) {
+  .events-sticky-register { display: block; position: fixed; left: 1rem; right: 8rem; bottom: 1rem; z-index: 60; padding: 0.85rem 1rem; text-align: center; border-radius: 30px; background: var(--primary); color: #fff; font-weight: 700; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgba(10,22,40,0.25); }
+}

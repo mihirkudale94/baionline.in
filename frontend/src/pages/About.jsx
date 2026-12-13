@@ -85,7 +85,7 @@ const About = () => {
     <div className="about-page-wrapper">
       {/* 1. Header Banner */}
       <PageHero
-        image="/images/heritage/jackson-hut-today.jpg"
+        image="/images/heritage/jackson-hut-today.webp"
         alt="Jackson Hut today — the BAI Pune Centre office within Southern Command Headquarters"
         tag={`Since ${content.founded}`}
         title={content.title}
@@ -247,7 +247,7 @@ const About = () => {
               {/* Jackson Hut as it stands today, under the name it carries */}
               {!jacksonHutTodayImgError ? (
                 <img
-                  src="/images/heritage/jackson-hut-today.jpg"
+                  src="/images/heritage/jackson-hut-today.webp"
                   alt="Jackson Hut today — the BAI Pune Centre office within Southern Command Headquarters"
                   onError={() => setJacksonHutTodayImgError(true)}
                 />

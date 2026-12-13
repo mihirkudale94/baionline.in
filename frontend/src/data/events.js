@@ -235,7 +235,7 @@ export const eventsPageData = {
         { src: "/images/events/event_sip-valedictory-2026-20.jpg", caption: "Certificate Presentation to an Intern" },
         { src: "/images/events/event_sip-valedictory-2026-21.jpg", caption: "Certificate Presentation to an Intern" },
         { src: "/images/events/event_sip-valedictory-2026-23.jpg", caption: "Interns at Lunch After the Valedictory Function" },
-        { src: "/images/events/event_sip-valedictory-2026-24.jpg", caption: "Interns at Lunch After the Valedictory Function" }
+        { src: "/images/events/event_sip-valedictory-2026-24.webp", caption: "Interns at Lunch After the Valedictory Function" }
       ]
     },
     {

@@ -41,20 +41,6 @@
       "path": "/privacy-policy"
     }
   ],
-  "notifications": [
-    {
-      "label": "Judgements",
-      "path": "/judgements"
-    },
-    {
-      "label": "Notifications",
-      "path": "/notifications"
-    },
-    {
-      "label": "Circular",
-      "path": "/circular"
-    }
-  ],
   "social": [
     {
       "platform": "facebook",

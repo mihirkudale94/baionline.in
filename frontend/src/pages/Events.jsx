@@ -70,6 +70,14 @@ const Events = () => {
         subtitle={data.subtitle}
       />
 
+      <nav className="page-jump" aria-label="On this page">
+        {data.upcoming.length > 0 && <a href="#upcoming">Upcoming</a>}
+        <a href="#past">Past events</a>
+        <a href="#gallery">Photos</a>
+        <a href="#site-visits">Site visits</a>
+        <a href="#activities">Activities</a>
+      </nav>
+
       {data.upcoming.filter((ev) => ev.startDate).map((ev) => (
         <script key={ev.title} type="application/ld+json">
           {JSON.stringify({
@@ -87,7 +95,7 @@ const Events = () => {
         </script>
       ))}
       {data.upcoming.length > 0 && (
-      <section className="events-upcoming-section">
+      <section id="upcoming" className="events-upcoming-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Coming up</span>
@@ -141,7 +149,7 @@ const Events = () => {
       </section>
       )}
 
-      <section className="events-past-section">
+      <section id="past" className="events-past-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Archive</span>
@@ -176,7 +184,7 @@ const Events = () => {
         </div>
       </section>
 
-      <section className="events-gallery-section" ref={galleryRef}>
+      <section id="gallery" className="events-gallery-section" ref={galleryRef}>
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Snapshots</span>
@@ -248,7 +256,7 @@ const Events = () => {
         </div>
       </section>
 
-      <section className="events-sitevisits-section">
+      <section id="site-visits" className="events-sitevisits-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Learning On Site</span>
@@ -290,7 +298,7 @@ const Events = () => {
         </div>
       </section>
 
-      <section className="events-activities-section">
+      <section id="activities" className="events-activities-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="subtitle">Ongoing Programs</span>
@@ -305,6 +313,12 @@ const Events = () => {
         </div>
       </section>
 
+
+      {data.upcoming[0]?.link && (
+        <a href={data.upcoming[0].link} target="_blank" rel="noopener noreferrer" className="events-sticky-register">
+          Register: {data.upcoming[0].title.split(" — ")[0]}
+        </a>
+      )}
 
       <ImageLightbox
         src={lightboxSrc}

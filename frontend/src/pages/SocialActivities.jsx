@@ -177,7 +177,15 @@ const SocialActivities = () => {
       </section>
 
       {/* 3. CSR Initiatives (Worker Centric) */}
-      <section className="social-csr-section">
+      <nav className="page-jump" aria-label="On this page">
+        <a href="#workforce">Workforce</a>
+        <a href="#community">Community</a>
+        <a href="#green">Green construction</a>
+        <a href="#gallery">Photos</a>
+        <a href="#join">Join CSR</a>
+      </nav>
+
+      <section id="workforce" className="social-csr-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="section-subtitle">CSR Initiatives</span>
@@ -207,7 +215,7 @@ const SocialActivities = () => {
       </section>
 
       {/* 4. Community Outreach Programs */}
-      <section className="social-outreach-section">
+      <section id="community" className="social-outreach-section">
         <div className="container">
           <div className="section-header text-center">
             <span className="section-subtitle">Outreach & Education</span>
@@ -245,7 +253,7 @@ const SocialActivities = () => {
       </section>
 
       {/* 5. Sustainability & Green Campaigns */}
-      <section className="social-green-section">
+      <section id="green" className="social-green-section">
         <div className="container green-container-bg">
           <div className="green-grid">
             <motion.div
@@ -298,7 +306,7 @@ const SocialActivities = () => {
 
       {/* 6. Photo Gallery — same tile UI as the Events page gallery */}
       {gallery.length > 0 && (
-        <section className="social-gallery-section">
+        <section id="gallery" className="social-gallery-section">
           <div className="container">
             <div className="section-header text-center">
               <span className="section-subtitle">Snapshots</span>
@@ -331,7 +339,7 @@ const SocialActivities = () => {
       )}
 
       {/* 7. Form - Get Involved */}
-      <section className="social-inquiry-section">
+      <section id="join" className="social-inquiry-section">
         <div className="container">
           <div className="inquiry-grid glass-card">
             <div className="inquiry-info-col">
