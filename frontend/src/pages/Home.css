@@ -346,10 +346,9 @@
   grid-column: 1 / -1;
 }
 
-/* Columns stretch to the same height; the last card in each grows to
-   absorb any difference so neither column leaves an empty band. */
-.left-content-column > :last-child,
-.right-widgets-column > :last-child {
+/* The last card of the main column grows to fill any height difference. The
+   sidebar's last card (YouTube) does not: stretching it left a white gap. */
+.left-content-column > :last-child {
   flex-grow: 1;
 }
 
