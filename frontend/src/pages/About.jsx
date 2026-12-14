@@ -199,7 +199,7 @@ const About = () => {
             <div className="jackson-monument-card glass-card">
               <div className="brig-jackson-portrait-wrapper">
                 {!brigJacksonImgError ? (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/images/heritage/brig-jackson-full.webp"
                     width="918"
                     height="1024"
@@ -246,7 +246,7 @@ const About = () => {
 
               {/* Jackson Hut as it stands today, under the name it carries */}
               {!jacksonHutTodayImgError ? (
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/heritage/jackson-hut-today.webp"
                   alt="Jackson Hut today — the BAI Pune Centre office within Southern Command Headquarters"
                   onError={() => setJacksonHutTodayImgError(true)}
@@ -265,7 +265,7 @@ const About = () => {
               </div>
 
               {!jacksonHutImgError ? (
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/heritage/founding-members-bai.jpg"
                   alt="Founding members of BAI outside Jackson Hut, Poona, 1942"
                   onError={() => setJacksonHutImgError(true)}

@@ -234,7 +234,7 @@ const SocialActivities = () => {
                 className="outreach-card"
               >
                 <div className="outreach-card-image">
-                  <img src={prog.image} alt={prog.title} />
+                  <img loading="lazy" decoding="async" src={prog.image} alt={prog.title} />
                   <div className="outreach-card-overlay">
                     <span className="outreach-meta-tag">{prog.duration}</span>
                   </div>
@@ -288,7 +288,7 @@ const SocialActivities = () => {
               <p>{data.disasterRelief.description}</p>
               {data.disasterRelief.image && (
                 <div className="disaster-image-wrapper">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={data.disasterRelief.image}
                     alt={data.disasterRelief.imageAlt || "Disaster Response"}
                     style={

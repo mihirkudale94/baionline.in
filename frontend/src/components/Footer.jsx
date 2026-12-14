@@ -18,7 +18,7 @@ const Footer = () => {
           {/* Logo column */}
           <div className="footer-col col-info">
             <div className="footer-logo-wrapper">
-              <img src={footerData.logo} alt="BAI Logo White" className="footer-logo" />
+              <img loading="lazy" decoding="async" src={footerData.logo} alt="BAI Logo White" className="footer-logo" />
             </div>
             <ul className="footer-social" aria-label="Social media links">
               {footerData.social?.filter((s) => getSocialIcon(s.platform)).map((soc) => (

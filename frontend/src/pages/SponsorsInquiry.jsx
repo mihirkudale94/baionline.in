@@ -166,7 +166,7 @@ const SponsorsInquiry = () => {
             {/* Banner Column */}
             <div className="sponsors-info-card glass-card">
               <div className="info-logo-box">
-                <img src="/images/brand/logo-bg.png" alt="BAI Logo" className="info-brand-logo" />
+                <img loading="lazy" decoding="async" src="/images/brand/logo-bg.png" alt="BAI Logo" className="info-brand-logo" />
               </div>
               <h3>Why partner with BAI?</h3>
               <p>With an active footprint of <strong>264+ local centres</strong> and a community of over <strong>2 Lakh associated developers and construction contractors</strong>, Builders Association of India is the single most powerful marketing and networking platform in the infrastructure and real estate sector.</p>

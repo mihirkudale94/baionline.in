@@ -65,7 +65,7 @@ const Team = () => {
     <div className="team-member-card">
       {person.image ? (
         <div className="team-member-img-wrapper" onClick={() => handleOpenLightbox(person.image, `${person.name} (${subtitle})`)} style={{ cursor: "zoom-in" }}>
-          <img src={person.image} alt={person.name} className="team-member-img" />
+          <img loading="lazy" decoding="async" src={person.image} alt={person.name} className="team-member-img" />
           <div className="team-member-overlay"></div>
         </div>
       ) : (

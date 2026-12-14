@@ -109,7 +109,7 @@ const Events = () => {
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="event-card glass-card"
               >
-                <div className="event-card-img" style={{ backgroundImage: `url(${ev.image})` }}></div>
+                <img src={ev.image} alt="" className="event-card-img" loading="lazy" decoding="async" />
                 <div className="event-card-body">
                   {ev.eyebrow && <p className="event-card-eyebrow">{ev.eyebrow}</p>}
                   <h3>{ev.title}</h3>
@@ -285,7 +285,7 @@ const Events = () => {
                 className="sitevisit-card glass-card"
                 onClick={() => openLightbox(visit.image, visit.title)}
               >
-                <div className="sitevisit-card-img" style={{ backgroundImage: `url(${visit.image})` }}></div>
+                <img src={visit.image} alt="" className="sitevisit-card-img" loading="lazy" decoding="async" />
                 <div className="sitevisit-card-body">
                   <h3>{visit.title}</h3>
                   <div className="event-card-meta">
