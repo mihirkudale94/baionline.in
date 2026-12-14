@@ -294,3 +294,24 @@ export async function getPastPresidentsData() {
     return pastPresidentsData;
   }
 }
+
+export async function getNewsletterEnabled() {
+  try {
+    const res = await fetchWithTimeout(`${API_BASE}/newsletter`);
+    return res.ok && (await res.json()).enabled === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function subscribeNewsletter(email, consent) {
+  const res = await fetchWithTimeout(`${API_BASE}/newsletter`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, consent })
+  });
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))).detail;
+    throw new Error(typeof detail === "string" ? detail : "Could not subscribe right now. Please try again later.");
+  }
+}

@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from routers import pages, chat, submissions, payments, sponsors, gallery, youtube
+from routers import pages, chat, submissions, payments, sponsors, gallery, youtube, newsletter
 from dotenv import load_dotenv
 import os
 
@@ -77,6 +77,7 @@ app.include_router(payments.router)
 app.include_router(sponsors.router)
 app.include_router(gallery.router)
 app.include_router(youtube.router)
+app.include_router(newsletter.router)
 
 # Mount frontend assets if built
 frontend_dist = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "dist"))

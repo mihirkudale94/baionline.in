@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import { footerData } from "../services/api";
 import { getSocialIcon, socialLabels } from "./socialIcons";
+import NewsletterSignup from "./NewsletterSignup";
 import "./Footer.css";
 
 const Footer = () => {
@@ -81,6 +82,8 @@ const Footer = () => {
 
           {/* Notifications column */}
         </div>
+
+        <NewsletterSignup />
 
         {/* Footer Bottom row */}
         <div className="footer-bottom-row">

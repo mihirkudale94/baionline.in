@@ -30,7 +30,7 @@ from razorpay_gateway import (
     webhook_signature_is_valid,
 )
 from routers import sponsors
-from routers.submissions import _client_ip, _rate_limited
+from routers.submissions import _client_ip, _rate_limited, notify_office, notify_visitor
 
 router = APIRouter(prefix="/api/payments", tags=["payments"])
 
@@ -220,13 +220,13 @@ def _mark_paid(order_id, payment_id):
     checkout handler and the webhook both report the same payment."""
     with storage.connect(DB_PATH) as conn:
         row = conn.execute(
-            "SELECT category, amount_paise, payment_id, status FROM membership_payments WHERE order_id = ?",
+            "SELECT category, amount_paise, payment_id, status, applicant FROM membership_payments WHERE order_id = ?",
             (order_id,),
         ).fetchone()
         if not row:
             return None
 
-        category, amount_paise, existing_payment, status = row
+        category, amount_paise, existing_payment, status, applicant = row
         if status == "paid" and existing_payment:
             payment_id = existing_payment
 
@@ -234,7 +234,36 @@ def _mark_paid(order_id, payment_id):
             "UPDATE membership_payments SET payment_id = ?, status = ?, updated_at = ? WHERE order_id = ?",
             (payment_id, "paid", _now(), order_id),
         )
+    if status != "paid":
+        # Only the first report of a payment (checkout or webhook) sends mail.
+        _send_receipts(category, amount_paise, payment_id, applicant)
     return {"category": category, "amount_paise": amount_paise, "payment_id": payment_id}
+
+
+def _send_receipts(category, amount_paise, payment_id, applicant_json):
+    try:
+        applicant = json.loads(applicant_json or "{}")
+    except ValueError:
+        applicant = {}
+    label = SUBSCRIPTION_CATALOGUE.get(category, {}).get("label", category)
+    amount = _inr(amount_paise)
+    name = applicant.get("applicant_name", "")
+    notify_office(
+        f"Payment received: {label}",
+        f"{name} paid Rs {amount} for {label}. Payment {payment_id}.\n"
+        f"Contact: {applicant.get('contact_person', '')} {applicant.get('email', '')} {applicant.get('phone', '')}",
+    )
+    notify_visitor(
+        applicant.get("email", ""),
+        f"Payment received - {label}",
+        "Thank you, we have received your payment",
+        [
+            f"Dear {name or 'Sir/Madam'},",
+            f"We have received your payment of Rs {amount} for {label}.",
+            f"Payment reference: {payment_id}",
+            "Our office will contact you shortly about the next steps. Please keep this email as your record.",
+        ],
+    )
 
 
 # Events that mean the money has been taken. With payment_capture=1 on the order

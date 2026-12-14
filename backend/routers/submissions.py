@@ -12,6 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import email_template
 import storage
 
 router = APIRouter(prefix="/api", tags=["submissions"])
@@ -138,28 +139,58 @@ def _validate_payload(data: dict) -> str:
 
 
 def email_settings():
-    """The sending account, its password and who receives enquiries, or None.
+    """The sender, its credential, who receives enquiries, and whether Resend sends; or None.
 
+    Resend is used when RESEND_API_KEY and RESEND_FROM are both set (RESEND_FROM must be on a
+    domain verified in Resend). Otherwise the Gmail SMTP route below keeps working.
     Change the addresses in the host's environment variables; no code change.
     """
+    resend_key = os.getenv("RESEND_API_KEY", "").strip()
+    resend_from = os.getenv("RESEND_FROM", "").strip()
+    if resend_key and resend_from:
+        return resend_from, resend_key, os.getenv("ENQUIRY_EMAIL", "").strip() or resend_from, True
     user = os.getenv("SMTP_USER", "").strip()
     # Google shows app passwords in groups of four; the spaces are not part of it.
     password = os.getenv("SMTP_PASSWORD", "").replace(" ", "")
     if not user or not password:
         return None
-    return user, password, os.getenv("ENQUIRY_EMAIL", "").strip() or user
+    return user, password, os.getenv("ENQUIRY_EMAIL", "").strip() or user, False
 
 
-def _send(settings, subject: str, body: str, reply_to: str = "") -> None:
-    user, password, recipient = settings
-    message = EmailMessage()
+def _send(settings, subject: str, body: str, reply_to: str = "", to: str = "", html: str = "") -> None:
+    user, password, recipient, use_resend = settings
+    recipient = to or recipient
     # Visitor text must not be able to add headers.
-    message["Subject"] = " ".join(subject.split())[:100]
+    subject = " ".join(subject.split())[:100]
+    valid_reply_to = re.fullmatch(r"[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+", reply_to)
+    if use_resend:
+        payload = {"from": user, "to": [recipient], "subject": subject, "text": body}
+        if html:
+            payload["html"] = html
+        if valid_reply_to:
+            payload["reply_to"] = reply_to
+        request = urllib.request.Request(
+            "https://api.resend.com/emails",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {password}",
+                "Content-Type": "application/json",
+                # Resend's firewall rejects urllib's default agent.
+                "User-Agent": "BAI-Portal/1.0",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=15):
+            return
+    message = EmailMessage()
+    message["Subject"] = subject
     message["From"] = user
     message["To"] = recipient
-    if re.fullmatch(r"[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+", reply_to):
+    if valid_reply_to:
         message["Reply-To"] = reply_to
     message.set_content(body)
+    if html:
+        message.add_alternative(html, subtype="html")
     host = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
     with smtplib.SMTP_SSL(host, 465, timeout=15) as server:
         server.login(user, password)
@@ -187,6 +218,30 @@ def notify_office(subject: str, body: str) -> None:
             _send(settings, subject, body)
         except (OSError, smtplib.SMTPException, ValueError) as error:
             log.warning("Office notification failed: %s", error)
+
+    threading.Thread(target=send, daemon=True).start()
+
+
+EMAIL_RE = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$")
+
+
+def notify_visitor(to: str, subject: str, heading: str, paragraphs: list[str], button=None) -> None:
+    """Best-effort branded confirmation to the person who just submitted a form or
+    paid. Sent from a thread, like notify_office; a failure is only logged. The
+    address is checked here because it came from a visitor."""
+    settings = email_settings()
+    to = (to or "").strip()
+    if not settings or not EMAIL_RE.match(to):
+        return
+    html, text = email_template.render(heading, paragraphs, button)
+    # Replies go to the office, not to the no-reply sender.
+    office = settings[2]
+
+    def send():
+        try:
+            _send(settings, subject, text, reply_to=office, to=to, html=html)
+        except (OSError, smtplib.SMTPException, ValueError) as error:
+            log.warning("Confirmation email failed: %s", error)
 
     threading.Thread(target=send, daemon=True).start()
 
@@ -247,6 +302,20 @@ def create_submission(sub: SubmissionIn, request: Request):
                     status_code=502,
                     detail="Your message could not be sent. Please contact us directly.",
                 ) from None
+    # Only the captcha-protected form confirms to the sender, so this cannot be
+    # used to mail arbitrary addresses.
+    if sub.form_type == "contact":
+        name = str(data.get("name", "")).strip()
+        notify_visitor(
+            str(data.get("email", "")),
+            "We have received your message - BAI Pune Centre",
+            "We have received your message",
+            [
+                f"Dear {name or 'Sir/Madam'},",
+                "Thank you for contacting the Builders Association of India, Pune Centre. "
+                "We will reply to you shortly.",
+            ],
+        )
     return {"status": "ok"}
 
 

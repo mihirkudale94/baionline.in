@@ -50,3 +50,81 @@ def test_without_email_or_storage_the_form_says_so(client, monkeypatch):
     monkeypatch.setattr(storage, "AVAILABLE", False)
     monkeypatch.delenv("SMTP_USER", raising=False)
     assert client.post("/api/submissions", json=BODY).status_code == 503
+
+
+def test_resend_is_used_when_configured(client, monkeypatch):
+    import json
+
+    sent = []
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_urlopen(request, timeout):
+        sent.append(request)
+        return FakeResponse()
+
+    monkeypatch.setattr(storage, "AVAILABLE", False)
+    monkeypatch.setattr(submissions.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(submissions.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("RESEND_API_KEY", "re_test")
+    monkeypatch.setenv("RESEND_FROM", "BAI <noreply@example.com>")
+    monkeypatch.setenv("ENQUIRY_EMAIL", "office@example.com")
+    FakeSMTP.sent, FakeSMTP.fail = [], False
+    submissions._recent_posts.clear()
+
+    assert client.post("/api/submissions", json=BODY).status_code == 200
+    assert not FakeSMTP.sent
+    request = sent[0]
+    assert request.full_url == "https://api.resend.com/emails"
+    assert request.get_header("Authorization") == "Bearer re_test"
+    payload = json.loads(request.data)
+    assert payload["to"] == ["office@example.com"]
+    assert payload["from"] == "BAI <noreply@example.com>"
+    assert payload["reply_to"] == "a@b.com"
+    assert "name: A" in payload["text"]
+    submissions._recent_posts.clear()
+
+
+def test_template_escapes_visitor_text():
+    import email_template
+
+    html, text = email_template.render("Hi", ["<script>alert(1)</script>"], ("Go", "https://x.test/?a=1&b=2"))
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html
+    assert "Go: https://x.test/?a=1&b=2" in text
+
+
+def test_newsletter_signup(client, monkeypatch):
+    import json
+
+    from routers import newsletter
+
+    calls = []
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(newsletter.urllib.request, "urlopen", lambda req, timeout: calls.append(req) or Resp())
+    submissions._recent_posts.clear()
+
+    monkeypatch.delenv("RESEND_AUDIENCE_ID", raising=False)
+    assert client.get("/api/newsletter").json() == {"enabled": False}
+    assert client.post("/api/newsletter", json={"email": "a@b.com", "consent": True}).status_code == 503
+
+    monkeypatch.setenv("RESEND_API_KEY", "re_test")
+    monkeypatch.setenv("RESEND_AUDIENCE_ID", "aud_1")
+    assert client.post("/api/newsletter", json={"email": "bad@x", "consent": True}).status_code == 400
+    assert client.post("/api/newsletter", json={"email": "a@b.com", "consent": False}).status_code == 400
+    assert client.post("/api/newsletter", json={"email": "A@B.com", "consent": True}).status_code == 200
+    assert calls[0].full_url == "https://api.resend.com/audiences/aud_1/contacts"
+    assert json.loads(calls[0].data) == {"email": "a@b.com", "unsubscribed": False}
+    submissions._recent_posts.clear()

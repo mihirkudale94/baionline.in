@@ -39,7 +39,7 @@ from razorpay_gateway import (
     payments_enabled,
     signature_is_valid,
 )
-from routers.submissions import _client_ip, _rate_limited, notify_office
+from routers.submissions import _client_ip, _rate_limited, notify_office, notify_visitor
 
 router = APIRouter(prefix="/api/sponsors", tags=["sponsors"])
 
@@ -404,6 +404,19 @@ def mark_paid(order_id, payment_id):
             f"(Rs {inr(amount_paise)}), sponsor id {sponsor_id}, payment {paid_payment_id}.\n"
             f"Contact: {details.get('contact_name', '')} {details.get('email', '')} {details.get('phone', '')}\n"
             "If no logo appears on the banner, ask them for one and attach it with add_sponsor.py --set-logo.",
+        )
+        label = SPONSORSHIP_TIERS.get(tier_id, {}).get("label", tier_id)
+        notify_visitor(
+            details.get("email", ""),
+            f"Sponsorship payment received - {label}",
+            "Thank you for sponsoring BAI Pune Centre",
+            [
+                f"Dear {details.get('contact_name', '') or company_name},",
+                f"We have received the payment of Rs {inr(amount_paise)} from {company_name} for the {label}.",
+                f"Payment reference: {paid_payment_id}",
+                "If you have not yet uploaded your logo, please do so from the page you used to pay, "
+                "or reply to this email with it.",
+            ],
         )
 
     return {
