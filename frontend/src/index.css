@@ -47,6 +47,18 @@
   --r-lg: 24px;
   --r-pill: 999px;
 
+  /* ---- Type scale: use these instead of ad-hoc rem values ---- */
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.25rem;
+
+  /* ---- Vertical rhythm for page sections ---- */
+  --section-y: 5rem;
+
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -56,6 +68,8 @@
   --font-heading: 'Outfit', 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
 }
+
+@media (max-width: 768px) { :root { --section-y: 3.5rem; } }
 
 * {
   margin: 0;
