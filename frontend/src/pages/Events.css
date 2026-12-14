@@ -2,7 +2,7 @@
 .events-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
 .event-card { overflow: hidden; padding: 0; border: 1px solid var(--gray-200); border-radius: 18px; background: var(--white); transition: all 0.3s; }
 .event-card:hover { transform: translateY(-5px); border-color: var(--gold-light); box-shadow: 0 10px 30px rgba(10,22,40,0.06); }
-.event-card-img { height: 460px; background-size: contain; background-repeat: no-repeat; background-position: center; background-color: var(--gray-50); }
+.event-card-img { aspect-ratio: 1086 / 1448; background-size: cover; background-position: center; }
 .event-card-body { padding: 1.5rem; }
 .event-card-body h3 { font-family: var(--font-heading); font-size: 1.05rem; color: var(--navy); font-weight: 700; margin-bottom: 0.75rem; }
 .event-card-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--gray-800); margin-bottom: 0.4rem; }
