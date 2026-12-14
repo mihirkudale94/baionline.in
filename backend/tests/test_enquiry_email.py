@@ -129,3 +129,39 @@ def test_newsletter_signup(client, monkeypatch):
     assert calls[0].full_url == "https://api.resend.com/audiences/aud_1/contacts"
     assert json.loads(calls[0].data) == {"email": "a@b.com", "unsubscribed": False}
     submissions._recent_posts.clear()
+
+
+def test_logo_is_attached_inline(client, monkeypatch):
+    import json
+
+    sent = []
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(storage, "AVAILABLE", False)
+    monkeypatch.setattr(submissions.urllib.request, "urlopen", lambda req, timeout: sent.append(req) or Resp())
+    monkeypatch.setenv("RESEND_API_KEY", "re_test")
+    monkeypatch.setenv("RESEND_FROM", "BAI <noreply@example.com>")
+    submissions._recent_posts.clear()
+    assert client.post("/api/submissions", json=BODY).status_code == 200
+    payload = json.loads(sent[0].data)
+    assert "cid:bai-logo" in payload["html"]
+    assert payload["attachments"][0]["content_id"] == "bai-logo"
+    submissions._recent_posts.clear()
+
+    # The SMTP route carries the same logo as an inline image.
+    monkeypatch.delenv("RESEND_API_KEY")
+    monkeypatch.delenv("RESEND_FROM")
+    monkeypatch.setattr(submissions.smtplib, "SMTP_SSL", FakeSMTP)
+    monkeypatch.setenv("SMTP_USER", "sender@example.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "abcdefgh")
+    FakeSMTP.sent, FakeSMTP.fail = [], False
+    assert client.post("/api/submissions", json=BODY).status_code == 200
+    kinds = [part.get_content_type() for part in FakeSMTP.sent[0].walk()]
+    assert "image/png" in kinds
+    submissions._recent_posts.clear()

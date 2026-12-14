@@ -263,6 +263,7 @@ def _send_receipts(category, amount_paise, payment_id, applicant_json):
             f"Payment reference: {payment_id}",
             "Our office will contact you shortly about the next steps. Please keep this email as your record.",
         ],
+        label="Payment receipt",
     )
 
 

@@ -13,6 +13,7 @@ import time
 import urllib.error
 import urllib.request
 
+import email_template
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
@@ -80,6 +81,7 @@ def subscribe(payload: SubscribeIn, request: Request):
             "Thank you for subscribing. You will receive news about our events, awards and activities.",
             "Every newsletter has an unsubscribe link, and you can stop receiving them at any time.",
         ],
-        ("Visit our website", os.getenv("SITE_URL", "").strip() or "https://baionline.in"),
+        ("Visit our website", email_template.site_url()),
+        label="Newsletter",
     )
     return {"status": "ok"}

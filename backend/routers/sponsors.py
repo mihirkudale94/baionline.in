@@ -417,6 +417,7 @@ def mark_paid(order_id, payment_id):
                 "If you have not yet uploaded your logo, please do so from the page you used to pay, "
                 "or reply to this email with it.",
             ],
+            label="Payment receipt",
         )
 
     return {

@@ -167,6 +167,13 @@ def _send(settings, subject: str, body: str, reply_to: str = "", to: str = "", h
         payload = {"from": user, "to": [recipient], "subject": subject, "text": body}
         if html:
             payload["html"] = html
+            if f"cid:{email_template.LOGO_CID}" in html:
+                payload["attachments"] = [{
+                    "filename": "bai-logo.png",
+                    "content": email_template.logo_base64(),
+                    "content_type": "image/png",
+                    "content_id": email_template.LOGO_CID,
+                }]
         if valid_reply_to:
             payload["reply_to"] = reply_to
         request = urllib.request.Request(
@@ -191,6 +198,10 @@ def _send(settings, subject: str, body: str, reply_to: str = "", to: str = "", h
     message.set_content(body)
     if html:
         message.add_alternative(html, subtype="html")
+        if f"cid:{email_template.LOGO_CID}" in html:
+            message.get_body(preferencelist=("html",)).add_related(
+                email_template.logo_bytes(), "image", "png", cid=f"<{email_template.LOGO_CID}>"
+            )
     host = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
     with smtplib.SMTP_SSL(host, 465, timeout=15) as server:
         server.login(user, password)
@@ -201,6 +212,7 @@ def _send_email(settings, form_type: str, data: dict) -> None:
     html, text = email_template.render(
         f"New website enquiry: {form_type.replace('_', ' ')}",
         [],
+        label="New enquiry",
         rows=[(str(key), str(value)) for key, value in data.items()],
     )
     _send(settings, f"Website enquiry: {form_type}", text, str(data.get("email", "")).strip(), html=html)
@@ -213,7 +225,9 @@ def notify_office(subject: str, body: str) -> None:
     settings = email_settings()
     if not settings:
         return
-    html, text = email_template.render(subject, [line for line in body.split("\n") if line.strip()])
+    html, text = email_template.render(
+        subject, [line for line in body.split("\n") if line.strip()], label="Office notice"
+    )
     try:
         _send(settings, subject, text, html=html)
     except (OSError, smtplib.SMTPException, ValueError) as error:
@@ -223,7 +237,7 @@ def notify_office(subject: str, body: str) -> None:
 EMAIL_RE = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$")
 
 
-def notify_visitor(to: str, subject: str, heading: str, paragraphs: list[str], button=None) -> None:
+def notify_visitor(to: str, subject: str, heading: str, paragraphs: list[str], button=None, label: str = "Thank you") -> None:
     """Best-effort branded confirmation to the person who just submitted a form or
     paid; a failure is only logged. Sent before the request returns (see
     notify_office). The address is checked because it came from a visitor."""
@@ -231,7 +245,7 @@ def notify_visitor(to: str, subject: str, heading: str, paragraphs: list[str], b
     to = (to or "").strip()
     if not settings or not EMAIL_RE.match(to):
         return
-    html, text = email_template.render(heading, paragraphs, button)
+    html, text = email_template.render(heading, paragraphs, button, label=label)
     try:
         # Replies go to the office, not to the no-reply sender.
         _send(settings, subject, text, reply_to=settings[2], to=to, html=html)
