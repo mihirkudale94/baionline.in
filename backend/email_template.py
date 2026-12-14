@@ -20,7 +20,7 @@ def site_url() -> str:
 
 
 def render(heading: str, paragraphs: list[str], button: tuple[str, str] | None = None,
-           footer_note: str = "") -> tuple[str, str]:
+           footer_note: str = "", rows: list[tuple[str, str]] | None = None) -> tuple[str, str]:
     """Build one email. `button` is (label, url). Every string is HTML-escaped,
     so visitor-supplied text (a name, say) cannot inject markup."""
     site = site_url()
@@ -28,6 +28,16 @@ def render(heading: str, paragraphs: list[str], button: tuple[str, str] | None =
         f'<p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:{BODY};">{escape(p)}</p>'
         for p in paragraphs
     )
+    rows_html = ""
+    if rows:
+        cells = "".join(
+            f'<tr><td style="padding:8px 12px 8px 0;font-size:13px;color:{MUTED};vertical-align:top;'
+            f'white-space:nowrap;border-bottom:1px solid #e8eaed;">{escape(label)}</td>'
+            f'<td style="padding:8px 0;font-size:15px;color:{INK};border-bottom:1px solid #e8eaed;'
+            f'word-break:break-word;">{escape(value).replace(chr(10), "<br>")}</td></tr>'
+            for label, value in rows
+        )
+        rows_html = f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 16px;">{cells}</table>'
     button_html = ""
     if button:
         label, url = button
@@ -54,7 +64,7 @@ def render(heading: str, paragraphs: list[str], button: tuple[str, str] | None =
 </tr></table></td></tr>
 <tr><td style="padding:32px 28px 28px;">
 <h1 style="margin:0 0 18px;font-size:22px;line-height:1.3;color:{INK};">{escape(heading)}</h1>
-{body_html}{button_html}{note_html}
+{body_html}{rows_html}{button_html}{note_html}
 </td></tr>
 <tr><td style="background:#f1f3f4;padding:18px 28px;font-size:12px;line-height:1.6;color:{MUTED};">
 Builders Association of India, Pune Centre<br>
@@ -63,6 +73,8 @@ Builders Association of India, Pune Centre<br>
 </table></td></tr></table></body></html>"""
 
     text_lines = [heading, "", *[line for p in paragraphs for line in (p, "")]]
+    if rows:
+        text_lines += [f"{label}: {value}" for label, value in rows] + [""]
     if button:
         text_lines += [f"{button[0]}: {button[1]}", ""]
     if footer_note:

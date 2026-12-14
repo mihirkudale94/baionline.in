@@ -198,28 +198,26 @@ def _send(settings, subject: str, body: str, reply_to: str = "", to: str = "", h
 
 
 def _send_email(settings, form_type: str, data: dict) -> None:
-    _send(
-        settings,
-        f"Website enquiry: {form_type}",
-        "\n".join(f"{key}: {value}" for key, value in data.items()),
-        str(data.get("email", "")).strip(),
+    html, text = email_template.render(
+        f"New website enquiry: {form_type.replace('_', ' ')}",
+        [],
+        rows=[(str(key), str(value)) for key, value in data.items()],
     )
+    _send(settings, f"Website enquiry: {form_type}", text, str(data.get("email", "")).strip(), html=html)
 
 
 def notify_office(subject: str, body: str) -> None:
-    """Best-effort note to the enquiry inbox. Sent from a thread so a slow mail
-    server cannot hold up a payment response; a failure is only logged."""
+    """Best-effort branded note to the enquiry inbox; a failure is only logged.
+    Sent before the request returns: on a serverless host a background thread can
+    be frozen as soon as the response goes out, which would silently drop the mail."""
     settings = email_settings()
     if not settings:
         return
-
-    def send():
-        try:
-            _send(settings, subject, body)
-        except (OSError, smtplib.SMTPException, ValueError) as error:
-            log.warning("Office notification failed: %s", error)
-
-    threading.Thread(target=send, daemon=True).start()
+    html, text = email_template.render(subject, [line for line in body.split("\n") if line.strip()])
+    try:
+        _send(settings, subject, text, html=html)
+    except (OSError, smtplib.SMTPException, ValueError) as error:
+        log.warning("Office notification failed: %s", error)
 
 
 EMAIL_RE = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$")
@@ -227,23 +225,18 @@ EMAIL_RE = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$")
 
 def notify_visitor(to: str, subject: str, heading: str, paragraphs: list[str], button=None) -> None:
     """Best-effort branded confirmation to the person who just submitted a form or
-    paid. Sent from a thread, like notify_office; a failure is only logged. The
-    address is checked here because it came from a visitor."""
+    paid; a failure is only logged. Sent before the request returns (see
+    notify_office). The address is checked because it came from a visitor."""
     settings = email_settings()
     to = (to or "").strip()
     if not settings or not EMAIL_RE.match(to):
         return
     html, text = email_template.render(heading, paragraphs, button)
-    # Replies go to the office, not to the no-reply sender.
-    office = settings[2]
-
-    def send():
-        try:
-            _send(settings, subject, text, reply_to=office, to=to, html=html)
-        except (OSError, smtplib.SMTPException, ValueError) as error:
-            log.warning("Confirmation email failed: %s", error)
-
-    threading.Thread(target=send, daemon=True).start()
+    try:
+        # Replies go to the office, not to the no-reply sender.
+        _send(settings, subject, text, reply_to=settings[2], to=to, html=html)
+    except (OSError, smtplib.SMTPException, ValueError) as error:
+        log.warning("Confirmation email failed: %s", error)
 
 
 def _init_db():

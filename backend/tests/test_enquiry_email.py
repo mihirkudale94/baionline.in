@@ -39,7 +39,8 @@ def test_enquiry_is_emailed_on_a_read_only_host(client, monkeypatch):
     assert message["To"] == "office@example.com"
     assert message["Reply-To"] == "a@b.com"
     assert message["Bcc"] is None
-    assert "name: A" in message.get_content()
+    assert "name: A" in message.get_body(preferencelist=("plain",)).get_content()
+    assert message.get_body(preferencelist=("html",)) is not None
 
     FakeSMTP.fail = True
     assert client.post("/api/submissions", json=BODY).status_code == 502
