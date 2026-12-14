@@ -39,9 +39,9 @@ const NotFound = () => {
 
   return (
     <div className="container" style={{ padding: "8rem 2rem", minHeight: "60vh" }}>
-      <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--gold)", textTransform: "uppercase", letterSpacing: "1px" }}>Error 404</span>
-      <h1 style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--navy)", margin: "0.5rem 0 1.5rem 0" }}>Page Not Found</h1>
-      <div style={{ width: "50px", height: "3px", background: "var(--gold)", marginBottom: "2rem" }}></div>
+      <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "1px" }}>Error 404</span>
+      <h1 style={{ fontSize: "2.5rem", fontWeight: 800, color: "var(--ink)", margin: "0.5rem 0 1.5rem 0" }}>Page Not Found</h1>
+      <div style={{ width: "50px", height: "3px", background: "var(--primary)", marginBottom: "2rem" }}></div>
       <p style={{ color: "var(--gray-800)", fontSize: "1rem", lineHeight: "1.7", maxWidth: "600px", marginBottom: "2rem" }}>
         The page you are looking for does not exist or has moved.
       </p>

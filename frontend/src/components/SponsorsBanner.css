@@ -65,7 +65,7 @@ a.sponsor-chip:hover {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: var(--fs-sm);
-  color: var(--navy);
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -85,7 +85,7 @@ a.sponsor-chip:hover {
 }
 
 .sponsor-banner-cta-link span {
-  color: var(--primary, #1a73e8);
+  color: var(--primary, var(--primary));
   font-weight: 700;
 }
 

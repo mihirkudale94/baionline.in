@@ -8,8 +8,8 @@
 .services-page-wrapper {
   --svc-accent: var(--primary);
   --svc-accent-dark: var(--primary-dark);
-  --svc-numeral: var(--primary-soft);
-  --svc-heading: var(--navy);
+  --svc-numeral: var(--primary);
+  --svc-heading: var(--ink);
   --svc-ink: var(--text-body);
   --svc-field-bg: var(--primary-tint);
   --svc-field-border: var(--surface-border);
@@ -50,7 +50,7 @@
 
 .services-intro {
   margin: 0 0 2rem 0;
-  font-size: 16px;
+  font-size: var(--fs-base);
   line-height: 1.6;
   color: var(--svc-ink);
   max-width: none;
@@ -65,7 +65,7 @@
 
 .service_list p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-base);
   line-height: 1.5;
   max-width: none;
 }
@@ -77,7 +77,7 @@
 
 .service_list > span {
   display: block;
-  font-size: 16px;
+  font-size: var(--fs-base);
   line-height: 1.5;
   color: var(--svc-ink);
 }
@@ -96,7 +96,7 @@
 /* Inquiry form */
 .services-form-heading {
   margin: 2.5rem 0 1.25rem 0;
-  font-size: 15px;
+  font-size: var(--fs-base);
   color: var(--svc-ink);
   max-width: none;
 }
@@ -115,7 +115,7 @@
   display: block;
   width: 100%;
   margin-bottom: 0.4rem;
-  font-size: 16px;
+  font-size: var(--fs-base);
   font-weight: 400;
   color: var(--svc-ink);
   text-align: left;
@@ -129,7 +129,7 @@
   border-radius: 4px;
   background: var(--svc-field-bg);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--fs-base);
   color: var(--svc-ink);
 }
 
@@ -141,7 +141,7 @@
 .services-form-error {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 600;
   color: var(--svc-accent);
   max-width: none;
@@ -157,7 +157,7 @@
   border-radius: 4px;
   background: var(--svc-accent);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--fs-base);
   font-weight: 600;
   color: var(--white);
   cursor: pointer;
@@ -175,7 +175,7 @@
 
 .services-form-success p {
   margin: 0 0 1rem 0;
-  font-size: 16px;
+  font-size: var(--fs-base);
   color: var(--svc-ink);
   max-width: none;
 }
@@ -202,7 +202,7 @@
   }
 
   .service_list .number {
-    font-size: 26px;
+    font-size: var(--fs-xl);
     line-height: 26px;
   }
 

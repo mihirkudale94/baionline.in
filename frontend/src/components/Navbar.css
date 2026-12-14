@@ -54,7 +54,7 @@
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: var(--fs-md);
-  color: var(--navy);
+  color: var(--ink);
   letter-spacing: 0.4px;
   line-height: 1.15;
 }
@@ -247,7 +247,7 @@
   align-self: center;
   background: transparent;
   border: none;
-  color: var(--navy);
+  color: var(--ink);
   font-size: var(--fs-xl);
   cursor: pointer;
   /* 44px tap target; the bare icon was 26x32. Negative margin keeps the
@@ -340,7 +340,7 @@
     left: -100%;
     width: 300px;
     max-height: 80vh;
-    background: var(--navy);
+    background: var(--ink);
     transition: left 0.4s ease;
     overflow-y: auto;
     box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
@@ -431,7 +431,7 @@
    logo and page content on every screen. */
 .nav-item .nav-link-wbsc-glow {
   background: var(--primary);
-  color: #ffffff !important;
+  color: var(--white) !important;
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: var(--r-lg);
@@ -446,7 +446,7 @@
 
 .nav-item .nav-link-wbsc-glow:hover {
   background: var(--primary-dark);
-  color: #ffffff !important;
+  color: var(--white) !important;
 }
 
 @media (max-width: 1200px) {

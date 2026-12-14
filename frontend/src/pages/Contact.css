@@ -136,7 +136,7 @@
 .contact-section-title {
   font-size: var(--fs-xl);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .info-cards-stack {
@@ -159,14 +159,14 @@
 }
 
 .info-detail-card:hover {
-  border-color: var(--gold-light);
+  border-color: var(--primary-tint);
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(10, 22, 40, 0.04);
 }
 
 .detail-icon {
   background: rgba(26, 115, 232, 0.12);
-  color: var(--gold);
+  color: var(--primary);
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -180,7 +180,7 @@
 .info-detail-card h3 {
   font-family: var(--font-heading);
   font-size: var(--fs-md);
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 0.5rem;
   font-weight: 700;
 }
@@ -192,7 +192,7 @@
 }
 
 .info-detail-card a:hover {
-  color: var(--gold);
+  color: var(--primary);
 }
 
 /* Feedback message form box */
@@ -208,7 +208,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 2rem;
 }
 
@@ -222,7 +222,7 @@
 .contact-feedback-form .form-group label {
   font-size: var(--fs-sm);
   font-weight: 400;
-  color: var(--navy);
+  color: var(--ink);
   text-transform: none;
   letter-spacing: normal;
 }
@@ -239,7 +239,7 @@
 .form-membership legend {
   font-size: var(--fs-sm);
   font-weight: 400;
-  color: var(--navy);
+  color: var(--ink);
   padding: 0 0.4rem;
 }
 
@@ -254,7 +254,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: var(--fs-sm);
-  color: var(--navy);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -288,7 +288,7 @@
   border-radius: var(--r-sm);
   padding: 0.85rem 1rem;
   font-size: var(--fs-sm);
-  color: var(--navy);
+  color: var(--ink);
   font-family: var(--font-body);
   transition: all 0.3s ease;
   width: 100%;
@@ -296,7 +296,7 @@
 
 .contact-feedback-form .form-group input:focus,
 .contact-feedback-form .form-group textarea:focus {
-  border-color: var(--gold);
+  border-color: var(--primary);
   box-shadow: 0 4px 12px rgba(26, 115, 232, 0.12);
   outline: none;
 }
@@ -344,7 +344,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--gold);
+  color: var(--primary);
 }
 
 .form-success-alert p {
@@ -404,7 +404,7 @@
     mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
   }
   .contact-main-section {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
   }
   .form-card {
     padding: 2rem;

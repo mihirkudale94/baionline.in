@@ -1,5 +1,5 @@
 .footer-wrapper {
-  background-color: var(--navy-light);
+  background-color: var(--ink-soft);
   color: var(--white);
   padding: 5rem 0 2rem 0;
   position: relative;
@@ -172,7 +172,7 @@
   height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #fff;
+  color: var(--white);
   font-size: var(--fs-base);
   transition: background-color var(--dur-fast) ease;
 }

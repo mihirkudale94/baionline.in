@@ -111,7 +111,7 @@
 
 /* Swiper pagination styling */
 .hero-swiper .swiper-pagination-bullet {
-  background: #fff;
+  background: var(--white);
   opacity: 0.55;
   width: 9px;
   height: 9px;

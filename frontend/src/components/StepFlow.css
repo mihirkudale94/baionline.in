@@ -16,7 +16,7 @@
 
 .step-flow-item:hover {
   transform: translateY(-4px);
-  border-color: var(--gold-light);
+  border-color: var(--primary-tint);
   box-shadow: 0 10px 25px rgba(10, 22, 40, 0.05);
 }
 
@@ -39,7 +39,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
@@ -54,7 +54,7 @@
   margin-top: 0.75rem;
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary);
   text-decoration: underline;
 }
 

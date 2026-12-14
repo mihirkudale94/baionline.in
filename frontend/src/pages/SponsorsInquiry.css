@@ -21,7 +21,7 @@
 
 .header-icon-box {
   background: rgba(26, 115, 232, 0.12);
-  color: var(--gold);
+  color: var(--primary);
   width: 55px;
   height: 55px;
   border-radius: 50%;
@@ -36,7 +36,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-xl);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
@@ -69,7 +69,7 @@
 .sponsors-inquiry-form .form-group label {
   font-size: var(--fs-xs);
   font-weight: 500;
-  color: var(--navy-light);
+  color: var(--ink-soft);
   text-transform: none;
   letter-spacing: normal;
 }
@@ -85,7 +85,7 @@
 
 .sponsors-inquiry-form input:focus, .sponsors-inquiry-form textarea:focus {
   outline: none;
-  border-color: var(--gold);
+  border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(223, 183, 108, 0.15);
 }
 
@@ -100,7 +100,7 @@
 /* Renders white (the shared .glass-card background wins), so its text uses
    the dark body colours rather than the original white-on-navy ones. */
 .sponsors-info-card {
-  background: var(--navy-light);
+  background: var(--ink-soft);
   color: var(--text-body);
   border: none;
   border-radius: var(--r-lg);
@@ -121,7 +121,7 @@
   left: 0;
   width: 4px;
   height: 100%;
-  background: var(--gold);
+  background: var(--primary);
   border-radius: 4px 0 0 4px;
 }
 
@@ -145,7 +145,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--gold);
+  color: var(--primary);
   margin-bottom: 1rem;
 }
 
@@ -184,8 +184,8 @@
 }
 
 .success-banner .success-icon {
-  background: var(--gold);
-  color: var(--navy);
+  background: var(--primary);
+  color: var(--ink);
   width: 55px;
   height: 55px;
   border-radius: 50%;
@@ -199,7 +199,7 @@
 .success-banner h3 {
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
-  color: var(--navy);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -225,7 +225,7 @@
     gap: 1.5rem;
   }
   .sponsors-form-section {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
   }
   .sponsors-form-card, .sponsors-info-card {
     padding: 2rem;

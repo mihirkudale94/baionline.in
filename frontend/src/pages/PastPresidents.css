@@ -46,7 +46,7 @@
   background: transparent;
   text-align: left;
   cursor: pointer;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .decade-toggle:focus-visible {
@@ -142,7 +142,7 @@
 .decade-entry-name {
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   line-height: 1.4;
 }
 
@@ -172,7 +172,7 @@
 /* Responsive configurations */
 @media (max-width: 768px) {
   .presidents-list-section {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
   }
 }
 
@@ -188,7 +188,7 @@
 }
 
 /* Pune Centre — Past Office Bearers */
-.pune-bearers-section { padding: 5rem 0; background: linear-gradient(180deg, var(--white) 0%, var(--primary-tint) 100%); }
+.pune-bearers-section { padding: var(--section-y) 0; background: linear-gradient(180deg, var(--white) 0%, var(--primary-tint) 100%); }
 /* The notice and the two cards around the roster run the full container
    width, matching the grid between them, instead of stopping short on a
    container that spans the viewport. */
@@ -197,13 +197,13 @@
   margin: 0 0 2.5rem;
   background: var(--primary-tint); border: 1px dashed var(--primary-soft);
   border-radius: var(--r-sm); padding: 0.9rem 1.25rem;
-  font-size: var(--fs-xs); color: var(--navy); text-align: left;
+  font-size: var(--fs-xs); color: var(--ink); text-align: left;
 }
 .pune-bearers-notice svg { color: var(--primary); flex-shrink: 0; }
 .pune-bearers-role-tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2.5rem; }
 .pune-bearers-role-tab {
   padding: 0.6rem 1.4rem; border-radius: var(--r-lg); border: 1px solid var(--gray-200);
-  background: var(--white); color: var(--navy); font-size: var(--fs-sm); font-weight: 700;
+  background: var(--white); color: var(--ink); font-size: var(--fs-sm); font-weight: 700;
   cursor: pointer; transition: all 0.25s;
 }
 .pune-bearers-role-tab.active, .pune-bearers-role-tab:hover {
@@ -212,7 +212,7 @@
 .pune-bearers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
 .pune-bearer-card { padding: 1.5rem; text-align: center; border-radius: var(--r-md); }
 .pune-bearer-tenure { font-family: var(--font-heading); font-size: var(--fs-xs); font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
-.pune-bearer-name { font-size: var(--fs-sm); font-weight: 700; color: var(--navy); margin-top: 0.5rem; }
+.pune-bearer-name { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); margin-top: 0.5rem; }
 .pune-bearers-photo-note {
   display: flex; align-items: center; gap: 1rem; margin: 0;
   padding: 1.5rem; border-radius: var(--r-md); text-align: left;
@@ -227,10 +227,10 @@
 .pune-bearers-empty p { font-size: var(--fs-sm); color: var(--gray-800); margin: 0; }
 
 /* Platinum Jubilee 1941-2015 commemorative plaque */
-.jubilee-section { padding: 5rem 0; background: var(--white); }
+.jubilee-section { padding: var(--section-y) 0; background: var(--white); }
 .jubilee-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
 .jubilee-bearer-card { padding: 1.5rem 1rem; text-align: center; border-radius: var(--r-md); }
-.jubilee-bearer-name { font-size: var(--fs-sm); font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+.jubilee-bearer-name { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
 .jubilee-bearer-role {
   font-family: var(--font-heading); font-size: var(--fs-xs); font-weight: 700;
   color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px;
@@ -246,7 +246,7 @@
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem 1rem;
 }
 .jubilee-committee-list li {
-  font-size: var(--fs-sm); font-weight: 600; color: var(--navy);
+  font-size: var(--fs-sm); font-weight: 600; color: var(--ink);
   text-align: center; padding: 0.5rem; border-radius: var(--r-sm); background: var(--primary-tint);
 }
 

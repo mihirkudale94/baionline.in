@@ -11,7 +11,7 @@
 
 .loader-ring {
   border: 4px solid var(--gray-200);
-  border-top: 4px solid var(--gold);
+  border-top: 4px solid var(--primary);
   border-radius: 50%;
   width: 50px;
   height: 50px;
@@ -23,7 +23,7 @@
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: var(--fs-base);
-  color: var(--navy);
+  color: var(--ink);
 }
 
 /* Welcome Section */
@@ -42,7 +42,7 @@
 .welcome-text-col .subtitle {
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary);
   text-transform: uppercase;
   letter-spacing: 2px;
   display: block;
@@ -52,14 +52,14 @@
 .welcome-title {
   font-size: var(--fs-2xl);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   line-height: 1.25;
 }
 
 .title-line {
   width: 50px;
   height: 3px;
-  background: var(--gold);
+  background: var(--primary);
   margin: 1rem 0 1.5rem 0;
 }
 
@@ -100,7 +100,7 @@
 .feature-item h4 {
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 0.25rem;
 }
 
@@ -159,7 +159,7 @@
 }
 
 .badge-card {
-  background: var(--navy);
+  background: var(--ink);
   color: var(--white);
   padding: 1.25rem;
   border-radius: var(--r-md);
@@ -174,7 +174,7 @@
 }
 
 .badge-icon {
-  color: var(--gold);
+  color: var(--primary);
   font-size: var(--fs-xl);
   margin-bottom: 0.5rem;
 }
@@ -182,7 +182,7 @@
 .badge-card h3 {
   font-size: var(--fs-md);
   font-weight: 800;
-  color: var(--gold);
+  color: var(--primary);
   line-height: 1.2;
 }
 
@@ -212,7 +212,7 @@
   height: 56px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  color: var(--white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -224,7 +224,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-md);
   font-weight: 800;
-  color: #fff;
+  color: var(--white);
   margin-bottom: 0.25rem;
 }
 
@@ -246,11 +246,11 @@
 .news-ticker-bar {
   display: flex;
   height: 48px;
-  background: var(--navy);
+  background: var(--ink);
   color: var(--white);
   align-items: center;
   overflow: hidden;
-  border-bottom: 2px solid var(--navy-light);
+  border-bottom: 2px solid var(--ink-soft);
   box-shadow: inset 0 -4px 10px rgba(0,0,0,0.15);
 }
 
@@ -259,7 +259,7 @@
   align-items: center;
   gap: 0.5rem;
   background: var(--primary);
-  color: #fff;
+  color: var(--white);
   font-family: var(--font-heading);
   font-weight: 800;
   font-size: var(--fs-sm);
@@ -309,7 +309,7 @@
 }
 
 .ticker-item:hover {
-  color: #fff;
+  color: var(--white);
 }
 
 .ticker-readmore {
@@ -385,7 +385,7 @@
 }
 
 .section-header-box .header-icon, .bulletin-header .header-icon {
-  color: var(--gold);
+  color: var(--primary);
   font-size: var(--fs-md);
 }
 
@@ -393,20 +393,20 @@
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .welcome-title {
   font-size: var(--fs-2xl);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
 .subtitle {
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary-dark);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -414,7 +414,7 @@
 .title-line {
   width: 50px;
   height: 3px;
-  background: var(--gold);
+  background: var(--primary);
   margin: 0.5rem 0 1.5rem 0;
 }
 
@@ -490,7 +490,7 @@
 .ann-text-details h4 {
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--navy-light);
+  color: var(--ink-soft);
   margin-bottom: 0.5rem;
   line-height: 1.35;
 }
@@ -533,7 +533,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary-dark);
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 0.75rem;
@@ -543,7 +543,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-2xl);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 2.5rem;
 }
 
@@ -596,7 +596,7 @@
 
 .event-item-card:hover {
   transform: translateY(-3px);
-  border-color: var(--gold-light);
+  border-color: var(--primary-tint);
   box-shadow: 0 6px 20px rgba(10,22,40,0.04);
 }
 
@@ -613,7 +613,7 @@
 .event-info-pane h4 {
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   line-height: 1.35;
   margin-bottom: 0.5rem;
   height: 2.7rem;
@@ -715,7 +715,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--white);
   font-size: var(--fs-xs);
   background: rgba(7, 11, 22, 0.35);
   transition: background var(--dur-fast) ease;
@@ -737,7 +737,7 @@
   font-size: var(--fs-xs);
   font-weight: 600;
   line-height: 1.4;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .yt-video-item:hover .yt-video-title {
@@ -766,14 +766,14 @@
 }
 
 .widget-icon {
-  color: var(--gold);
+  color: var(--primary);
 }
 
 .news-feed-widget h3 {
   font-family: var(--font-heading);
   font-size: var(--fs-md);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .news-feed-widget {
@@ -812,7 +812,7 @@
 .widget-event-title {
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--navy-light);
+  color: var(--ink-soft);
   line-height: 1.4;
 }
 
@@ -824,7 +824,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary);
 }
 
 .widget-see-all {
@@ -857,7 +857,7 @@
 .communique-links-list p {
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--navy-light);
+  color: var(--ink-soft);
   line-height: 1.4;
   margin-bottom: 0.35rem;
 }
@@ -865,7 +865,7 @@
 .feed-download-link {
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary);
 }
 
 .feed-download-link:hover {
@@ -917,7 +917,7 @@
     font-size: var(--fs-xl);
   }
   .welcome-section {
-    padding: 4rem 0;
+    padding: var(--section-y) 0;
   }
   .presence-band {
     padding: 3rem 0;
@@ -932,7 +932,7 @@
    identity — no photographic scrim. */
 .wbsc-home-band {
   background: linear-gradient(120deg, var(--ink) 0%, var(--ink-soft) 100%);
-  color: #fff;
+  color: var(--white);
   padding: 3.25rem 0;
 }
 
@@ -962,7 +962,7 @@
 }
 
 .wbsc-home-text h2 {
-  color: #fff;
+  color: var(--white);
   font-size: var(--fs-xl);
   line-height: 1.2;
   margin-bottom: 0.5rem;
@@ -992,12 +992,12 @@
 
 .wbsc-home-btn-ghost {
   border-color: rgba(255, 255, 255, 0.4);
-  color: #fff;
+  color: var(--white);
 }
 
 .wbsc-home-btn-ghost:hover {
   background: rgba(255, 255, 255, 0.12);
-  border-color: #fff;
+  border-color: var(--white);
 }
 
 .wbsc-home-open {

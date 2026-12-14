@@ -38,7 +38,7 @@
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out);
 }
-.pay-modal-close:hover:not(:disabled) { background: var(--gray-200); color: var(--navy); }
+.pay-modal-close:hover:not(:disabled) { background: var(--gray-200); color: var(--ink); }
 .pay-modal-close:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .pay-modal-head { margin-bottom: 1.5rem; }
@@ -54,10 +54,10 @@
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin: 0.35rem 0 0.75rem;
 }
-.pay-modal-amount { display: flex; align-items: baseline; gap: 0.25rem; color: var(--navy); }
+.pay-modal-amount { display: flex; align-items: baseline; gap: 0.25rem; color: var(--ink); }
 .pay-modal-amount svg { font-size: var(--fs-base); color: var(--primary); align-self: center; }
 .pay-modal-amount strong { font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: 800; line-height: 1; }
 .pay-modal-amount span { font-size: var(--fs-xs); color: var(--text-muted); font-weight: 600; margin-left: 0.35rem; }
@@ -69,7 +69,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
 }
 .pay-modal-field input {
   width: 100%;
@@ -78,7 +78,7 @@
   border-radius: var(--r-sm);
   font-family: inherit;
   font-size: var(--fs-sm);
-  color: var(--navy);
+  color: var(--ink);
   background: var(--white);
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
@@ -144,7 +144,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 0.6rem;
 }
 .pay-modal-result > p { font-size: var(--fs-sm); color: var(--gray-800); line-height: 1.6; }
@@ -163,7 +163,7 @@
 .pay-modal-receipt dd {
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   margin: 0;
   word-break: break-all;
   text-align: right;
@@ -179,7 +179,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -208,7 +208,7 @@
   align-items: center;
   gap: 0.5rem;
   background: #10b981;
-  color: #ffffff;
+  color: var(--white);
   border: none;
   padding: 0.75rem 1.4rem;
   border-radius: var(--r-pill);

@@ -29,7 +29,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin: 2.5rem 0 1rem 0;
   padding-bottom: 0.6rem;
   border-bottom: 1.5px solid var(--gray-200);
@@ -39,7 +39,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-md);
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
   margin: 2rem 0 0.75rem 0;
 }
 
@@ -47,7 +47,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-base);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--primary);
   margin: 1.5rem 0 0.5rem 0;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .legal-list strong {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .legal-contact-list a {
@@ -112,7 +112,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-base);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--ink);
   margin-bottom: 1.25rem;
 }
 

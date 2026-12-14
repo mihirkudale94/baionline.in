@@ -72,7 +72,7 @@
 
 .control-btn:hover {
   background: rgba(255, 255, 255, 0.1);
-  color: var(--gold);
+  color: var(--primary);
   transform: scale(1.1);
 }
 
@@ -109,7 +109,7 @@
 }
 
 .lightbox-main-img.lightbox-png-bg {
-  background-color: #ffffff;
+  background-color: var(--white);
   padding: 1.5rem;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
