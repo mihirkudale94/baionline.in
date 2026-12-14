@@ -8,7 +8,7 @@
   color: var(--white);
   border-radius: var(--r-pill);
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   letter-spacing: 0.3px;
   box-shadow: var(--elev-primary);
@@ -19,7 +19,7 @@
   padding-left: 0.7rem;
   margin-left: 0.2rem;
   border-left: 1px solid rgba(255,255,255,0.35);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   opacity: 0.85;
 }
@@ -34,10 +34,10 @@
   padding: 2rem 2.25rem;
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
 }
-.membership-letterhead-identity h2 { font-family: var(--font-heading); font-size: 1.25rem; color: var(--navy); font-weight: 800; margin-bottom: 0.35rem; }
-.membership-letterhead-identity p { font-size: 0.82rem; color: var(--gray-800); line-height: 1.55; margin-bottom: 0.75rem; }
+.membership-letterhead-identity h2 { font-family: var(--font-heading); font-size: var(--fs-md); color: var(--navy); font-weight: 800; margin-bottom: 0.35rem; }
+.membership-letterhead-identity p { font-size: var(--fs-xs); color: var(--gray-800); line-height: 1.55; margin-bottom: 0.75rem; }
 .membership-letterhead-network {
   display: inline-block;
   padding: 0.3rem 0.8rem;
@@ -45,13 +45,13 @@
   color: var(--primary-dark);
   border-radius: var(--r-pill);
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.5px;
 }
 .membership-letterhead-contact { display: grid; gap: 0.65rem; }
-.membership-letterhead-contact > div { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.8rem; color: var(--gray-800); line-height: 1.5; }
-.membership-letterhead-contact svg { color: var(--primary); flex-shrink: 0; margin-top: 0.2rem; font-size: 0.85rem; }
+.membership-letterhead-contact > div { display: flex; align-items: flex-start; gap: 0.65rem; font-size: var(--fs-xs); color: var(--gray-800); line-height: 1.5; }
+.membership-letterhead-contact svg { color: var(--primary); flex-shrink: 0; margin-top: 0.2rem; font-size: var(--fs-sm); }
 
 /* ---------- Categories & fees ---------- */
 .membership-fees-section { padding: 5rem 0; background: var(--white); }
@@ -61,13 +61,13 @@
   flex-direction: column;
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 18px;
+  border-radius: var(--r-md);
   padding: 2rem 1.6rem;
   position: relative;
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .membership-fee-card:hover { transform: translateY(-5px); box-shadow: var(--elev-3); }
-.membership-fee-card h3 { font-family: var(--font-heading); font-size: 1.02rem; color: var(--navy); font-weight: 700; margin-bottom: 0.35rem; }
+.membership-fee-card h3 { font-family: var(--font-heading); font-size: var(--fs-base); color: var(--navy); font-weight: 700; margin-bottom: 0.35rem; }
 .membership-fee-amount {
   display: flex;
   align-items: baseline;
@@ -78,15 +78,15 @@
   border-bottom: 1px solid var(--gray-200);
   color: var(--navy);
 }
-.membership-fee-amount svg { font-size: 1.05rem; color: var(--primary); align-self: center; }
-.membership-fee-amount strong { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 800; line-height: 1; }
-.membership-fee-amount span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-left: 0.3rem; }
+.membership-fee-amount svg { font-size: var(--fs-base); color: var(--primary); align-self: center; }
+.membership-fee-amount strong { font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: 800; line-height: 1; }
+.membership-fee-amount span { font-size: var(--fs-xs); color: var(--text-muted); font-weight: 600; margin-left: 0.3rem; }
 .membership-fee-breakup { list-style: none; padding: 0; margin: 1rem 0 1.25rem; flex-grow: 1; }
 .membership-fee-breakup li {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   padding: 0.4rem 0;
   border-bottom: 1px dashed var(--gray-200);
@@ -106,14 +106,14 @@
   background: var(--primary);
   color: var(--white);
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   cursor: pointer;
   box-shadow: var(--elev-primary);
   transition: background var(--dur-fast) var(--ease-out);
 }
 .membership-fee-pay:hover { background: var(--primary-dark); }
-.membership-fee-pay svg { font-size: 0.72rem; }
+.membership-fee-pay svg { font-size: var(--fs-xs); }
 /* The 0.6rem below the pay button spaced it from the old per-card
    "Download form" link. With that gone, the button sits flush. */
 .membership-fee-pay:last-child { margin-bottom: 0; }
@@ -128,8 +128,8 @@
   padding: 1rem 1.25rem;
   background: var(--white);
   border: 1px solid var(--primary);
-  border-radius: 12px;
-  font-size: 0.8rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.6;
 }
@@ -142,8 +142,8 @@
   margin: 2.25rem auto 0;
   padding: 1rem 1.25rem;
   background: var(--primary-tint);
-  border-radius: 12px;
-  font-size: 0.8rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.6;
 }
@@ -151,7 +151,7 @@
 
 /* ---------- Eligibility ---------- */
 .membership-eligibility-section { padding: 5rem 0; background: var(--gray-50); }
-.membership-eligibility-intro { max-width: none; margin: 0 0 2rem; text-align: center; text-align-last: center; font-size: 0.9rem; color: var(--gray-800); line-height: 1.7; }
+.membership-eligibility-intro { max-width: none; margin: 0 0 2rem; text-align: center; text-align-last: center; font-size: var(--fs-sm); color: var(--gray-800); line-height: 1.7; }
 .membership-eligibility-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .membership-eligibility-item {
   display: flex;
@@ -160,8 +160,8 @@
   padding: 1rem 1.25rem;
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 12px;
-  font-size: 0.85rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--navy);
 }
@@ -174,18 +174,18 @@
   margin: 0 auto;
   background: var(--primary-tint);
   border: 1px solid var(--gray-200);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   padding: 2.5rem;
 }
 .membership-declaration-head { display: flex; gap: 1.25rem; margin-bottom: 1.5rem; }
-.membership-declaration-head svg { color: var(--primary); font-size: 1.6rem; flex-shrink: 0; margin-top: 0.2rem; }
-.membership-declaration-head h2 { font-family: var(--font-heading); font-size: 1.35rem; color: var(--navy); font-weight: 800; margin-bottom: 0.5rem; }
-.membership-declaration-head p { font-size: 0.86rem; color: var(--gray-800); line-height: 1.65; }
+.membership-declaration-head svg { color: var(--primary); font-size: var(--fs-xl); flex-shrink: 0; margin-top: 0.2rem; }
+.membership-declaration-head h2 { font-family: var(--font-heading); font-size: var(--fs-lg); color: var(--navy); font-weight: 800; margin-bottom: 0.5rem; }
+.membership-declaration-head p { font-size: var(--fs-sm); color: var(--gray-800); line-height: 1.65; }
 .membership-declaration-list { list-style: none; padding: 0; margin: 0; }
 .membership-declaration-list li {
   position: relative;
   padding: 0.85rem 0 0.85rem 1.75rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   line-height: 1.65;
   border-top: 1px solid var(--surface-border);
@@ -196,7 +196,7 @@
   left: 0;
   top: 0.75rem;
   color: var(--primary);
-  font-size: 1.4rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   line-height: 1;
 }
@@ -207,7 +207,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.6;
   padding: 0.6rem 0;
@@ -219,30 +219,30 @@
 .membership-payment-card {
   background: var(--white);
   border: 1px solid var(--primary);
-  border-radius: 18px;
+  border-radius: var(--r-md);
   padding: 2rem;
   box-shadow: var(--elev-1);
 }
-.membership-payment-card h3 { font-family: var(--font-heading); font-size: 1.05rem; color: var(--navy); font-weight: 700; margin-bottom: 1.25rem; }
+.membership-payment-card h3 { font-family: var(--font-heading); font-size: var(--fs-base); color: var(--navy); font-weight: 700; margin-bottom: 1.25rem; }
 .membership-payment-row { display: flex; gap: 0.85rem; padding: 0.9rem 0; border-bottom: 1px solid var(--gray-200); }
-.membership-payment-row svg { color: var(--primary); font-size: 1rem; flex-shrink: 0; margin-top: 0.2rem; }
+.membership-payment-row svg { color: var(--primary); font-size: var(--fs-base); flex-shrink: 0; margin-top: 0.2rem; }
 .membership-payment-label {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: var(--primary);
   margin-bottom: 0.3rem;
   font-weight: 700;
 }
-.membership-payment-row p { font-size: 0.85rem; color: var(--navy); font-weight: 600; line-height: 1.5; margin: 0; }
-.membership-payment-row p.membership-payment-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 400; margin-top: 0.25rem; }
+.membership-payment-row p { font-size: var(--fs-sm); color: var(--navy); font-weight: 600; line-height: 1.5; margin: 0; }
+.membership-payment-row p.membership-payment-sub { font-size: var(--fs-xs); color: var(--text-muted); font-weight: 400; margin-top: 0.25rem; }
 .membership-payment-notes { list-style: none; padding: 0; margin: 1.25rem 0 0; }
 .membership-payment-notes li {
   position: relative;
   padding-left: 1rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.6;
   margin-bottom: 0.6rem;
@@ -251,7 +251,7 @@
 
 /* ---------- Centres network ---------- */
 .membership-centres-section { padding: 5rem 0; background: var(--gray-50); }
-.membership-centres-intro { max-width: none; margin: 0 0 2.25rem; text-align: center; text-align-last: center; font-size: 0.88rem; color: var(--gray-800); line-height: 1.7; }
+.membership-centres-intro { max-width: none; margin: 0 0 2.25rem; text-align: center; text-align-last: center; font-size: var(--fs-sm); color: var(--gray-800); line-height: 1.7; }
 .membership-centres-list {
   list-style: none;
   padding: 0;
@@ -264,8 +264,8 @@
   padding: 0.55rem 0.75rem;
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 8px;
-  font-size: 0.75rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.35;
   text-align: center;
@@ -284,7 +284,7 @@
   background: transparent;
   color: var(--primary);
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   cursor: pointer;
   transition: all var(--dur-fast) var(--ease-out);
@@ -301,7 +301,7 @@
   padding: 2rem;
   background: var(--white);
   border: 1px solid var(--primary);
-  border-radius: 18px;
+  border-radius: var(--r-md);
   box-shadow: var(--elev-2);
 }
 .membership-form-banner-icon {
@@ -309,14 +309,14 @@
   place-items: center;
   width: 62px;
   height: 62px;
-  border-radius: 16px;
+  border-radius: var(--r-md);
   background: var(--primary-tint);
   color: var(--primary);
-  font-size: 1.6rem;
+  font-size: var(--fs-xl);
 }
-.membership-form-banner-text h3 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--navy); font-weight: 700; margin-bottom: 0.4rem; }
-.membership-form-banner-text p { font-size: 0.82rem; color: var(--gray-800); line-height: 1.6; margin-bottom: 0.5rem; }
-.membership-form-banner-meta { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
+.membership-form-banner-text h3 { font-family: var(--font-heading); font-size: var(--fs-md); color: var(--navy); font-weight: 700; margin-bottom: 0.4rem; }
+.membership-form-banner-text p { font-size: var(--fs-xs); color: var(--gray-800); line-height: 1.6; margin-bottom: 0.5rem; }
+.membership-form-banner-meta { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-muted); }
 .membership-form-banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin-top: auto; }
 .membership-form-banner-btn {
   display: inline-flex;
@@ -329,7 +329,7 @@
   color: var(--white);
   border-radius: var(--r-pill);
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   box-shadow: var(--elev-primary);
   transition: background var(--dur-fast) var(--ease-out);
@@ -340,7 +340,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--primary);
 }
@@ -353,7 +353,7 @@
 }
 
 @media (max-width: 768px) {
-  .membership-hero-cta { font-size: 0.78rem; padding: 0.75rem 1.2rem; }
+  .membership-hero-cta { font-size: var(--fs-xs); padding: 0.75rem 1.2rem; }
   .membership-fees-grid,
   .membership-eligibility-grid { grid-template-columns: 1fr; }
   .membership-centres-list { grid-template-columns: repeat(2, 1fr); }

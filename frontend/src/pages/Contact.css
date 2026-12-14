@@ -109,7 +109,7 @@
 
 /* Main Grid Roster */
 .contact-main-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -134,7 +134,7 @@
 }
 
 .contact-section-title {
-  font-size: 2rem;
+  font-size: var(--fs-xl);
   font-weight: 800;
   color: var(--navy);
 }
@@ -153,7 +153,7 @@
   padding: 1.5rem;
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -173,20 +173,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.25rem;
+  font-size: var(--fs-md);
   flex-shrink: 0;
 }
 
 .info-detail-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   color: var(--navy);
   margin-bottom: 0.5rem;
   font-weight: 700;
 }
 
 .info-detail-card p {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--gray-800);
 }
@@ -199,14 +199,14 @@
 .form-card {
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   padding: 3rem;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
 }
 
 .form-title {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--navy);
   margin-bottom: 2rem;
@@ -220,7 +220,7 @@
 }
 
 .contact-feedback-form .form-group label {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 400;
   color: var(--navy);
   text-transform: none;
@@ -229,7 +229,7 @@
 
 .form-membership {
   border: 1px solid var(--gray-200);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   padding: 1rem 1.25rem 1.25rem;
   margin-bottom: 1.5rem;
 }
@@ -237,7 +237,7 @@
 /* Lighter than the field labels below it — it asks a question rather than
    naming an input, so it does not need their weight. */
 .form-membership legend {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 400;
   color: var(--navy);
   padding: 0 0.4rem;
@@ -253,7 +253,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--navy);
   cursor: pointer;
 }
@@ -267,7 +267,7 @@
 
 .form-char-count {
   align-self: flex-end;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
 }
 
@@ -285,9 +285,9 @@
 .contact-feedback-form .form-group textarea {
   background: var(--white);
   border: 1px solid var(--gray-300);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   padding: 0.85rem 1rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--navy);
   font-family: var(--font-body);
   transition: all 0.3s ease;
@@ -317,13 +317,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 30px;
+  border-radius: var(--r-pill);
   padding: 0.85rem 2rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 .submit-icon {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   transition: transform 0.2s ease;
 }
 
@@ -342,20 +342,20 @@
 
 .form-success-alert h3 {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--gold);
 }
 
 .form-success-alert p {
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   color: var(--gray-800);
   line-height: 1.6;
   margin-bottom: 1.5rem;
 }
 
 .form-success-alert .btn {
-  border-radius: 30px;
+  border-radius: var(--r-pill);
 }
 
 /* Google Map, under the office cards in the left column. The block takes
@@ -372,7 +372,7 @@
   margin-top: 2rem;
   min-height: 320px;
   border: 1px solid var(--gray-200);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   overflow: hidden;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
 }
@@ -423,6 +423,6 @@
 
 .form-error-banner {
   color: var(--accent-red);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   margin-bottom: 1rem;
 }
