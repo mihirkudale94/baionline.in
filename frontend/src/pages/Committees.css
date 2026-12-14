@@ -79,7 +79,7 @@
   height: 26px;
   border-radius: 50%;
   background: rgba(26, 115, 232, 0.12);
-  color: var(--primary);
+  color: var(--primary-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -136,7 +136,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-xs);
   font-weight: 700;
-  color: var(--primary);
+  color: var(--primary-dark);
   flex-shrink: 0;
   min-width: 1.5rem;
 }
