@@ -1,5 +1,5 @@
 export const SITE = "https://www.baipune.org";
-export const DEFAULT_IMAGE = "/images/brand/logo-bg.png";
+export const DEFAULT_IMAGE = "/images/brand/share-default.jpg";
 export const titleFor = (title) => `${title} — BAI Pune Centre`;
 
 // What search results and shared links show for each page, keyed by the title
