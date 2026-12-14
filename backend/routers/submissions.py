@@ -44,7 +44,6 @@ CAPTCHA_FORM_TYPES = {"contact"}
 FORM_TYPES = CAPTCHA_FORM_TYPES | {
     "brochure_request",
     "membership_payment",
-    "membership_registration",
     "service_providers_inquiry",
     "social_activities_inquiry",
     "sponsors_inquiry",
