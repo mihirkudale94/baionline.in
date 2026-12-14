@@ -39,3 +39,6 @@ frontend/playwright-report/
 
 # Local Claude Code config
 .claude/settings.local.json
+.vercel
+.env*
+!.env.example
