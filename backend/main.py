@@ -16,7 +16,7 @@ app = FastAPI(title="BAI Backend API")
 # rejected by browsers and expose the API to any site. Extend via env if needed.
 allowed_origins = os.getenv(
     "CORS_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173,https://baionline.in,https://www.baionline.in",
+    "http://localhost:5173,http://127.0.0.1:5173,https://baionline.in,https://www.baionline.in,https://www.baipune.org,https://baipune.org",
 ).split(",")
 
 app.add_middleware(

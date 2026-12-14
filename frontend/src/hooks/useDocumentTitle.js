@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE = "https://baionline.in";
+const SITE = "https://www.baipune.org";
 
 // Sets the tab title and the canonical URL for the page; both are restored on leave.
 export default function useDocumentTitle(title) {

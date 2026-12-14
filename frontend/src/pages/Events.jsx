@@ -88,8 +88,8 @@ const Events = () => {
             eventStatus: "https://schema.org/EventScheduled",
             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
             location: { "@type": "Place", name: ev.venue, address: ev.venue },
-            image: `https://baionline.in${ev.image}`,
-            organizer: { "@type": "Organization", name: "Builders Association of India — Pune Centre", url: "https://baionline.in/" },
+            image: `https://www.baipune.org${ev.image}`,
+            organizer: { "@type": "Organization", name: "Builders Association of India — Pune Centre", url: "https://www.baipune.org/" },
             ...(ev.link && { url: ev.link })
           })}
         </script>
