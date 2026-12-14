@@ -2,10 +2,13 @@
 .events-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
 .event-card { overflow: hidden; padding: 0; border: 1px solid var(--gray-200); border-radius: 18px; background: var(--white); transition: all 0.3s; }
 .event-card:hover { transform: translateY(-5px); border-color: var(--gold-light); box-shadow: 0 10px 30px rgba(10,22,40,0.06); }
-.event-card-img { height: 180px; background-size: cover; background-position: center; }
+.event-card-img { height: 460px; background-size: contain; background-repeat: no-repeat; background-position: center; background-color: var(--gray-50); }
 .event-card-body { padding: 1.5rem; }
 .event-card-body h3 { font-family: var(--font-heading); font-size: 1.05rem; color: var(--navy); font-weight: 700; margin-bottom: 0.75rem; }
 .event-card-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--gray-800); margin-bottom: 0.4rem; }
+.event-card-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold); margin: 0 0 0.5rem; }
+.event-card-text { font-size: 0.85rem; line-height: 1.6; color: var(--gray-800); margin: 0.75rem 0 0; }
+.event-card-highlights { list-style: none; margin: 0.4rem 0 0; padding: 0; font-size: 0.85rem; line-height: 1.6; color: var(--gray-800); }
 .event-register-btn { margin-top: 1rem; display: inline-block; }
 
 .events-past-section { padding: 5rem 0; background: var(--gray-50); }

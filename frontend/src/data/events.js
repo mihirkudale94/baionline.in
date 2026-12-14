@@ -1,17 +1,30 @@
 export const eventsPageData = {
   title: "Events",
   subtitle: "Knowledge • Networking • Growth",
-  /* Add confirmed events here ({ title, date, venue, image, link?, focal? });
-     link replaces the default Register target (/contact), focal sets the crop
-     of the card image. The Upcoming section stays hidden while this is empty. */
+  /* Add confirmed events here ({ title, date, venue, image, link? });
+     link replaces the default Register target (/contact); the card shows the
+     whole image, uncropped. The Upcoming section stays hidden while this is empty. */
   upcoming: [
     {
       title: "Builders Day 2026 — “Constructing Excellence, Protecting Lives”",
       date: "23rd December 2026 · Registration from 6.00 PM",
       venue: "Sheraton Grand, Pune",
       image: "/images/events/event_builders-day-2026.webp",
+      eyebrow: "🏗️ SAVE THE DATE | BUILDERS DAY 2026✨",
+      description: [
+        "The Builders Association of India – Pune Centre proudly invites you to celebrate Builders Day 2026 under the theme “Constructing Excellence, Protecting Lives”.",
+        "An evening dedicated to recognising excellence, celebrating the contribution of the construction fraternity, and honouring distinguished achievements."
+      ],
+      highlights: [
+        "🏆 NIRMAN RATNA – BAI Padmashree BG Shirke Lifetime Achievement Award",
+        "📘 BAI Engineering Diary 2027 – Official release"
+      ],
+      closing: [
+        "Join us as we come together to celebrate the spirit of construction, recognise exemplary contributions, and strengthen our industry fraternity.",
+        "Mark your calendars. We look forward to welcoming you. 💐",
+        "Kindly convey your attendance using the Register link."
+      ],
       startDate: "2026-12-23T18:00:00+05:30", // ISO date for search-engine Event markup
-      focal: "center 38%",
       link: "https://docs.google.com/forms/d/e/1FAIpQLSejVll-5XUTb6mMIxJIXGj8vTkrHAYEqcWsRH-csVLZFRTPZg/viewform"
     }
   ],

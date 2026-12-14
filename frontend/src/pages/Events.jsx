@@ -109,11 +109,22 @@ const Events = () => {
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="event-card glass-card"
               >
-                <div className="event-card-img" style={{ backgroundImage: `url(${ev.image})`, backgroundPosition: ev.focal }}></div>
+                <div className="event-card-img" style={{ backgroundImage: `url(${ev.image})` }}></div>
                 <div className="event-card-body">
+                  {ev.eyebrow && <p className="event-card-eyebrow">{ev.eyebrow}</p>}
                   <h3>{ev.title}</h3>
                   <div className="event-card-meta"><FaCalendarAlt /> {ev.date}</div>
                   <div className="event-card-meta"><FaMapMarkerAlt /> {ev.venue}</div>
+                  {ev.description?.map((p) => <p className="event-card-text" key={p}>{p}</p>)}
+                  {ev.highlights && (
+                    <>
+                      <p className="event-card-text"><strong>✨ Highlights of the Evening:</strong></p>
+                      <ul className="event-card-highlights">
+                        {ev.highlights.map((h) => <li key={h}>{h}</li>)}
+                      </ul>
+                    </>
+                  )}
+                  {ev.closing?.map((p) => <p className="event-card-text" key={p}>{p}</p>)}
                   {ev.link ? (
                     <a href={ev.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm event-register-btn">Register</a>
                   ) : (
