@@ -24,6 +24,8 @@ for (const [name, meta] of Object.entries(PAGE_META)) {
   html = setTag(html, /<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`);
   html = setTag(html, /<meta property="og:image" content="[^"]*"/, `<meta property="og:image" content="${image}"`);
   html = setTag(html, /<meta name="twitter:image" content="[^"]*"/, `<meta name="twitter:image" content="${image}"`);
+  // The 1200x630 size in index.html describes only the default image.
+  if (meta.image) html = html.replace(/\s*<meta property="og:image:(width|height)" content="\d+" \/>/g, "");
   if (meta.description) {
     const d = esc(meta.description);
     html = setTag(html, /<meta name="description" content="[^"]*"/, `<meta name="description" content="${d}"`);
