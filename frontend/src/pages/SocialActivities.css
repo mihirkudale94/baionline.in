@@ -7,7 +7,7 @@
 
 /* 2. Overview Section & Stats */
 .social-overview-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -18,7 +18,7 @@
 }
 
 .social-section-title {
-  font-size: 2.25rem;
+  font-size: var(--fs-2xl);
   color: var(--ink);
   font-weight: 800;
   margin-bottom: 1rem;
@@ -33,7 +33,7 @@
 }
 
 .overview-desc {
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   line-height: 1.8;
   color: var(--text-body);
   /* Spans the full container instead of the site-wide 80ch line cap */
@@ -70,7 +70,7 @@
 
 .stat-value {
   display: block;
-  font-size: 2.5rem;
+  font-size: var(--fs-2xl);
   font-weight: 800;
   color: var(--primary);
   margin-bottom: 0.5rem;
@@ -78,7 +78,7 @@
 }
 
 .stat-label {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-muted);
   line-height: 1.4;
@@ -101,13 +101,13 @@
     padding: 1.25rem 0.75rem;
   }
   .stat-value {
-    font-size: 1.75rem;
+    font-size: var(--fs-xl);
   }
 }
 
 /* 3. CSR Initiatives Section */
 .social-csr-section {
-  padding: 6rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--surface-dim);
   position: relative;
 }
@@ -118,7 +118,7 @@
 }
 
 .section-subtitle {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-transform: uppercase;
   color: var(--primary);
@@ -128,7 +128,7 @@
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: var(--fs-2xl);
   font-weight: 800;
   color: var(--ink);
   margin-bottom: 1rem;
@@ -143,7 +143,7 @@
 }
 
 .section-intro {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   color: var(--text-muted);
   line-height: 1.6;
 }
@@ -199,11 +199,11 @@
   height: 60px;
   background-color: var(--primary-tint);
   color: var(--primary);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
+  font-size: var(--fs-xl);
   margin-bottom: 2rem;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
@@ -214,7 +214,7 @@
 }
 
 .csr-card h3 {
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 1rem;
@@ -223,7 +223,7 @@
 .csr-card p {
   color: var(--text-body);
   line-height: 1.6;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
 }
 
 @media (max-width: 991px) {
@@ -243,7 +243,7 @@
 
 /* 4. Outreach Section */
 .social-outreach-section {
-  padding: 6rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -299,7 +299,7 @@
   color: var(--white);
   padding: 0.35rem 0.9rem;
   border-radius: var(--r-pill);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.5px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -313,14 +313,14 @@
 }
 
 .outreach-card-body h3 {
-  font-size: 1.3rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--ink);
 }
 
 .outreach-text {
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   color: var(--text-body);
   line-height: 1.6;
   margin-bottom: 1.5rem;
@@ -330,7 +330,7 @@
 .outreach-footer {
   border-top: 1px solid var(--surface-border);
   padding-top: 1rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
 }
 
@@ -351,7 +351,7 @@
 
 /* 5. Sustainability & Green Section */
 .social-green-section {
-  padding: 6rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--surface-dim);
 }
 
@@ -390,7 +390,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   text-transform: uppercase;
   color: #c3e6cb;
@@ -402,7 +402,7 @@
 }
 
 .green-title {
-  font-size: 2.25rem;
+  font-size: var(--fs-2xl);
   font-weight: 800;
   color: var(--white);
   margin-bottom: 0.75rem;
@@ -414,7 +414,7 @@
 }
 
 .green-subtitle {
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   opacity: 0.9;
   margin-bottom: 2.5rem;
 }
@@ -426,13 +426,13 @@
 }
 
 .green-campaign-item h4 {
-  font-size: 1.25rem;
+  font-size: var(--fs-md);
   color: var(--white);
   margin-bottom: 0.5rem;
 }
 
 .green-campaign-item p {
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.6;
   margin-bottom: 0.75rem;
@@ -440,7 +440,7 @@
 
 .green-impact-badge {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: #1e8e3e;
   background-color: #e6f4ea;
@@ -464,20 +464,20 @@
 .disaster-badge {
   display: inline-block;
   align-self: flex-start;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #fca5a5 !important;
   background-color: rgba(239, 68, 68, 0.22) !important;
   padding: 0.4rem 1rem;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   border: 1px solid rgba(239, 68, 68, 0.4) !important;
   margin-bottom: 1.25rem;
 }
 
 .disaster-relief-card h3 {
-  font-size: 1.6rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   color: #ffffff !important;
   margin-bottom: 1rem;
@@ -485,7 +485,7 @@
 }
 
 .disaster-relief-card p {
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.88) !important;
   margin-bottom: 1.75rem;
@@ -493,7 +493,7 @@
 }
 
 .disaster-image-wrapper {
-  border-radius: 14px;
+  border-radius: var(--r-md);
   overflow: hidden;
   height: 220px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -525,7 +525,7 @@
 /* 6. Form - Get Involved Section */
 /* 6. Photo Gallery — mirrors the Events page gallery tiles */
 .social-gallery-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background: var(--gray-50);
 }
 
@@ -550,7 +550,7 @@
   padding: 0;
   border: none;
   background: var(--gray-100);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   cursor: zoom-in;
   aspect-ratio: 4 / 3;
@@ -576,7 +576,7 @@
   right: 0;
   bottom: 0;
   padding: 2.25rem 0.85rem 0.75rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   line-height: 1.35;
   color: #fff;
   text-align: left;
@@ -604,11 +604,11 @@
 @media (max-width: 768px) {
   .social-gallery-section { padding: 4rem 0; }
   .social-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
-  .social-gallery-caption { font-size: 0.75rem; padding: 1.75rem 0.6rem 0.55rem; }
+  .social-gallery-caption { font-size: var(--fs-xs); padding: 1.75rem 0.6rem 0.55rem; }
 }
 
 .social-inquiry-section {
-  padding: 6rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -624,14 +624,14 @@
 }
 
 .inquiry-info-col h2 {
-  font-size: 2.25rem;
+  font-size: var(--fs-2xl);
   font-weight: 800;
   color: var(--ink);
   margin-bottom: 1.5rem;
 }
 
 .inquiry-info-col p {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   color: var(--text-body);
   line-height: 1.7;
   margin-bottom: 2rem;
@@ -648,7 +648,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -659,7 +659,7 @@
 }
 
 .inquiry-form-col h3 {
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 2rem;
@@ -684,7 +684,7 @@
 }
 
 .social-inquiry-form .form-group label {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--text-body);
   text-transform: uppercase;
@@ -698,8 +698,8 @@
   border: 1px solid var(--surface-border);
   background-color: var(--white);
   color: var(--ink);
-  border-radius: 8px;
-  font-size: 0.95rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-base);
   font-family: var(--font-body);
   transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
@@ -715,8 +715,8 @@
 .form-submit-btn {
   padding: 1rem 2rem;
   font-weight: 700;
-  font-size: 1rem;
-  border-radius: 30px;
+  font-size: var(--fs-base);
+  border-radius: var(--r-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -758,8 +758,8 @@
 
 .form-status-msg {
   padding: 1rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-base);
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -780,7 +780,7 @@
 }
 
 .status-icon {
-  font-size: 1.2rem;
+  font-size: var(--fs-md);
   flex-shrink: 0;
 }
 

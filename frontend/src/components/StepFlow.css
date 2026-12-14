@@ -8,7 +8,7 @@
   position: relative;
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   padding: 2rem 1.5rem;
   text-align: center;
   transition: all 0.3s;
@@ -28,7 +28,7 @@
   color: var(--primary-dark);
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,14 +37,14 @@
 
 .step-flow-title {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   color: var(--navy);
   margin-bottom: 0.5rem;
 }
 
 .step-flow-desc {
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.5;
 }
@@ -52,7 +52,7 @@
 .step-flow-link {
   display: inline-block;
   margin-top: 0.75rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--gold);
   text-decoration: underline;

@@ -50,14 +50,14 @@
 }
 
 .wbsc-hero-banner-placeholder svg {
-  font-size: 2.6rem;
+  font-size: var(--fs-2xl);
   color: var(--gold);
   opacity: 0.7;
 }
 
 .wbsc-hero-banner-placeholder span {
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -105,7 +105,7 @@
 
 .wbsc-hero-eyebrow {
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -129,7 +129,7 @@
 }
 
 .wbsc-hero-credit {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.62);
 }
@@ -149,27 +149,27 @@
 }
 
 .wbsc-about-section { padding: 5rem 0; background: var(--white); }
-.wbsc-about-text { max-width: none; margin: 0 0 1.25rem; text-align: center; font-size: 0.95rem; line-height: 1.8; color: var(--gray-800); }
+.wbsc-about-text { max-width: none; margin: 0 0 1.25rem; text-align: center; font-size: var(--fs-base); line-height: 1.8; color: var(--gray-800); }
 .wbsc-about-text:last-child { margin-bottom: 0; }
 
 .wbsc-why-section { padding: 5rem 0; background: var(--gray-50); }
 .wbsc-why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; }
-.wbsc-why-card { background: var(--white); border: 1px solid var(--gray-200); padding: 2rem 1.5rem; border-radius: 18px; transition: all 0.3s; }
+.wbsc-why-card { background: var(--white); border: 1px solid var(--gray-200); padding: 2rem 1.5rem; border-radius: var(--r-md); transition: all 0.3s; }
 .wbsc-why-card:hover { transform: translateY(-5px); border-color: var(--gold-light); box-shadow: 0 10px 30px rgba(10,22,40,0.05); }
-.wbsc-why-icon { color: var(--gold); font-size: 1.6rem; margin-bottom: 1rem; }
-.wbsc-why-card h3 { font-family: var(--font-heading); font-size: 1rem; color: var(--navy); font-weight: 700; margin-bottom: 0.6rem; }
-.wbsc-why-card p { font-size: 0.82rem; color: var(--gray-800); line-height: 1.5; }
+.wbsc-why-icon { color: var(--gold); font-size: var(--fs-xl); margin-bottom: 1rem; }
+.wbsc-why-card h3 { font-family: var(--font-heading); font-size: var(--fs-base); color: var(--navy); font-weight: 700; margin-bottom: 0.6rem; }
+.wbsc-why-card p { font-size: var(--fs-xs); color: var(--gray-800); line-height: 1.5; }
 
 .wbsc-categories-section { padding: 5rem 0; background: var(--white); }
 .wbsc-category-tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2rem; }
 .wbsc-category-tab {
   display: flex; align-items: center; gap: 0.5rem;
   padding: 0.6rem 1.25rem;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   border: 1px solid var(--gray-200);
   background: var(--white);
   color: var(--navy);
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s;
@@ -184,21 +184,21 @@
   margin: 0 auto;
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
 }
-.wbsc-category-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--gray-800); }
+.wbsc-category-item { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-sm); color: var(--gray-800); }
 .wbsc-cat-icon { color: var(--gold); }
 
 .wbsc-eligibility-section { padding: 5rem 0; background: var(--gray-50); }
 .wbsc-eligibility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-.wbsc-block-title { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-heading); font-size: 1.2rem; color: var(--navy); font-weight: 800; margin-bottom: 1.25rem; }
+.wbsc-block-title { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-heading); font-size: var(--fs-md); color: var(--navy); font-weight: 800; margin-bottom: 1.25rem; }
 .wbsc-list { display: flex; flex-direction: column; gap: 0.85rem; padding-left: 1.25rem; }
-.wbsc-list li { font-size: 0.88rem; color: var(--gray-800); line-height: 1.6; list-style-type: square; }
-.wbsc-block-note { font-size: 0.82rem; color: var(--text-muted); font-style: italic; line-height: 1.6; margin-top: 1.25rem; }
+.wbsc-list li { font-size: var(--fs-sm); color: var(--gray-800); line-height: 1.6; list-style-type: square; }
+.wbsc-block-note { font-size: var(--fs-xs); color: var(--text-muted); font-style: italic; line-height: 1.6; margin-top: 1.25rem; }
 
 .wbsc-process-section { padding: 5rem 0; background: var(--white); }
 
@@ -207,7 +207,7 @@
 .wbsc-download-card {
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   padding: 2rem;
   text-align: center;
   display: flex;
@@ -218,11 +218,11 @@
 .wbsc-download-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 12px 30px rgba(10,22,40,0.08); }
 .wbsc-download-card.is-pending { background: var(--gray-50); }
 .wbsc-download-card.is-pending:hover { transform: none; border-color: var(--gray-200); box-shadow: none; }
-.wbsc-download-icon { color: var(--gold); font-size: 1.8rem; margin-bottom: 1rem; }
-.wbsc-download-card h4 { font-family: var(--font-heading); font-size: 0.95rem; color: var(--navy); margin-bottom: 0.5rem; }
-.wbsc-download-desc { font-size: 0.82rem; line-height: 1.6; color: var(--text-body); margin-bottom: 1.1rem; }
+.wbsc-download-icon { color: var(--gold); font-size: var(--fs-xl); margin-bottom: 1rem; }
+.wbsc-download-card h4 { font-family: var(--font-heading); font-size: var(--fs-base); color: var(--navy); margin-bottom: 0.5rem; }
+.wbsc-download-desc { font-size: var(--fs-xs); line-height: 1.6; color: var(--text-body); margin-bottom: 1.1rem; }
 .wbsc-download-note {
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   font-style: italic;
   line-height: 1.55;
   color: var(--text-muted);
@@ -230,7 +230,7 @@
 }
 .wbsc-download-meta {
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -247,23 +247,23 @@
   background: var(--navy);
   color: var(--white);
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   transition: background 0.25s ease, transform 0.25s ease;
 }
 .wbsc-download-btn:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
 
-.wbsc-download-status { font-size: 0.75rem; color: var(--gray-800); font-style: italic; margin-top: auto; }
+.wbsc-download-status { font-size: var(--fs-xs); color: var(--gray-800); font-style: italic; margin-top: auto; }
 
 .wbsc-cta-section { padding: 5rem 0; background: var(--navy); color: var(--white); text-align: center; }
 .wbsc-cta-inner { max-width: 600px; margin: 0 auto; }
-.wbsc-cta-icon { color: var(--gold); font-size: 2.2rem; margin-bottom: 1rem; }
-.wbsc-cta-inner h2 { font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 0.75rem; }
-.wbsc-cta-inner p { font-size: 0.9rem; opacity: 0.85; margin-bottom: 1.75rem; line-height: 1.6; }
+.wbsc-cta-icon { color: var(--gold); font-size: var(--fs-2xl); margin-bottom: 1rem; }
+.wbsc-cta-inner h2 { font-family: var(--font-heading); font-size: var(--fs-xl); margin-bottom: 0.75rem; }
+.wbsc-cta-inner p { font-size: var(--fs-sm); opacity: 0.85; margin-bottom: 1.75rem; line-height: 1.6; }
 
 /* Testimonials Section Styles */
 .wbsc-testimonials-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background: var(--white);
 }
 
@@ -280,9 +280,9 @@
   border: 1px solid var(--gray-200);
   color: var(--navy);
   padding: 0.55rem 1.35rem;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -310,7 +310,7 @@
 .wbsc-testimonial-card {
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   padding: 2.25rem 2rem;
   display: flex;
   flex-direction: column;
@@ -327,7 +327,7 @@
 
 .wbsc-testimonial-quote-icon {
   color: rgba(26, 115, 232, 0.15);
-  font-size: 2.2rem;
+  font-size: var(--fs-2xl);
   position: absolute;
   top: 1.5rem;
   right: 1.75rem;
@@ -335,7 +335,7 @@
 }
 
 .wbsc-testimonial-text {
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
   line-height: 1.75;
   color: var(--gray-800);
   font-style: italic;
@@ -367,7 +367,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.5px;
   border: 1.5px solid rgba(138, 180, 248, 0.35);
   flex-shrink: 0;
@@ -381,14 +381,14 @@
 
 .wbsc-testimonial-name {
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 800;
   color: var(--navy);
   margin: 0;
 }
 
 .wbsc-testimonial-role {
-  font-size: 0.76rem;
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   margin: 0;
   line-height: 1.35;
@@ -403,7 +403,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   padding: 0.25rem 0.55rem;
   border-radius: 4px;
@@ -431,25 +431,25 @@
 
 /* WBSC Archive Section */
 .wbsc-archive-section { padding: 5rem 0; background: linear-gradient(180deg, var(--primary-tint) 0%, var(--white) 100%); }
-.wbsc-archive-history { max-width: 850px; margin: 0 auto 3rem; text-align: center; font-size: 0.95rem; line-height: 1.8; color: var(--gray-800); }
+.wbsc-archive-history { max-width: 850px; margin: 0 auto 3rem; text-align: center; font-size: var(--fs-base); line-height: 1.8; color: var(--gray-800); }
 .wbsc-archive-timeline { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
-.wbsc-archive-year-card { border: 1px solid var(--gray-200); border-radius: 16px; background: var(--white); overflow: hidden; transition: border-color 0.25s; }
+.wbsc-archive-year-card { border: 1px solid var(--gray-200); border-radius: var(--r-md); background: var(--white); overflow: hidden; transition: border-color 0.25s; }
 .wbsc-archive-year-card.active { border-color: var(--primary-soft); box-shadow: var(--elev-2); }
 .wbsc-archive-year-trigger {
   width: 100%; display: flex; align-items: center; gap: 1rem;
   padding: 1.1rem 1.5rem; background: none; border: none; cursor: pointer; text-align: left;
 }
-.wbsc-archive-year-icon { color: var(--primary); font-size: 1.1rem; flex-shrink: 0; }
-.wbsc-archive-year-label { flex-grow: 1; font-size: 0.9rem; color: var(--navy); }
+.wbsc-archive-year-icon { color: var(--primary); font-size: var(--fs-md); flex-shrink: 0; }
+.wbsc-archive-year-label { flex-grow: 1; font-size: var(--fs-sm); color: var(--navy); }
 .wbsc-archive-arrow { color: var(--text-muted); transition: transform 0.25s; }
 .wbsc-archive-year-card.active .wbsc-archive-arrow { transform: rotate(180deg); }
 .wbsc-archive-year-panel { padding: 0 1.5rem 1.5rem; }
-.wbsc-archive-chief-guest { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--gray-800); margin-bottom: 0.75rem; }
-.wbsc-archive-highlight { font-size: 0.88rem; color: var(--gray-800); line-height: 1.6; margin-bottom: 1rem; font-style: italic; }
+.wbsc-archive-chief-guest { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-sm); color: var(--gray-800); margin-bottom: 0.75rem; }
+.wbsc-archive-highlight { font-size: var(--fs-sm); color: var(--gray-800); line-height: 1.6; margin-bottom: 1rem; font-style: italic; }
 .wbsc-archive-winners-list { display: flex; flex-direction: column; gap: 0.6rem; }
-.wbsc-archive-winners-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--gray-800); }
+.wbsc-archive-winners-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: var(--fs-sm); color: var(--gray-800); }
 .wbsc-archive-winner-icon { color: var(--primary); flex-shrink: 0; margin-top: 0.15rem; }
-.wbsc-archive-note { max-width: 700px; margin: 2.5rem auto 0; text-align: center; font-size: 0.78rem; font-style: italic; color: var(--text-muted); }
+.wbsc-archive-note { max-width: 700px; margin: 2.5rem auto 0; text-align: center; font-size: var(--fs-xs); font-style: italic; color: var(--text-muted); }
 
 @media (max-width: 1024px) {
   .wbsc-why-grid { grid-template-columns: repeat(2, 1fr); }
@@ -478,7 +478,7 @@
 .wbsc-entry-term-label {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -486,14 +486,14 @@
   margin-bottom: 0.5rem;
 }
 
-.wbsc-entry-term-value { font-size: 0.92rem; line-height: 1.6; color: var(--text-body); }
+.wbsc-entry-term-value { font-size: var(--fs-sm); line-height: 1.6; color: var(--text-body); }
 
 .wbsc-presentation-title { margin-top: 3rem; }
 .wbsc-presentation-list { max-width: 900px; }
 
 /* ============ Nirman Ratna ============ */
 .wbsc-nirman-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background: linear-gradient(180deg, var(--primary-tint) 0%, var(--white) 100%);
 }
 
@@ -503,7 +503,7 @@
   max-width: 900px;
   margin: 0 auto 2.5rem auto;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.8;
   color: var(--text-body);
 }
@@ -528,13 +528,13 @@
 .wbsc-nirman-year {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   color: var(--primary);
   flex-shrink: 0;
   min-width: 62px;
 }
 
-.wbsc-nirman-name { font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+.wbsc-nirman-name { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
 
 /* ============ Archive year metadata ============ */
 .wbsc-archive-meta {
@@ -549,7 +549,7 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-heading);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -557,7 +557,7 @@
   margin-bottom: 0.25rem;
 }
 
-.wbsc-archive-meta dd { font-size: 0.88rem; line-height: 1.55; color: var(--text-body); }
+.wbsc-archive-meta dd { font-size: var(--fs-sm); line-height: 1.55; color: var(--text-body); }
 
 @media (max-width: 900px) {
   .wbsc-entry-terms-grid { grid-template-columns: repeat(2, 1fr); }
@@ -577,18 +577,18 @@
   align-items: flex-start;
   gap: 0.85rem;
   padding: 1.1rem 1.35rem;
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--primary-tint);
   border: 1px solid var(--gray-200);
 }
-.wbsc-masters-icon { color: var(--accent-amber); font-size: 1.1rem; flex-shrink: 0; margin-top: 0.15rem; }
+.wbsc-masters-icon { color: var(--accent-amber); font-size: var(--fs-md); flex-shrink: 0; margin-top: 0.15rem; }
 /* Lift the site-wide 80ch reading width so the note's single line fills
    the box instead of stopping two thirds of the way across. */
-.wbsc-masters-note p { max-width: none; font-size: 0.85rem; line-height: 1.65; color: var(--text-body); }
+.wbsc-masters-note p { max-width: none; font-size: var(--fs-sm); line-height: 1.65; color: var(--text-body); }
 
 /* ============ Tentative schedule ============ */
 .wbsc-schedule-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background: linear-gradient(180deg, var(--primary-tint) 0%, var(--white) 100%);
 }
 
@@ -605,7 +605,7 @@
   align-items: center;
   gap: 1.25rem;
   padding: 1.25rem 1.5rem;
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--white);
   border: 1px solid var(--gray-200);
 }
@@ -621,7 +621,7 @@
   border-radius: 50%;
   background: var(--gray-50);
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   flex-shrink: 0;
 }
 .wbsc-schedule-item.confirmed .wbsc-schedule-marker { background: var(--navy); color: var(--gold); }
@@ -630,7 +630,7 @@
 .wbsc-schedule-date {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -638,13 +638,13 @@
   margin-bottom: 0.25rem;
 }
 .wbsc-schedule-item:not(.confirmed) .wbsc-schedule-date { color: var(--text-muted); }
-.wbsc-schedule-desc { font-size: 0.92rem; line-height: 1.55; color: var(--text-body); }
+.wbsc-schedule-desc { font-size: var(--fs-sm); line-height: 1.55; color: var(--text-body); }
 
 .wbsc-schedule-note {
   max-width: 700px;
   margin: 2rem auto 0;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-style: italic;
   line-height: 1.65;
   color: var(--text-muted);
@@ -656,7 +656,7 @@
 .wbsc-checklist-card {
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   padding: 2rem 1.75rem;
 }
 .wbsc-checklist-heading {
@@ -664,18 +664,18 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   font-weight: 800;
   color: var(--navy);
   margin-bottom: 1.25rem;
 }
-.wbsc-checklist-heading svg { color: var(--primary); font-size: 0.9rem; }
+.wbsc-checklist-heading svg { color: var(--primary); font-size: var(--fs-sm); }
 .wbsc-checklist-items { display: flex; flex-direction: column; gap: 0.8rem; }
 .wbsc-checklist-items li {
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   line-height: 1.55;
   color: var(--text-body);
 }
@@ -687,7 +687,7 @@
   max-width: 900px;
   margin: 0 auto;
   padding: 3rem 2.5rem;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   background: var(--ink);
   color: var(--white);
   text-align: center;
@@ -697,18 +697,18 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.35rem 1rem;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   background: rgba(138, 180, 248, 0.18);
   color: var(--primary-soft);
   font-family: var(--font-heading);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 1.1rem;
 }
-.wbsc-advance-title { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 0.85rem; }
-.wbsc-advance-body { font-size: 0.92rem; line-height: 1.7; color: rgba(255,255,255,0.82); max-width: 700px; margin: 0 auto 1.75rem; }
+.wbsc-advance-title { font-family: var(--font-heading); font-size: var(--fs-lg); font-weight: 800; margin-bottom: 0.85rem; }
+.wbsc-advance-body { font-size: var(--fs-sm); line-height: 1.7; color: rgba(255,255,255,0.82); max-width: 700px; margin: 0 auto 1.75rem; }
 .wbsc-advance-list {
   display: flex;
   flex-direction: column;
@@ -721,7 +721,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.87rem;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: rgba(255,255,255,0.88);
 }
@@ -743,8 +743,8 @@
   border-top: 1px solid rgba(255,255,255,0.15);
 }
 .wbsc-cta-signatory { display: flex; flex-direction: column; gap: 0.15rem; }
-.wbsc-cta-signatory strong { font-family: var(--font-heading); font-size: 0.92rem; color: var(--white); }
-.wbsc-cta-signatory span { font-size: 0.76rem; color: rgba(255,255,255,0.7); }
+.wbsc-cta-signatory strong { font-family: var(--font-heading); font-size: var(--fs-sm); color: var(--white); }
+.wbsc-cta-signatory span { font-size: var(--fs-xs); color: rgba(255,255,255,0.7); }
 
 @media (max-width: 1024px) {
   .wbsc-checklist-grid { grid-template-columns: 1fr; }
@@ -753,7 +753,7 @@
 @media (max-width: 600px) {
   .wbsc-schedule-item { align-items: flex-start; gap: 1rem; padding: 1.1rem 1.15rem; }
   .wbsc-advance-card { padding: 2.25rem 1.5rem; }
-  .wbsc-advance-title { font-size: 1.25rem; }
+  .wbsc-advance-title { font-size: var(--fs-md); }
   .wbsc-cta-signatories { gap: 1.5rem; }
 }
 
@@ -762,7 +762,7 @@
 /* The lead frame (the full group photo) spans two columns so the band opens
    on the strongest image instead of a uniform ten-up grid. */
 .wbsc-gallery-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background: var(--gray-50);
 }
 
@@ -778,7 +778,7 @@
   padding: 0;
   border: none;
   background: var(--gray-100);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   cursor: zoom-in;
   aspect-ratio: 4 / 3;
@@ -810,7 +810,7 @@
   right: 0;
   bottom: 0;
   padding: 2.25rem 0.85rem 0.75rem;
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   line-height: 1.35;
   color: #fff;
   text-align: left;
@@ -834,7 +834,7 @@
 .wbsc-gallery-note {
   margin-top: 1.5rem;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--text-muted);
   max-width: 720px;
@@ -854,7 +854,7 @@
   padding: 0;
   border: none;
   background: var(--gray-100);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   cursor: zoom-in;
   aspect-ratio: 4 / 3;

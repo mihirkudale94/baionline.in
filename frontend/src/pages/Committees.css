@@ -7,7 +7,7 @@
 
 /* Shared section headings */
 .committees-section-title {
-  font-size: 1.9rem;
+  font-size: var(--fs-xl);
   font-weight: 800;
   color: var(--navy);
   text-align: center;
@@ -28,14 +28,14 @@
   max-width: 860px;
   margin: 0 auto;
   text-align: center;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   line-height: 1.8;
   color: var(--gray-800);
 }
 
 /* General Guidelines for All Committees */
 .committees-guidelines-section {
-  padding: 4rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -43,7 +43,7 @@
   max-width: 860px;
   margin: 0 auto 2rem;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.7;
   color: var(--gray-800);
 }
@@ -63,7 +63,7 @@
   gap: 1rem;
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   padding: 1.05rem 1.3rem;
   transition: all 0.25s;
 }
@@ -84,13 +84,13 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .guideline-text {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   line-height: 1.65;
   color: var(--gray-800);
   padding-top: 2px;
@@ -121,7 +121,7 @@
   gap: 0.55rem;
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   padding: 0.7rem 0.95rem;
   transition: all 0.25s;
 }
@@ -134,7 +134,7 @@
 
 .roster-index {
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--gold);
   flex-shrink: 0;
@@ -142,7 +142,7 @@
 }
 
 .roster-name {
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--navy);
   line-height: 1.4;
@@ -159,7 +159,7 @@
   max-width: 860px;
   margin: 0 auto 1.5rem;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.8;
   color: var(--gray-800);
 }
@@ -167,7 +167,7 @@
 .committees-signoff {
   text-align: center;
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--navy);
 }
@@ -181,7 +181,7 @@
 
 @media (max-width: 768px) {
   .committees-section-title {
-    font-size: 1.55rem;
+    font-size: var(--fs-lg);
   }
   .exec-members-roster {
     grid-template-columns: 1fr;

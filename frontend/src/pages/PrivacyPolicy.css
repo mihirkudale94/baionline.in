@@ -18,16 +18,16 @@
 .legal-content {
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   padding: 3rem;
   color: var(--gray-800);
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.8;
 }
 
 .legal-content h2 {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--navy);
   margin: 2.5rem 0 1rem 0;
@@ -37,7 +37,7 @@
 
 .legal-content h3 {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: var(--fs-md);
   font-weight: 700;
   color: var(--navy);
   margin: 2rem 0 0.75rem 0;
@@ -45,7 +45,7 @@
 
 .legal-content h4 {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   color: var(--gold);
   margin: 1.5rem 0 0.5rem 0;
@@ -104,13 +104,13 @@
 .partners-strip {
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   padding: 1.5rem;
 }
 
 .partners-title {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   font-weight: 800;
   color: var(--navy);
   margin-bottom: 1.25rem;

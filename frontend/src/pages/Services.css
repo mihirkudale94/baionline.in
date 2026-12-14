@@ -42,7 +42,7 @@
 .services-card {
   padding: 25px;
   border: 1px solid var(--surface-border);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   background: var(--surface);
   box-shadow: var(--elev-1);
   color: var(--svc-ink);
@@ -186,7 +186,7 @@
   }
 
   .services-banner-title {
-    font-size: 2rem;
+    font-size: var(--fs-xl);
   }
 
   .services-section {

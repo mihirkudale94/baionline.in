@@ -16,7 +16,7 @@
   width: 100%;
   max-width: 520px;
   background: var(--white);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   box-shadow: var(--elev-3);
   padding: 2.25rem;
   margin: auto;
@@ -44,7 +44,7 @@
 .pay-modal-head { margin-bottom: 1.5rem; }
 .pay-modal-eyebrow {
   font-family: var(--font-heading);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -52,22 +52,22 @@
 }
 .pay-modal-head h2 {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--navy);
   margin: 0.35rem 0 0.75rem;
 }
 .pay-modal-amount { display: flex; align-items: baseline; gap: 0.25rem; color: var(--navy); }
-.pay-modal-amount svg { font-size: 1rem; color: var(--primary); align-self: center; }
-.pay-modal-amount strong { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; line-height: 1; }
-.pay-modal-amount span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-left: 0.35rem; }
+.pay-modal-amount svg { font-size: var(--fs-base); color: var(--primary); align-self: center; }
+.pay-modal-amount strong { font-family: var(--font-heading); font-size: var(--fs-xl); font-weight: 800; line-height: 1; }
+.pay-modal-amount span { font-size: var(--fs-xs); color: var(--text-muted); font-weight: 600; margin-left: 0.35rem; }
 
 .pay-modal-form { display: grid; gap: 1rem; }
 .pay-modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .pay-modal-field { display: grid; gap: 0.35rem; }
 .pay-modal-field label {
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--navy);
 }
@@ -75,9 +75,9 @@
   width: 100%;
   padding: 0.7rem 0.9rem;
   border: 1px solid var(--gray-200);
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--navy);
   background: var(--white);
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
@@ -96,8 +96,8 @@
   padding: 0.75rem 0.9rem;
   background: #fdecea;
   border: 1px solid #f5c6c2;
-  border-radius: 10px;
-  font-size: 0.8rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
   color: #a4231b;
   line-height: 1.5;
 }
@@ -115,7 +115,7 @@
   background: var(--primary);
   color: var(--white);
   font-family: var(--font-heading);
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   cursor: pointer;
   box-shadow: var(--elev-primary);
@@ -131,23 +131,23 @@
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   line-height: 1.55;
 }
 .pay-modal-secure svg { color: var(--accent-green); flex-shrink: 0; margin-top: 0.15rem; }
 
 .pay-modal-result { text-align: center; }
-.pay-modal-result-icon { font-size: 2.75rem; margin-bottom: 1rem; }
+.pay-modal-result-icon { font-size: var(--fs-2xl); margin-bottom: 1rem; }
 .pay-modal-result-icon.is-success { color: var(--accent-green); }
 .pay-modal-result h2 {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--navy);
   margin-bottom: 0.6rem;
 }
-.pay-modal-result > p { font-size: 0.87rem; color: var(--gray-800); line-height: 1.6; }
+.pay-modal-result > p { font-size: var(--fs-sm); color: var(--gray-800); line-height: 1.6; }
 .pay-modal-receipt {
   display: grid;
   gap: 0.6rem;
@@ -155,13 +155,13 @@
   padding: 1.1rem 1.25rem;
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   text-align: left;
 }
 .pay-modal-receipt > div { display: flex; justify-content: space-between; gap: 1rem; }
-.pay-modal-receipt dt { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+.pay-modal-receipt dt { font-size: var(--fs-xs); font-weight: 700; color: var(--text-muted); }
 .pay-modal-receipt dd {
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--navy);
   margin: 0;
@@ -177,7 +177,7 @@
 }
 .pay-modal-methods-label {
   font-family: var(--font-heading);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--navy);
   text-transform: uppercase;
@@ -189,7 +189,7 @@
   gap: 0.35rem;
 }
 .pay-modal-chips span {
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--primary-dark);
   background: var(--primary-tint, #eff6ff);
@@ -213,7 +213,7 @@
   padding: 0.75rem 1.4rem;
   border-radius: var(--r-pill);
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);

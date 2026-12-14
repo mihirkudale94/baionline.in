@@ -4,7 +4,7 @@
 
 /* Activity rows */
 .activities-list-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
 }
 
 .activity-row {
@@ -51,21 +51,21 @@
 
 .activity-index {
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--primary);
 }
 
 .activity-heading {
-  font-size: 1.6rem;
+  font-size: var(--fs-xl);
   font-weight: 800;
   color: var(--navy);
   margin: 0.4rem 0 0.85rem;
 }
 
 .activity-summary {
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.7;
   color: var(--gray-800);
   margin-bottom: 1.5rem;

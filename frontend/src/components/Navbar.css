@@ -53,14 +53,14 @@
 .logo-title {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 1.22rem;
+  font-size: var(--fs-md);
   color: var(--navy);
   letter-spacing: 0.4px;
   line-height: 1.15;
 }
 
 .logo-subtitle {
-  font-size: 1rem;
+  font-size: var(--fs-base);
   color: var(--gray-800);
   font-weight: 700;
   line-height: 1.3;
@@ -92,7 +92,7 @@
   padding: 0 0.4rem;
   font-family: var(--font-heading);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   line-height: 1.2;
   white-space: nowrap;
   color: var(--ink);
@@ -127,7 +127,7 @@
 }
 
 .dropdown-arrow {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   transition: transform 0.3s ease;
 }
 
@@ -191,7 +191,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.85rem 1.25rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--gray-800);
   border: none;
@@ -218,7 +218,7 @@
 }
 
 .sub-arrow {
-  font-size: 0.65rem;
+  font-size: var(--fs-xs);
   transform: rotate(-90deg);
 }
 
@@ -233,7 +233,7 @@
 .sub-dropdown-link {
   display: block;
   padding: 0.8rem 1.25rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
 }
 
@@ -248,7 +248,7 @@
   background: transparent;
   border: none;
   color: var(--navy);
-  font-size: 1.6rem;
+  font-size: var(--fs-xl);
   cursor: pointer;
   /* 44px tap target; the bare icon was 26x32. Negative margin keeps the
      glyph where it was against the header's right edge. */
@@ -270,10 +270,10 @@
     height: 78px;
   }
   .logo-title {
-    font-size: 1.08rem;
+    font-size: var(--fs-md);
   }
   .nav-link {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     padding: 0 0.42rem;
   }
   .nav-link::after {
@@ -296,14 +296,14 @@
      185px breaks it cleanly after "BUILDERS ASSOCIATION" (which needs 176px);
      going narrower spills it onto a third line. */
   .logo-title {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     max-width: 185px;
   }
   .logo-subtitle {
-    font-size: 0.88rem;
+    font-size: var(--fs-sm);
   }
   .nav-link {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     padding: 0 0.4rem;
   }
   .nav-link::after {
@@ -322,10 +322,10 @@
     height: 64px;
   }
   .logo-title {
-    font-size: 1.05rem;
+    font-size: var(--fs-base);
   }
   .logo-subtitle {
-    font-size: 0.94rem;
+    font-size: var(--fs-base);
   }
 
   .mobile-toggle-btn {
@@ -362,7 +362,7 @@
 
   .nav-link {
     padding: 1rem 1.5rem;
-    font-size: 1rem;
+    font-size: var(--fs-base);
     width: 100%;
     text-align: left;
     color: rgba(255, 255, 255, 0.9);
@@ -415,10 +415,10 @@
     height: 56px;
   }
   .logo-title {
-    font-size: 0.92rem;
+    font-size: var(--fs-sm);
   }
   .logo-subtitle {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
   }
   .navbar-main-nav {
     width: 280px;
@@ -434,7 +434,7 @@
   color: #ffffff !important;
   font-weight: 700;
   padding: 0.35rem 0.85rem;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   transition: background-color var(--dur-fast) ease;
   align-self: center;
   margin: 0 0.25rem;

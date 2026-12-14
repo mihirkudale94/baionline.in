@@ -1,6 +1,6 @@
 /* History Content details */
 .about-history-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -13,13 +13,13 @@
 }
 
 .history-section-title {
-  font-size: 2rem;
+  font-size: var(--fs-xl);
   font-weight: 800;
   color: var(--navy);
 }
 
 .history-paragraph {
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   color: var(--gray-800);
   line-height: 1.8;
   margin-bottom: 1.5rem;
@@ -80,7 +80,7 @@
 .brig-title-tag {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
   color: var(--primary-soft);
@@ -93,7 +93,7 @@
 
 .brig-name {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   font-weight: 800;
   color: var(--white);
   margin: 0 0 0.25rem 0;
@@ -102,7 +102,7 @@
 
 .brig-sub {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   color: var(--gray-300);
   margin: 0;
   line-height: 1.4;
@@ -110,7 +110,7 @@
 
 /* Historical Heritage — Founder & Jackson Hut */
 .about-heritage-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background: linear-gradient(180deg, var(--white) 0%, var(--primary-tint) 100%);
 }
 
@@ -124,7 +124,7 @@
 }
 
 .heritage-photo-tile {
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   overflow: hidden;
   background: var(--white);
   border: 1px solid var(--gray-200);
@@ -150,7 +150,7 @@
 
 .founding-members-main-title {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink);
   margin: 0 0 0.4rem 0;
@@ -169,7 +169,7 @@
 
 .archival-banner-title {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--ink);
   letter-spacing: 0.08em;
@@ -179,7 +179,7 @@
 
 .archival-banner-subtitle {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   color: var(--primary-dark);
   letter-spacing: 0.06em;
@@ -190,7 +190,7 @@
 .archival-banner-location {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   font-weight: 700;
   color: var(--primary);
   letter-spacing: 0.12em;
@@ -216,12 +216,12 @@
 }
 
 .heritage-photo-placeholder svg {
-  font-size: 2.2rem;
+  font-size: var(--fs-2xl);
   opacity: 0.6;
 }
 
 .heritage-photo-placeholder span {
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -238,7 +238,7 @@
 
 .heritage-photo-caption h4 {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   color: var(--ink);
   font-weight: 800;
   margin: 0;
@@ -279,7 +279,7 @@
 
 .founding-row-title {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   color: var(--primary);
   font-weight: 800;
   margin: 0;
@@ -299,7 +299,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--text-body);
   line-height: 1.45;
   padding: 0.35rem 0.5rem;
@@ -318,7 +318,7 @@
   justify-content: center;
   min-width: 1.8rem;
   height: 1.4rem;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   font-family: var(--font-heading);
   color: var(--primary-dark);
@@ -329,7 +329,7 @@
 
 .member-name-text {
   font-family: var(--font-body);
-  font-size: 0.83rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--ink);
   letter-spacing: 0.01em;
@@ -337,7 +337,7 @@
 
 /* Values list styling */
 .about-values-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--gray-50);
 }
 
@@ -351,7 +351,7 @@
   background: var(--white);
   border: 1px solid var(--gray-200);
   padding: 2.5rem;
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
 }
@@ -371,20 +371,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.4rem;
+  font-size: var(--fs-lg);
   margin-bottom: 1.5rem;
 }
 
 .value-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: var(--fs-md);
   color: var(--navy);
   margin-bottom: 0.75rem;
   font-weight: 700;
 }
 
 .value-card p {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   line-height: 1.6;
 }
@@ -442,14 +442,14 @@
 
 .history-stat-count {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--primary);
   line-height: 1.2;
 }
 
 .history-stat-label {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--gray-800);
   text-transform: uppercase;
@@ -458,7 +458,7 @@
 
 /* 3b. Who We Are / Mission */
 .about-whoweare-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -469,7 +469,7 @@
 
 .whoweare-text {
   margin: 0 0 2rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   line-height: 1.8;
   color: var(--gray-800);
 }
@@ -485,7 +485,7 @@
 
 .vision-statement-label {
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--primary);
   text-transform: uppercase;
@@ -494,7 +494,7 @@
 }
 
 .vision-statement-text {
-  font-size: 1.05rem;
+  font-size: var(--fs-base);
   line-height: 1.7;
   color: var(--navy);
   font-weight: 600;
@@ -510,7 +510,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   line-height: 1.5;
 }
@@ -523,7 +523,7 @@
 
 /* 3c. What We Do */
 .about-whatwedo-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--gray-50);
 }
 
@@ -540,7 +540,7 @@
   background: var(--white);
   border: 1px solid var(--gray-200);
   padding: 2rem;
-  border-radius: 18px;
+  border-radius: var(--r-md);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -559,13 +559,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.2rem;
+  font-size: var(--fs-md);
   margin-bottom: 1.25rem;
 }
 
 .whatwedo-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: var(--fs-md);
   color: var(--navy);
   margin-bottom: 0.75rem;
   font-weight: 700;
@@ -579,7 +579,7 @@
 }
 
 .whatwedo-card ul li {
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.5;
 }
@@ -595,7 +595,7 @@
 
 /* 3d. Why Join */
 .about-whyjoin-section {
-  padding: 5rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
 }
 
@@ -616,7 +616,7 @@
   padding: 0.75rem 0.7rem;
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   /* Scales with the viewport so all seven still fit the single row;
      the icon is 1em, so it tracks the text. */
   font-size: clamp(0.62rem, 0.76vw, 0.88rem);
@@ -642,7 +642,7 @@
     max-width: calc((100% - 2rem) / 2);
     gap: 0.75rem;
     padding: 1rem 1.25rem;
-    font-size: 0.88rem;
+    font-size: var(--fs-sm);
     white-space: normal;
   }
 }
@@ -658,7 +658,7 @@
 
 /* 4. Timeline Achievements Section */
 .about-achievements-section {
-  padding: 6rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--gray-50);
 }
 
@@ -677,7 +677,7 @@
   padding: 1.5rem 2rem;
   background: var(--white);
   border: 1px solid var(--gray-200);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   transition: all 0.3s;
 }
 
@@ -696,19 +696,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   flex-shrink: 0;
 }
 
 .achievement-text {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   line-height: 1.6;
 }
 
 /* 5. Vision, Constitution & Brochure Accordions */
 .about-accordions-section {
-  padding: 6rem 0;
+  padding: var(--section-y) 0;
   background-color: var(--white);
   border-top: 1px solid var(--gray-200);
 }
@@ -738,7 +738,7 @@
 
 .grid-col-title {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--navy);
   margin-bottom: 2rem;
@@ -753,7 +753,7 @@
 .accordion-card-item {
   border: 1px solid var(--gray-200);
   background: var(--white);
-  border-radius: 12px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   transition: all 0.3s;
 }
@@ -773,7 +773,7 @@
   border: none;
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   color: var(--navy);
   cursor: pointer;
   text-align: left;
@@ -789,7 +789,7 @@
 }
 
 .arrow-icon {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   transition: transform 0.3s;
 }
@@ -808,14 +808,14 @@
 }
 
 .vision-points-list li {
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   line-height: 1.6;
   list-style-type: square;
 }
 
 .accordion-doc-desc {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   line-height: 1.6;
   margin-top: 1.25rem;
@@ -823,15 +823,15 @@
 }
 
 .doc-download-btn {
-  border-radius: 20px;
-  font-size: 0.75rem;
+  border-radius: var(--r-lg);
+  font-size: var(--fs-xs);
 }
 
 /* Membership application request column styling */
 .membership-form-card {
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
-  border-radius: 20px;
+  border-radius: var(--r-lg);
   padding: 2.5rem;
   text-align: center;
   box-shadow: 0 4px 15px rgba(0,0,0,0.01);
@@ -846,20 +846,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.25rem;
+  font-size: var(--fs-md);
   margin: 0 auto 1.5rem auto;
 }
 
 .membership-form-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   color: var(--navy);
   margin-bottom: 0.5rem;
 }
 
 .membership-form-card p {
-  font-size: 0.82rem;
+  font-size: var(--fs-xs);
   color: var(--gray-800);
   line-height: 1.5;
   margin-bottom: 2rem;
@@ -879,7 +879,7 @@
 }
 
 .membership-request-form label {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   color: var(--navy-light);
   text-transform: uppercase;
@@ -889,8 +889,8 @@
 .membership-request-form input {
   padding: 0.75rem 1rem;
   border: 1px solid var(--gray-200);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
   transition: all 0.3s;
 }
 
@@ -901,9 +901,9 @@
 }
 
 .membership-request-form .submit-btn {
-  border-radius: 30px;
+  border-radius: var(--r-pill);
   padding: 0.75rem 0;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   margin-top: 1rem;
 }
 
@@ -925,19 +925,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.5rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
 }
 
 .form-success-banner h4 {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: var(--fs-md);
   color: var(--navy);
   font-weight: 700;
 }
 
 .form-success-banner p {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--gray-800);
   line-height: 1.6;
   margin-bottom: 1.5rem;
