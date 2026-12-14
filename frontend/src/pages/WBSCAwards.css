@@ -69,19 +69,12 @@
 .wbsc-hero-photo-band {
   position: relative;
   width: 100%;
-  aspect-ratio: 1024 / 355;
-  min-height: 240px;
-  overflow: hidden;
   background: #0b101d;
 }
 
 .wbsc-hero-photo {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
+  height: auto;
   display: block;
 }
 
@@ -880,6 +873,5 @@
   .wbsc-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
   .wbsc-gallery-tile.is-lead { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
   .wbsc-archive-photo-strip { grid-template-columns: repeat(2, 1fr); }
-  .wbsc-hero-photo-band { aspect-ratio: 4 / 3; min-height: 0; }
   .wbsc-hero-intro { padding: 1.5rem 1.25rem; }
 }

@@ -24,17 +24,6 @@
   display: block;
 }
 
-/* Trim the photo on larger screens so the heading below it is visible without
-   scrolling. */
-@media (min-width: 769px) {
-  .hero-slide-img {
-    height: 58vh;
-    min-height: 280px;
-    object-fit: cover;
-    object-position: center 10%;
-  }
-}
-
 /* ---------------------------------------------------------------------
    Headline band
 
