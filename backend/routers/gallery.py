@@ -32,10 +32,11 @@ time the frontend is built. `focal` is passed through to CSS object-position,
 for photos whose subject the default centre crop cuts off.
 """
 
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import Response
 import json
 import os
+
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import Response
 
 router = APIRouter(prefix="/api/social-activities", tags=["gallery"])
 

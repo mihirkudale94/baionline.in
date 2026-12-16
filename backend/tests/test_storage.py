@@ -29,6 +29,6 @@ assert client.get("/api/sponsors/1/logo").status_code == 503
 def test_read_only_host_starts_and_refuses_writes():
     backend = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     result = subprocess.run(
-        [sys.executable, "-c", SCRIPT], cwd=backend, capture_output=True, text=True
+        [sys.executable, "-c", SCRIPT], cwd=backend, capture_output=True, text=True, check=False
     )
     assert result.returncode == 0, result.stderr

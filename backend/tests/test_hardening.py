@@ -1,6 +1,7 @@
 import io
 import json
 
+import rate_limit
 from routers import chat, submissions
 
 
@@ -16,25 +17,30 @@ def test_chat_is_rate_limited(client, monkeypatch):
         raise OSError
 
     monkeypatch.setattr(chat.urllib.request, "urlopen", offline)
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
     codes = [client.post("/api/chat", json={"message": "hi"}).status_code
              for _ in range(chat.CHAT_RATE_LIMIT + 1)]
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
     assert codes == [502] * chat.CHAT_RATE_LIMIT + [429]
 
 
 def test_spoofed_forwarded_for_does_not_reset_the_limit(client):
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
     codes = [client.post("/api/submissions", json={"form_type": "sponsors_inquiry", "data": {"a": "b"}},
                          headers={"X-Forwarded-For": f"10.0.0.{i}, 203.0.113.9"}).status_code
              for i in range(submissions.RATE_LIMIT_MAX + 1)]
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
     assert codes[-1] == 429
 
 
-def test_sponsor_checkout_stays_off_with_live_keys(client, monkeypatch):
+def test_sponsor_checkout_enabled_with_live_keys(client, monkeypatch, db_path):
     monkeypatch.setenv("RAZORPAY_KEY_ID", "rzp_live_x")
     monkeypatch.setenv("RAZORPAY_KEY_SECRET", "x")
+    assert client.get("/api/sponsors/tiers").json()["enabled"] is True
+
+
+def test_sponsor_checkout_off_without_keys(client):
+    # Both keys absent — payments_enabled() returns False.
     assert client.get("/api/sponsors/tiers").json()["enabled"] is False
 
 
@@ -64,10 +70,10 @@ def test_chat_sends_context_and_earlier_questions(client, monkeypatch):
         return io.BytesIO(json.dumps({"choices": [{"message": {"content": "**ok**"}}]}).encode())
 
     monkeypatch.setattr(chat.urllib.request, "urlopen", fake)
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
     body = {"message": "and the fee?", "history": ["tell me about the wbsc awards"]}
     assert client.post("/api/chat", json=body).json()["reply"] == "ok"
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
     assert sent["temperature"] == 0
     assert "29,500" in sent["messages"][0]["content"]
     assert "wbsc awards" in sent["messages"][1]["content"]
@@ -76,6 +82,7 @@ def test_chat_sends_context_and_earlier_questions(client, monkeypatch):
 def test_youtube_endpoint_caches_and_survives_an_outage(monkeypatch):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
+
     from routers import youtube
 
     app = FastAPI()

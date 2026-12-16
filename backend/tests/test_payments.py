@@ -21,7 +21,7 @@ VALID_ORDER = {
 
 def sign(order_id, payment_id, secret=LIVE_KEY_SECRET):
     return hmac.new(
-        secret.encode("utf-8"), f"{order_id}|{payment_id}".encode("utf-8"), hashlib.sha256
+        secret.encode("utf-8"), f"{order_id}|{payment_id}".encode(), hashlib.sha256
     ).hexdigest()
 
 

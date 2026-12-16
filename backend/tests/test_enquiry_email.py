@@ -1,12 +1,16 @@
+import rate_limit
 import storage
 from routers import submissions
 
 BODY = {"form_type": "contact", "data": {"name": "A", "email": "a@b.com"}}
 
 
+from typing import ClassVar
+
+
 class FakeSMTP:
-    sent = []
-    fail = False
+    sent: ClassVar[list] = []
+    fail: ClassVar[bool] = False
 
     def __init__(self, *args, **kwargs):
         if FakeSMTP.fail:
@@ -32,7 +36,7 @@ def test_enquiry_is_emailed_on_a_read_only_host(client, monkeypatch):
     monkeypatch.setenv("SMTP_PASSWORD", "abcd efgh")
     monkeypatch.setenv("ENQUIRY_EMAIL", "office@example.com")
     FakeSMTP.sent, FakeSMTP.fail = [], False
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
     assert client.post("/api/submissions", json=BODY).status_code == 200
     message = FakeSMTP.sent[0]
@@ -44,7 +48,7 @@ def test_enquiry_is_emailed_on_a_read_only_host(client, monkeypatch):
 
     FakeSMTP.fail = True
     assert client.post("/api/submissions", json=BODY).status_code == 502
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
 
 def test_without_email_or_storage_the_form_says_so(client, monkeypatch):
@@ -76,7 +80,7 @@ def test_resend_is_used_when_configured(client, monkeypatch):
     monkeypatch.setenv("RESEND_FROM", "BAI <noreply@example.com>")
     monkeypatch.setenv("ENQUIRY_EMAIL", "office@example.com")
     FakeSMTP.sent, FakeSMTP.fail = [], False
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
     assert client.post("/api/submissions", json=BODY).status_code == 200
     assert not FakeSMTP.sent
@@ -88,7 +92,7 @@ def test_resend_is_used_when_configured(client, monkeypatch):
     assert payload["from"] == "BAI <noreply@example.com>"
     assert payload["reply_to"] == "a@b.com"
     assert "name: A" in payload["text"]
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
 
 def test_template_escapes_visitor_text():
@@ -115,7 +119,7 @@ def test_newsletter_signup(client, monkeypatch):
             return False
 
     monkeypatch.setattr(newsletter.urllib.request, "urlopen", lambda req, timeout: calls.append(req) or Resp())
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
     monkeypatch.delenv("RESEND_AUDIENCE_ID", raising=False)
     assert client.get("/api/newsletter").json() == {"enabled": False}
@@ -128,7 +132,7 @@ def test_newsletter_signup(client, monkeypatch):
     assert client.post("/api/newsletter", json={"email": "A@B.com", "consent": True}).status_code == 200
     assert calls[0].full_url == "https://api.resend.com/audiences/aud_1/contacts"
     assert json.loads(calls[0].data) == {"email": "a@b.com", "unsubscribed": False}
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
 
 def test_logo_is_attached_inline(client, monkeypatch):
@@ -147,12 +151,12 @@ def test_logo_is_attached_inline(client, monkeypatch):
     monkeypatch.setattr(submissions.urllib.request, "urlopen", lambda req, timeout: sent.append(req) or Resp())
     monkeypatch.setenv("RESEND_API_KEY", "re_test")
     monkeypatch.setenv("RESEND_FROM", "BAI <noreply@example.com>")
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
     assert client.post("/api/submissions", json=BODY).status_code == 200
     payload = json.loads(sent[0].data)
     assert "cid:bai-logo" in payload["html"]
     assert payload["attachments"][0]["content_id"] == "bai-logo"
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
     # The SMTP route carries the same logo as an inline image.
     monkeypatch.delenv("RESEND_API_KEY")
@@ -164,4 +168,4 @@ def test_logo_is_attached_inline(client, monkeypatch):
     assert client.post("/api/submissions", json=BODY).status_code == 200
     kinds = [part.get_content_type() for part in FakeSMTP.sent[0].walk()]
     assert "image/png" in kinds
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()

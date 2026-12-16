@@ -13,10 +13,10 @@ import time
 import urllib.error
 import urllib.request
 
-import email_template
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
+import email_template
 from routers.submissions import EMAIL_RE, _client_ip, _rate_limited, notify_visitor
 
 router = APIRouter(prefix="/api", tags=["newsletter"])

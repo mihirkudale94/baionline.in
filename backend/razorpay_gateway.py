@@ -15,7 +15,6 @@ When they are absent the routers still load and report payments as disabled, so
 the site keeps working with the offline Demand Draft / NEFT route.
 """
 
-from fastapi import HTTPException
 import base64
 import hashlib
 import hmac
@@ -23,6 +22,8 @@ import json
 import os
 import urllib.error
 import urllib.request
+
+from fastapi import HTTPException
 
 import storage
 
@@ -82,7 +83,7 @@ def create_order(amount_paise, receipt, notes):
         }
     ).encode("utf-8")
 
-    token = base64.b64encode(f"{kid}:{sec}".encode("utf-8")).decode("ascii")
+    token = base64.b64encode(f"{kid}:{sec}".encode()).decode("ascii")
     request = urllib.request.Request(
         RAZORPAY_ORDERS_URL,
         data=body,
@@ -111,7 +112,7 @@ def signature_is_valid(order_id, payment_id, signature):
     trust this function alone, so any bypass lets anyone mark an order paid.
     For local testing use a real rzp_test_* key pair.
     """
-    return _hmac_matches(key_secret(), f"{order_id}|{payment_id}".encode("utf-8"), signature)
+    return _hmac_matches(key_secret(), f"{order_id}|{payment_id}".encode(), signature)
 
 
 def webhook_signature_is_valid(raw_body, signature):

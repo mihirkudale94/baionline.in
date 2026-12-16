@@ -1,6 +1,10 @@
-fastapi==0.115.0
-uvicorn[standard]==0.30.0
-pydantic==2.9.0
-python-dotenv==1.0.1
+fastapi==0.115.14
+uvicorn[standard]==0.57.0
+pydantic==2.14.4
+python-dotenv==1.2.4
 # Required by FastAPI to parse the multipart logo upload on /api/sponsors/logo.
-python-multipart==0.0.9
+python-multipart==0.0.34
+# HTTP-based Redis client for the shared rate limiter (Vercel KV / Upstash).
+# When UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are unset the rate
+# limiter falls back to an in-process dict automatically.
+upstash-redis==1.10.0

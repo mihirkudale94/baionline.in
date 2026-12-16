@@ -46,11 +46,12 @@ def recaptcha_configured(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def empty_rate_limit_window():
-    """The submissions rate limiter keeps its window in module state; without
-    this, posts from one test would count against the next."""
-    submissions._recent_posts.clear()
+    """The rate limiter keeps its in-process window in rate_limit module state;
+    without this, posts from one test would count against the next."""
+    import rate_limit
+    rate_limit._recent_posts.clear()
     yield
-    submissions._recent_posts.clear()
+    rate_limit._recent_posts.clear()
 
 
 @pytest.fixture

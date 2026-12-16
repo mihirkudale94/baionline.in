@@ -11,20 +11,21 @@ When the credentials are absent the router still loads and reports payments as
 disabled, so the site keeps working with the offline Demand Draft / NEFT route.
 """
 
-from fastapi import APIRouter, Header, HTTPException, Request
-from pydantic import BaseModel, Field
 import datetime
 import json
 import os
 import re
 import time
 
+from fastapi import APIRouter, Header, HTTPException, Request
+from pydantic import BaseModel, Field
+
 import storage
+from razorpay_gateway import create_order as gateway_create_order
+from razorpay_gateway import inr as _inr
+from razorpay_gateway import key_id as _key_id
+from razorpay_gateway import payments_enabled as _payments_enabled
 from razorpay_gateway import (
-    create_order as gateway_create_order,
-    inr as _inr,
-    key_id as _key_id,
-    payments_enabled as _payments_enabled,
     signature_is_valid,
     webhook_secret,
     webhook_signature_is_valid,
@@ -78,7 +79,7 @@ if storage.AVAILABLE:
 
 
 def _now():
-    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+    return datetime.datetime.now(datetime.UTC).isoformat()
 
 
 class OrderIn(BaseModel):

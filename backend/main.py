@@ -1,11 +1,22 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from routers import pages, chat, submissions, payments, sponsors, gallery, youtube, newsletter
-from dotenv import load_dotenv
-import os
+from fastapi.staticfiles import StaticFiles
+
+from routers import (
+    chat,
+    gallery,
+    newsletter,
+    pages,
+    payments,
+    sponsors,
+    submissions,
+    youtube,
+)
 
 # Load backend-only secrets before handling any API requests.
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))

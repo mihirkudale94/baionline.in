@@ -1,18 +1,19 @@
-from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel
+import datetime
+import json
+import logging
 import os
 import re
-import json
-import datetime
-import threading
-import logging
 import smtplib
-from email.message import EmailMessage
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.message import EmailMessage
+
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel
 
 import email_template
+import rate_limit
 import storage
 
 router = APIRouter(prefix="/api", tags=["submissions"])
@@ -52,11 +53,11 @@ FORM_TYPES = CAPTCHA_FORM_TYPES | {
 # Per-IP sliding window. A human filling in several forms in one visit stays
 # well under this; a bot hammering the endpoint does not.
 RATE_LIMIT_MAX = 5
-RATE_LIMIT_WINDOW_SECONDS = 600
 
-_recent_posts: dict[str, list[float]] = {}
-_rate_lock = threading.Lock()
-_last_sweep = 0.0
+# Shim: tests that patch _recent_posts or _rate_lock reach through to the
+# rate_limit module so both old and new code see the same state.
+_recent_posts = rate_limit._recent_posts
+_rate_lock = rate_limit._lock
 
 
 def recaptcha_secret():
@@ -105,23 +106,7 @@ def _client_ip(request: Request) -> str:
 
 
 def _rate_limited(ip: str, now: float, limit: int = RATE_LIMIT_MAX) -> bool:
-    global _last_sweep
-    cutoff = now - RATE_LIMIT_WINDOW_SECONDS
-    with _rate_lock:
-        # Only the caller's own list is trimmed per request; the whole table is
-        # swept once a minute, so a flood of distinct addresses stays cheap.
-        if now - _last_sweep > 60:
-            _last_sweep = now
-            for known_ip in list(_recent_posts):
-                if not any(t > cutoff for t in _recent_posts[known_ip]):
-                    del _recent_posts[known_ip]
-        hits = [t for t in _recent_posts.get(ip, []) if t > cutoff]
-        if len(hits) >= limit:
-            _recent_posts[ip] = hits
-            return True
-        hits.append(now)
-        _recent_posts[ip] = hits
-        return False
+    return rate_limit.is_rate_limited(ip, now, limit)
 
 
 def _validate_payload(data: dict) -> str:
@@ -289,7 +274,7 @@ def create_submission(sub: SubmissionIn, request: Request):
     data = dict(sub.data)
     token = str(data.pop(RECAPTCHA_FIELD, "") or "")
     payload = _validate_payload(data)
-    now = datetime.datetime.now(datetime.timezone.utc)
+    now = datetime.datetime.now(datetime.UTC)
     if _rate_limited(_client_ip(request), now.timestamp()):
         raise HTTPException(
             status_code=429,
@@ -318,8 +303,8 @@ def create_submission(sub: SubmissionIn, request: Request):
             "We have received your message",
             [
                 f"Dear {name or 'Sir/Madam'},",
-                "Thank you for contacting the Builders Association of India, Pune Centre. "
-                "We will reply to you shortly.",
+                ("Thank you for contacting the Builders Association of India, Pune Centre. "
+                "We will reply to you shortly."),
             ],
         )
     return {"status": "ok"}

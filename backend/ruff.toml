@@ -3,9 +3,21 @@ target-version = "py312"
 extend-exclude = [".venv"]
 
 [lint]
-# Ruff defaults (pyflakes + pycodestyle errors) plus likely-bug checks.
-extend-select = ["B"]
+# Ruff defaults (pyflakes + pycodestyle errors) plus quality rules.
+extend-select = [
+    "B",      # flake8-bugbear
+    "UP",     # pyupgrade — modernise Python syntax
+    "I",      # isort — consistent import order
+    "SIM",    # flake8-simplify
+    "ASYNC",  # flake8-async — blocking calls in async functions
+    "RUF",    # Ruff-specific rules
+    "ISC",    # flake8-implicit-str-concat
+]
+ignore = []
 
 [lint.flake8-bugbear]
 # FastAPI's parameter markers are meant to be called in argument defaults.
 extend-immutable-calls = ["fastapi.File", "fastapi.Form", "fastapi.Depends", "fastapi.Query", "fastapi.Body"]
+
+[lint.per-file-ignores]
+"tests/*" = ["BLE001"]  # broad except is acceptable in test helpers

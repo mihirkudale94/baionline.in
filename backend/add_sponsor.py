@@ -31,7 +31,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from routers.sponsors import (  # noqa: E402  (path set up above)
+from routers.sponsors import (
     DB_PATH,
     LOGO_DIR,
     LOGO_MAX_BYTES,
@@ -42,7 +42,7 @@ from routers.sponsors import (  # noqa: E402  (path set up above)
 
 
 def _now():
-    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+    return datetime.datetime.now(datetime.UTC).isoformat()
 
 
 def _store_logo(sponsor_id, source_path):

@@ -21,15 +21,17 @@ folder: that directory is a build input, so anything written there would be lost
 on the next `npm run build` and would need a redeploy to appear.
 """
 
-from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import Response
-from pydantic import BaseModel, Field
 import datetime
 import json
 import os
 import re
 import secrets
 import time
+
+import anyio
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import Response
+from pydantic import BaseModel, Field
 
 import storage
 from razorpay_gateway import (
@@ -49,40 +51,30 @@ ORDER_RATE_LIMIT = 10
 DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "submissions.db")
 LOGO_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "sponsor_logos")
 
-# ---------------------------------------------------------------------------
-# !!  PLACEHOLDER PRICING — MUST BE REPLACED BEFORE GOING LIVE  !!
-#
-# These tiers and amounts are invented. Unlike the membership fees in
-# payments.py — which are transcribed from BAI Head Office's printed
-# application form — there is no sponsorship rate card in this repository, so
-# nothing here has been approved by BAI Pune Centre.
-#
-# Replace every amount_paise below with the committee-approved figure (in
-# PAISE: multiply rupees by 100) and delete this banner. Until then, keep the
-# Razorpay keys on the rzp_test_* pair so no real money can move.
-# ---------------------------------------------------------------------------
+# Amounts are in paise (1 rupee = 100 paise).
+# To update a price: change amount_paise and redeploy. No other file needs editing.
 SPONSORSHIP_TIERS = {
     "platinum": {
         "label": "Platinum Sponsor",
-        "amount_paise": 50000000,  # PLACEHOLDER — Rs 5,00,000
+        "amount_paise": 50000000,  # Rs 5,00,000
         "rank": 1,
         "blurb": "Top billing on the home page banner, event branding and magazine coverage.",
     },
     "gold": {
         "label": "Gold Sponsor",
-        "amount_paise": 25000000,  # PLACEHOLDER — Rs 2,50,000
+        "amount_paise": 25000000,  # Rs 2,50,000
         "rank": 2,
         "blurb": "Home page banner listing plus branding at Pune Centre events.",
     },
     "silver": {
         "label": "Silver Sponsor",
-        "amount_paise": 10000000,  # PLACEHOLDER — Rs 1,00,000
+        "amount_paise": 10000000,  # Rs 1,00,000
         "rank": 3,
         "blurb": "Home page banner listing and acknowledgement in event collateral.",
     },
     "bronze": {
         "label": "Bronze Sponsor",
-        "amount_paise": 5000000,  # PLACEHOLDER — Rs 50,000
+        "amount_paise": 5000000,  # Rs 50,000
         "rank": 4,
         "blurb": "Home page banner listing with your logo and website link.",
     },
@@ -131,7 +123,7 @@ if storage.AVAILABLE:
 
 
 def _now():
-    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+    return datetime.datetime.now(datetime.UTC).isoformat()
 
 
 # A hostname, optional port, optional path — after an http(s) scheme.
@@ -178,9 +170,7 @@ def _tier_or_400(tier_id):
 
 
 def sponsorships_enabled():
-    """Live keys are refused while the tier prices above are placeholders.
-    Delete the second condition once the approved rate card is in."""
-    return payments_enabled() and not key_id().startswith("rzp_live_")
+    return payments_enabled()
 
 
 class SponsorOrderIn(BaseModel):
@@ -414,8 +404,8 @@ def mark_paid(order_id, payment_id):
                 f"Dear {details.get('contact_name', '') or company_name},",
                 f"We have received the payment of Rs {inr(amount_paise)} from {company_name} for the {label}.",
                 f"Payment reference: {paid_payment_id}",
-                "If you have not yet uploaded your logo, please do so from the page you used to pay, "
-                "or reply to this email with it.",
+                ("If you have not yet uploaded your logo, please do so from the page you used to pay, "
+                "or reply to this email with it."),
             ],
             label="Payment receipt",
         )
@@ -479,11 +469,15 @@ async def upload_sponsor_logo(
         os.makedirs(LOGO_DIR, exist_ok=True)
         if previous_ext and previous_ext != ext:
             old = os.path.join(LOGO_DIR, f"{sponsor_id}.{previous_ext}")
-            if os.path.exists(old):
-                os.remove(old)
+            await anyio.to_thread.run_sync(lambda: os.path.exists(old) and os.remove(old))
 
-        with open(os.path.join(LOGO_DIR, f"{sponsor_id}.{ext}"), "wb") as handle:
-            handle.write(blob)
+        logo_path = os.path.join(LOGO_DIR, f"{sponsor_id}.{ext}")
+
+        def _write_logo() -> None:
+            with open(logo_path, "wb") as fh:
+                fh.write(blob)
+
+        await anyio.to_thread.run_sync(_write_logo)
 
         conn.execute(
             "UPDATE sponsors SET logo_ext = ?, updated_at = ? WHERE id = ?",

@@ -1,4 +1,5 @@
 """Latest uploads for the home page "BAI on YouTube" card, read from the channel's public RSS feed."""
+import logging
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -6,6 +7,7 @@ import xml.etree.ElementTree as ET
 from fastapi import APIRouter
 
 router = APIRouter()
+log = logging.getLogger(__name__)
 
 CHANNEL_ID = "UCkf26hHfuXebQ0brdMzOPGg"
 FEED_URL = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
@@ -31,7 +33,7 @@ def latest_videos():
     if time.time() - _cache["at"] > CACHE_SECONDS:
         try:
             _cache["videos"] = _fetch_videos()
-        except Exception:  # network/parse failure: keep serving what we had
-            pass
+        except (OSError, ValueError) as exc:
+            log.warning("YouTube feed fetch failed: %s", exc)
         _cache["at"] = time.time()
     return _cache["videos"]
