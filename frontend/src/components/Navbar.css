@@ -314,6 +314,11 @@
 }
 
 @media (max-width: 1260px) {
+  /* A backdrop-filter here would trap the fixed drawer inside the header's box. */
+  .navbar-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .navbar-inner {
     min-height: 84px;
     align-items: center;
@@ -331,6 +336,12 @@
   .mobile-toggle-btn {
     display: flex;
     order: 3;
+    position: relative;
+    z-index: 1000; /* above the drawer, so the close icon stays reachable */
+  }
+
+  .mobile-toggle-btn[aria-expanded="true"] {
+    color: var(--white);
   }
 
   /* Mobile main nav drawer styling */
@@ -344,7 +355,7 @@
     transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     overflow-y: auto;
     box-shadow: -5px 0 20px rgba(0, 0, 0, 0.25);
-    padding: 1.25rem 0;
+    padding: 4.5rem 0 1.25rem; /* clears the close icon */
     z-index: 999;
   }
 

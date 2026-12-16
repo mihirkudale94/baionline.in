@@ -67,15 +67,16 @@ const Navbar = () => {
           {mobileMenuOpen ? <FaTimes /> : <FaBars />}
         </button>
 
+        {/* backdrop — tap outside to close */}
+        {mobileMenuOpen && (
+          <div
+            className="nav-backdrop"
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
+
         <nav className={`navbar-main-nav ${mobileMenuOpen ? "mobile-open" : ""}`}>
-          {/* backdrop — tap outside to close */}
-          {mobileMenuOpen && (
-            <div
-              className="nav-backdrop"
-              aria-hidden="true"
-              onClick={() => setMobileMenuOpen(false)}
-            />
-          )}
           <ul className="nav-menu">
             {navLinks.map((link, idx) => {
               const hasChildren = link.children && link.children.length > 0;
