@@ -6,10 +6,19 @@ import { FaCalendarAlt, FaMapMarkerAlt, FaAward, FaImages } from "react-icons/fa
 import ImageLightbox from "../components/ImageLightbox";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import PageHero from "../components/PageHero";
+import HeroCarousel from "../components/HeroCarousel";
 import "./Events.css";
 
 // Photos shown before "Load more".
 const PHOTO_PAGE = 24;
+
+// Banner photos, newest event first.
+const BANNER_SLIDES = [
+  { id: "mou-2026", image: "/images/events/event_mitwpu-mou-2026-banner.jpg", alt: "MoU between BAI Pune Centre and MIT World Peace University, July 2026" },
+  { id: "cwprs-2026", image: "/images/events/event_cwprs-visit-2026-banner.jpg", alt: "BAI Pune Centre members at the Central Water and Power Research Station, June 2026" },
+  { id: "tree-plantation-2026", image: "/images/events/event_tree-plantation-2026-banner.jpg", alt: "BAI Pune Centre members at the Tree Plantation Program 2026" },
+  { id: "builders-day-2025", image: "/images/events/event_builders-day-2025.jpg", alt: "Builders' Day Celebration 2025 at BAI Pune Centre" }
+];
 
 const Events = () => {
   const data = eventsPageData;
@@ -62,9 +71,8 @@ const Events = () => {
 
   return (
     <div className="events-page-wrapper">
+      <HeroCarousel slides={BANNER_SLIDES} />
       <PageHero
-        image="/images/events/event_builders-day-2025.jpg"
-        alt="Builders' Day Celebration 2025 at BAI Pune Centre"
         tag="BAI Pune Centre"
         title={data.title}
         subtitle={data.subtitle}
@@ -324,12 +332,6 @@ const Events = () => {
         </div>
       </section>
 
-
-      {data.upcoming[0]?.link && (
-        <a href={data.upcoming[0].link} target="_blank" rel="noopener noreferrer" className="events-sticky-register">
-          Register: {data.upcoming[0].title.split(" — ")[0]}
-        </a>
-      )}
 
       <ImageLightbox
         src={lightboxSrc}

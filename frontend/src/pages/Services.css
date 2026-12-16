@@ -59,6 +59,7 @@
 /* Numbered write-ups */
 .service_list {
   position: relative;
+  overflow-wrap: anywhere; /* long slash-joined headings */
   padding-left: 50px;
   margin-bottom: 30px;
 }

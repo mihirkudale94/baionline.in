@@ -1,9 +1,9 @@
 [
   {
-    "id": 4,
-    "image": "/images/events/event_maharashtra-state-meeting-2025.jpg",
-    "alt": "The 1st BAI Maharashtra State Meeting 2025-26, hosted by the Pune Centre",
-    "caption": "1st BAI Maharashtra State Meeting 2025–26, hosted by Pune"
+    "id": 7,
+    "image": "/images/events/event_builders-day-2025-group.jpg",
+    "alt": "Office bearers and guests on stage at the Builders' Day Celebration 2025",
+    "caption": "Builders' Day Celebration — 15th December 2025"
   },
   {
     "id": 5,
@@ -18,9 +18,9 @@
     "caption": "Handing over a new washroom for girl students"
   },
   {
-    "id": 7,
-    "image": "/images/events/event_builders-day-2025-group.jpg",
-    "alt": "Office bearers and guests on stage at the Builders' Day Celebration 2025",
-    "caption": "Builders' Day Celebration — 15th December 2025"
+    "id": 4,
+    "image": "/images/events/event_maharashtra-state-meeting-2025.jpg",
+    "alt": "The 1st BAI Maharashtra State Meeting 2025-26, hosted by the Pune Centre",
+    "caption": "1st BAI Maharashtra State Meeting 2025–26, hosted by Pune"
   }
 ]

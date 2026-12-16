@@ -345,7 +345,3 @@ ul {
 .page-jump a { flex: none; padding: 0.45rem 1rem; border-radius: var(--r-pill); background: var(--primary-tint); color: var(--primary-dark); font-size: var(--fs-xs); font-weight: 700; white-space: nowrap; }
 .page-jump a:hover { background: var(--primary); color: #fff; }
 section[id] { scroll-margin-top: 120px; }
-.events-sticky-register { display: none; }
-@media (max-width: 768px) {
-  .events-sticky-register { display: block; position: fixed; left: 1rem; right: 8rem; bottom: 1rem; z-index: 60; padding: 0.85rem 1rem; text-align: center; border-radius: var(--r-pill); background: var(--primary); color: #fff; font-weight: 700; font-size: var(--fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgba(10,22,40,0.25); }
-}

@@ -260,6 +260,7 @@
 @media (max-width: 480px) {
   .pune-bearers-grid { grid-template-columns: 1fr; }
   .jubilee-grid { grid-template-columns: 1fr; }
+  .jubilee-committee-list { grid-template-columns: 1fr; }
   .pune-bearers-photo-note,
   .pune-bearers-empty { flex-direction: column; text-align: center; }
 }

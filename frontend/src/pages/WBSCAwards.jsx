@@ -1,12 +1,13 @@
 import React, { useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { wbscAwardsData, wbscArchiveData, nirmanRatnaData, wbscGalleryData } from "../data/wbsc";
-import { FaTrophy, FaCheckCircle, FaClipboardCheck, FaFilePdf, FaFileWord, FaDownload, FaLayerGroup, FaAward, FaHistory, FaChevronDown, FaUserTie, FaCalendarAlt, FaRegCalendarCheck, FaListUl, FaCrown, FaBookmark, FaLock, FaRegImage } from "react-icons/fa";
+import { FaTrophy, FaCheckCircle, FaClipboardCheck, FaFilePdf, FaFileWord, FaDownload, FaLayerGroup, FaAward, FaHistory, FaChevronDown, FaUserTie, FaCalendarAlt, FaRegCalendarCheck, FaListUl, FaCrown, FaBookmark, FaLock } from "react-icons/fa";
 import StepFlow from "../components/StepFlow";
 import MembershipPaymentModal from "../components/MembershipPaymentModal";
 import ImageLightbox from "../components/ImageLightbox";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import PhoneFold from "../components/PhoneFold";
+import HeroCarousel from "../components/HeroCarousel";
 import "./WBSCAwards.css";
 
 /* React's synthetic onError is unreliable for these frames: an image carrying
@@ -44,21 +45,17 @@ const WBSCAwards = () => {
   /* The ceremony photographs are dropped in by the Centre after each edition.
      Any frame that fails to load is remembered here and dropped from the page
      rather than left as an empty tile, so a year that has not been uploaded
-     yet — or a single missing file — never shows a hole. `heroFailed` sends
-     the banner band back to its "coming soon" placeholder the same way.
+     yet — or a single missing file — never shows a hole.
      Note this relies on the host returning a genuine 404 for the missing
      path; a server that answers with an SPA index.html instead leaves the
      request unresolved and the tile simply stays blank. */
   const [failedPhotos, setFailedPhotos] = useState(() => new Set());
-  const [heroFailed, setHeroFailed] = useState(false);
   const markFailed = useCallback(
     (src) => setFailedPhotos((prev) => (prev.has(src) ? prev : new Set(prev).add(src))),
     []
   );
-  const handleHeroFail = useCallback(() => setHeroFailed(true), []);
 
   const photos = gallery.photos.filter((p) => !failedPhotos.has(p.src));
-  const showHeroPhoto = Boolean(gallery.heroSrc) && !heroFailed;
   const photosForYear = (year) => photos.filter((p) => p.year === year).slice(0, 4);
 
   useDocumentTitle("WBSC Awards");
@@ -71,11 +68,9 @@ const WBSCAwards = () => {
   return (
     <div className="wbsc-page-wrapper">
       {/* WBSC 2026 banner band. The 2026 artwork is still being prepared, so
-          the band carries a frame from the last ceremony, shown clean with no
-          text over it. The edition, title and photo credit read in the strip
-          below, so the dated photograph is never passed off as this year's.
-          If the file is missing the band falls back to its "coming soon"
-          placeholder rather than collapsing the top of the page. */}
+          the band slides through frames from the last ceremony, shown clean with
+          no text over them. The edition, title and photo credit read in the strip
+          below, so the dated photographs are never passed off as this year's. */}
       <section className="wbsc-hero-section">
         <div className="wbsc-hero-banner-container">
           <motion.div
@@ -84,22 +79,7 @@ const WBSCAwards = () => {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="wbsc-banner-card"
           >
-            {showHeroPhoto ? (
-              <div className="wbsc-hero-photo-band">
-                <CeremonyPhoto
-                  src={gallery.heroSrc}
-                  alt={gallery.heroAlt}
-                  className="wbsc-hero-photo"
-                  loading="eager"
-                  onFail={handleHeroFail}
-                />
-              </div>
-            ) : (
-              <div className="wbsc-hero-banner-placeholder">
-                <FaRegImage aria-hidden="true" />
-                <span>Banner image coming soon</span>
-              </div>
-            )}
+            <HeroCarousel slides={gallery.heroSlides} />
           </motion.div>
           <div className="wbsc-hero-intro">
             <div className="wbsc-hero-intro-text">
@@ -107,7 +87,7 @@ const WBSCAwards = () => {
               <h1 className="wbsc-hero-title">{data.title}</h1>
               <span className="wbsc-hero-tagline">{data.tagline}</span>
             </div>
-            {showHeroPhoto && <span className="wbsc-hero-credit">{gallery.heroCredit}</span>}
+            <span className="wbsc-hero-credit">{gallery.heroCredit}</span>
           </div>
         </div>
       </section>

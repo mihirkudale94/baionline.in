@@ -265,7 +265,7 @@ export const nirmanRatnaData = {
    archive accordion can pull its own year's strip without a second list.
    `year` matches the `year` field in wbscArchiveData.years. Captions are
    deliberately neutral about who is on stage — fill in names only where
-   the Centre can confirm them. `heroSrc` is the frame used behind the
+   the Centre can confirm them. `heroSlides` are the frames shown in the
    banner band until the 2026 artwork is ready — currently the WBSC 2025
    ceremony, credited in `heroCredit` so the dated photograph is never
    passed off as this year's. */
@@ -273,8 +273,10 @@ export const wbscGalleryData = {
   heading: "Moments from the Awards Ceremony",
   subtitle: "WBSC 2019 — 23rd in Series",
   note: "Photographs from the BAI–Shirke Well Built Structure Competition award ceremony held on December 20, 2019. Pictures from the WBSC 2026 ceremony will be added after the event.",
-  heroSrc: "/images/events/event_nirman-ratna-award-2025.jpg",
-  heroAlt: "The BAI – Padmashri B. G. Shirke Life Time Achievement citation presented at the Well Built Structure Competition 2025 ceremony",
+  heroSlides: [
+    { id: "nirman-ratna", image: "/images/events/event_nirman-ratna-award-2025.jpg", alt: "The BAI – Padmashri B. G. Shirke Life Time Achievement citation presented at the Well Built Structure Competition 2025 ceremony" },
+    { id: "winners", image: "/images/events/event_wbsc-2025-awards-1.jpg", alt: "Award winners holding their trophies at the Well Built Structure Competition 2025 ceremony" }
+  ],
   heroCredit: "Pictured: the WBSC 2025 award ceremony",
   photos: [
     { src: "/images/wbsc/2019/wbsc-2019-10.webp", year: "2019-20", caption: "All WBSC 2019 winners with the BAI Pune Centre office bearers and dignitaries" },
