@@ -3,15 +3,15 @@ import { Link } from "react-router-dom";
 import { getSponsors } from "../services/sponsors";
 import "./SponsorsBanner.css";
 
-// Made-up demo companies, shown until the first paid sponsor is listed.
+// Text-only placeholder chips — no fake image paths that would 404.
 const PLACEHOLDERS = [
-  ["Aether Systems", "aether-systems"],
-  ["Apex Build Corp", "apex-build"],
-  ["Vanguard Steel", "vanguard-steel"],
-  ["Verdant Infra", "verdant-infra"],
-  ["Titan Heavy Industries", "titan-heavy"],
-  ["Solaris Power", "solaris-power"]
-].map(([name, file]) => ({ name, logo: `/images/sponsors/${file}.jpg`, url: "" }));
+  "Aether Systems",
+  "Apex Build Corp",
+  "Vanguard Steel",
+  "Verdant Infra",
+  "Titan Industries",
+  "Solaris Power",
+].map((name) => ({ name, logo: "", url: "" }));
 
 /* Shows verified paid sponsors from the backend, or placeholders if none. */
 const SponsorsBanner = () => {

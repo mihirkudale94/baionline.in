@@ -80,7 +80,12 @@ const AIChatbot = () => {
     if (!msgText) return;
 
     setMessages((prev) => [...prev, { sender: "user", text: msgText }]);
-    if (!textToSend) setInput("");
+    if (!textToSend) {
+      setInput("");
+      // Reset textarea height after clearing
+      const ta = document.querySelector(".chatbot-composer textarea");
+      if (ta) { ta.style.height = "auto"; }
+    }
     setIsTyping(true);
 
     let reply;
@@ -117,6 +122,13 @@ const AIChatbot = () => {
       e.preventDefault();
       if (!isTyping) handleSendMessage();
     }
+  };
+
+  // Auto-resize textarea for browsers that don't support field-sizing: content
+  const handleInput = (e) => {
+    const el = e.target;
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 120) + "px";
   };
 
   const isWelcome = messages.length === 1;
@@ -269,6 +281,7 @@ const AIChatbot = () => {
                   placeholder="Ask anything about BAI…"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  onInput={handleInput}
                   onKeyDown={handleKeyDown}
                 />
                 <button

@@ -39,7 +39,7 @@ const HeroCarousel = ({ slides, intro }) => {
           onSlideChange={(swiper) => setActive(swiper.realIndex)}
           className="hero-swiper"
         >
-          {slides.map((slide) => (
+          {slides.map((slide, index) => (
             <SwiperSlide key={slide.id}>
               <div className="hero-slide">
                 <img
@@ -47,8 +47,8 @@ const HeroCarousel = ({ slides, intro }) => {
                   alt={slide.alt || ""}
                   className="hero-slide-img"
                   style={slide.focal ? { objectPosition: slide.focal } : undefined}
-                  /* The banner takes each photo's height, so re-measure once
-                     the photo has loaded and its height is known. */
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
                   onLoad={(e) =>
                     e.currentTarget.closest(".swiper")?.swiper?.updateAutoHeight(0)
                   }
