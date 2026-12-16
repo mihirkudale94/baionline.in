@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { getHomeData, getYoutubeVideos, heroIntro, youtubeVideos, youtubeChannel } from "../services/api";
 import HeroCarousel from "../components/HeroCarousel";
-import SponsorsBanner from "../components/SponsorsBanner";
+// import SponsorsBanner from "../components/SponsorsBanner";
 import ImageLightbox from "../components/ImageLightbox";
 import { FaBuilding, FaGlobe, FaArrowRight, FaBullhorn, FaBookOpen, FaCalendarAlt, FaNewspaper, FaFilePdf, FaYoutube, FaPlay } from "react-icons/fa";
 import { Link } from "react-router-dom";
@@ -344,8 +344,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. Our Sponsors */}
-      <SponsorsBanner />
+      {/* 5. Our Sponsors: hidden for now. To restore, uncomment this and the import. */}
+      {/* <SponsorsBanner /> */}
 
       {/* Image Lightbox Modal */}
       <ImageLightbox 
